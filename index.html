@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>चक्रुपे वाडा</title>
+<title>चक्रुपे वाडा | Chakrupe Family</title>
 <style>
 :root { --maroon: #6b1d1d; --gold: #d4af37; --cream: #fdfbf7; --dark: #2c1e16; --blue: #1e40af; --pink: #be185d; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
@@ -13,12 +13,12 @@ header { background: var(--dark); position: sticky; top: 0; z-index: 99; border-
 nav a { color: #fff; text-decoration: none; margin-left: 15px; font-weight: bold; }
 .hero { height: 75vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('wada.jpg') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 20px; }
 .hero h1 { font-size: 3rem; color: var(--gold); }
-section { padding: 50px 5%; max-width: 1100px; margin: auto; }
+section { padding: 50px 4%; max-width: 1150px; margin: auto; }
 .title { text-align: center; font-size: 2rem; color: var(--maroon); margin-bottom: 25px; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; }
 .center { text-align: center; }
 .card { display: inline-block; background: #fff; padding: 12px; margin: 6px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); min-width: 145px; vertical-align: top; }
-.click { cursor: pointer; border: 2px solid #e5d5b5; }
-.click:hover { background: #fff8e7; border-color: var(--gold); }
+.click { cursor: pointer; border: 2px solid #e5d5b5; transition: 0.2s; }
+.click:hover { background: #fff8e7; border-color: var(--gold); transform: translateY(-3px); }
 .av { width: 55px; height: 55px; border-radius: 50%; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; background: #f3f3f3; }
 .m .av { border: 3px solid var(--blue); color: var(--blue); }
 .f .av { border: 3px solid var(--pink); color: var(--pink); }
@@ -27,11 +27,16 @@ section { padding: 50px 5%; max-width: 1100px; margin: auto; }
 .detail { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--gold); margin-top: 20px; }
 .detail.active { display: block; }
 .btn { background: var(--maroon); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 5px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
-.sub { border: 2px solid #e2d5c1; border-radius: 10px; padding: 12px; background: #fffaf2; }
-.row { border-top: 1px dashed #ccc; padding: 10px 0; margin-top: 8px; }
+
+/* पूर्ण रुंदीचे उप-परिवार कार्ड्स (दूसऱ्या फोटोप्रमाणे मांडणीसाठी) */
+.sub { border: 2px solid #e2d5c1; border-radius: 12px; padding: 18px; background: #fffaf2; margin-top: 20px; width: 100%; }
+.couples-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; border-top: 1px dashed #ccc; padding-top: 15px; margin-top: 12px; }
+.couple-branch { display: flex; flex-direction: column; align-items: center; }
+.child-row { border-top: 1px dashed #ddd; padding-top: 10px; margin-top: 10px; text-align: center; }
+
 .ui-form { background: #f0f4f8; padding: 15px; border-radius: 10px; margin-top: 15px; display: none; }
 .ui-form input, .ui-form select { padding: 8px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+.gal img { width: 100%; max-width: 400px; border-radius: 8px; }
 footer { background: var(--dark); color: #fff; text-align: center; padding: 15px; margin-top: 40px; }
 </style>
 </head>
@@ -73,13 +78,12 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
     </div>
   </div>
 
-  <!-- १. दगडूजी शाखा -->
+  <!-- १. दगडूजी शाखा (दुसऱ्या फोटोप्रमाणे अचूक मांडणी) -->
   <div id="dagduji" class="detail">
     <button class="btn" onclick="goBack()">← परत जा</button>
-    <button class="btn" style="background:#1e40af;" onclick="toggleForm('form-dagduji')">+ नवीन सदस्य जोडा (UI)</button>
+    <button class="btn" style="background:#1e40af;" onclick="toggleForm('form-dagduji')">+ नवीन सदस्य जोडा</button>
     <h3 style="color:var(--maroon); margin-top:10px;">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
     
-    <!-- UI फॉर्म (थेट स्क्रीनवरून नाव जोडण्यासाठी) -->
     <div id="form-dagduji" class="ui-form">
       <input type="text" id="name-dagduji" placeholder="सदस्याचे पूर्ण नाव लिहा">
       <select id="gender-dagduji"><option value="m">पुरुष (Male)</option><option value="f">स्त्री (Female)</option></select>
@@ -87,35 +91,54 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
       <button class="btn" onclick="addMember('dagduji')">जोडा</button>
     </div>
 
-    <div class="row">
+    <div style="margin:15px 0;">
       <div class="card m"><div class="av">द</div><div class="name">दगडूजी गोविंदराव चक्रुपे</div></div>
       <div class="card f"><div class="av">इं</div><div class="name">इंदिराबाई दगडूजी चक्रुपे</div></div>
     </div>
 
-    <div class="grid">
-      <div class="sub" id="suresh-box">
-        <h4 style="color:var(--maroon);">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
+    <!-- उप-परिवार १: सुरेश दगडूजी चक्रुपे -->
+    <div class="sub" id="suresh-box">
+      <h4 style="color:var(--maroon); margin-bottom:10px;">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
+      <div>
         <div class="card m"><div class="av">सु</div><div class="name">सुरेश दगडूजी चक्रुपे</div></div>
         <div class="card f"><div class="av">सु</div><div class="name">सुरेखा सुरेश चक्रुपे</div></div>
-        <div class="row">
-          <div class="card m"><div class="av">नि</div><div class="name">नितीन सुरेश चक्रुपे</div></div>
-          <div class="card f"><div class="av">आ</div><div class="name">आशा नितीन चक्रुपे</div></div>
-          <div class="card m"><div class="av">ग</div><div class="name">गणेश सुरेश चक्रुपे</div></div>
-          <div class="card f"><div class="av">स</div><div class="name">सरस्वती गणेश चक्रुपे</div></div>
-        </div>
-        <div class="row">
-          <div class="card f"><div class="av">जा</div><div class="name">जान्व्ही नितीन चक्रुपे</div></div>
-          <div class="card m"><div class="av">गा</div><div class="name">गार्विक गणेश चक्रुपे</div></div>
-        </div>
       </div>
 
-      <div class="sub" id="arun-box" style="background:#f4f8ff;">
-        <h4 style="color:var(--blue);">२. अरुण दगडूजी चक्रुपे परिवार</h4>
+      <!-- दोन्ही मुले एका आडव्या रांगेत आणि त्यांची मुले बरोबर त्यांच्या खाली -->
+      <div class="couples-row">
+        <!-- नितीन आणि आशा + जान्व्ही -->
+        <div class="couple-branch">
+          <div>
+            <div class="card m"><div class="av">नि</div><div class="name">नितीन सुरेश चक्रुपे</div></div>
+            <div class="card f"><div class="av">आ</div><div class="name">आशा नितीन चक्रुपे</div></div>
+          </div>
+          <div class="child-row">
+            <div class="card f"><div class="av">जा</div><div class="name">जान्व्ही नितीन चक्रुपे</div></div>
+          </div>
+        </div>
+
+        <!-- गणेश आणि सरस्वती + गार्विक -->
+        <div class="couple-branch">
+          <div>
+            <div class="card m"><div class="av">ग</div><div class="name">गणेश सुरेश चक्रुपे</div></div>
+            <div class="card f"><div class="av">स</div><div class="name">सरस्वती गणेश चक्रुपे</div></div>
+          </div>
+          <div class="child-row">
+            <div class="card m"><div class="av">गा</div><div class="name">गार्विक गणेश चक्रुपे</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- उप-परिवार २: अरुण दगडूजी चक्रुपे -->
+    <div class="sub" id="arun-box" style="background:#f4f8ff;">
+      <h4 style="color:var(--blue); margin-bottom:10px;">२. अरुण दगडूजी चक्रुपे परिवार</h4>
+      <div>
         <div class="card m"><div class="av">अ</div><div class="name">अरुण दगडूजी चक्रुपे</div></div>
         <div class="card f"><div class="av">सिं</div><div class="name">सिंधू अरुण चक्रुपे</div></div>
-        <div class="row">
-          <div class="card m"><div class="av">अ</div><div class="name">अमित अरुण चक्रुपे</div></div>
-        </div>
+      </div>
+      <div class="child-row">
+        <div class="card m"><div class="av">अ</div><div class="name">अमित अरुण चक्रुपे</div></div>
       </div>
     </div>
   </div>
@@ -145,19 +168,3 @@ function goBack() {
   document.getElementById('mainTree').style.display = 'block';
 }
 function toggleForm(formId) {
-  var f = document.getElementById(formId);
-  f.style.display = (f.style.display === 'block') ? 'none' : 'block';
-}
-function addMember(branch) {
-  var name = document.getElementById('name-' + branch).value;
-  var gender = document.getElementById('gender-' + branch).value;
-  var boxId = document.getElementById('family-' + branch).value;
-  if(!name) return alert('कृपया नाव लिहा!');
-  var firstLetter = name.trim().charAt(0);
-  var cardHTML = '<div class="card ' + gender + '"><div class="av">' + firstLetter + '</div><div class="name">' + name + '</div></div>';
-  document.getElementById(boxId).insertAdjacentHTML('beforeend', cardHTML);
-  document.getElementById('name-' + branch).value = '';
-}
-</script>
-</body>
-</html>
