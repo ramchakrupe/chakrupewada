@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>चक्रुपे वाडा | Chakrupe Family Heritage</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #6b1d1d;
+            --gold: #d4af37;
+            --cream: #fdfbf7;
+            --dark: #2c1e16;
+            --male-blue: #1e40af;
+            --female-pink: #be185d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans Devanagari', sans-serif; background-color: var(--cream); color: var(--dark); line-height: 1.6; }
+
+        /* नेव्हिगेशन मेनू */
+        header {
+            background: rgba(44, 30, 22, 0.95);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            padding: 12px 5%;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+        }
+        .logo { font-family: 'Yatra One', cursive; font-size: 1.8rem; color: var(--gold); text-decoration: none; }
+        nav a {
+            color: #fff; text-decoration: none; margin-left: 20px; font-weight: 600; font-size: 1rem;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--gold); }
+
+        /* मुख्य पान (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.65)), url('wada.jpg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: #fff; padding: 0 20px;
+        }
+        .hero h1 { font-family: 'Yatra One', cursive; font-size: 4rem; color: var(--gold); text-shadow: 2px 2px 10px rgba(0,0,0,0.8); margin-bottom: 10px; }
+        .hero h2 { font-size: 1.8rem; margin-bottom: 15px; font-weight: 600; }
+        .hero p { max-width: 700px; font-size: 1.15rem; margin-bottom: 30px; color: #f3e8d2; }
+        .btn {
+            background: var(--maroon); color: #fff; padding: 12px 30px; text-decoration: none;
+            border: 2px solid var(--gold); border-radius: 30px; font-weight: 700; transition: 0.3s;
+        }
+        .btn:hover { background: var(--gold); color: var(--dark); }
+
+        /* सामान्य विभाग (Sections) */
+        section { padding: 80px 8%; max-width: 1200px; margin: auto; }
+        .section-title {
+            text-align: center; font-family: 'Yatra One', cursive; font-size: 2.5rem;
+            color: var(--maroon); margin-bottom: 40px; position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 3px; background: var(--gold); margin: 10px auto;
+        }
+
+        /* इतिहास कार्ड */
+        .history-box {
+            background: #fff; padding: 35px; border-radius: 12px;
+            border-left: 5px solid var(--maroon); box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+        }
+
+        /* वंशावळ रचना */
+        .tree-root { text-align: center; margin-bottom: 30px; }
+        .member-card {
+            display: inline-block; background: #fff; padding: 12px 18px; margin: 8px;
+            border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center; min-width: 150px; transition: transform 0.2s;
+        }
+        .member-card.clickable { cursor: pointer; }
+        .member-card.clickable:hover { transform: translateY(-5px); background: #fff9eb; }
+        .avatar {
+            width: 70px; height: 70px; border-radius: 50%; object-fit: cover;
+            margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 1.4rem; background: #eee;
+        }
+        .male .avatar { border: 3px solid var(--male-blue); color: var(--male-blue); }
+        .female .avatar { border: 3px solid var(--female-pink); color: var(--female-pink); }
+        .member-name { font-weight: 700; font-size: 0.95rem; }
+        .member-role { font-size: 0.8rem; color: #666; }
+
+        .branches-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .branch-detail {
+            display: none; background: #fff; padding: 30px; border-radius: 15px;
+            border: 2px solid var(--gold); margin-top: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .branch-detail.active { display: block; animation: fadeIn 0.4s; }
+        .back-btn {
+            background: var(--dark); color: #fff; border: none; padding: 8px 18px;
+            border-radius: 20px; cursor: pointer; margin-bottom: 20px; font-family: inherit;
+        }
+        .gen-row { border-top: 1px dashed #ccc; padding: 15px 0; text-align: center; }
+        .gen-label { font-size: 0.85rem; font-weight: 700; color: var(--maroon); margin-bottom: 10px; display: block; }
+
+        /* फोटो गॅलरी */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .gallery-item {
+            background: #fff; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center;
+        }
+        .gallery-item img { width: 100%; height: 220px; object-fit: cover; }
+        .gallery-item p { padding: 10px; font-weight: 600; }
+
+        /* फूटर */
+        footer { background: var(--dark); color: #fff; text-align: center; padding: 25px; margin-top: 50px; border-top: 3px solid var(--gold); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            nav { margin-top: 10px; width: 100%; text-align: center; }
+            nav a { margin: 0 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- वरचा मेनू बार -->
+    <header>
+        <a href="#home" class="logo">चक्रुपे वाडा</a>
+        <nav>
+            <a href="#home">मुख्य पान</a>
+            <a href="#history">आमचा इतिहास</a>
+            <a href="#family-tree">वंशावळ</a>
+            <a href="#gallery">फोटो गॅलरी</a>
+            <a href="#memories">बातम्या व आठवणी</a>
+        </nav>
+    </header>
+
+    <!-- मुख्य पान -->
+    <div id="home" class="hero">
+        <h1>चक्रुपे वाडा</h1>
+        <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2>
+        <p>पिढ्यानपिढ्यांचा वारसा, संस्कृती आणि एकत्र कुटुंबाच्या अतूट नात्यांची साक्ष देणारे आमचे ऐतिहासिक आणि हक्काचे घर.</p>
+        <a href="#family-tree" class="btn">आमची वंशावळ पहा →</a>
+    </div>
+
+    <!-- आमचा इतिहास -->
+    <section id="history">
+        <h2 class="section-title">आमचा इतिहास</h2>
+        <div class="history-box">
+            <p>चक्रुपे वाडा हा केवळ दगड-विटांचा वाडा नसून, आमच्या पूर्वजांच्या कष्टाचे, संस्कारांचे आणि एकजुटीचे प्रतीक आहे. कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p>
+            <br>
+            <p>येथे सण-उत्सव, कौटुंबिक स्नेहसंमेलन आणि परंपरा आजही तितक्याच उत्साहाने जपल्या जातात. नवीन पिढीला आपल्या मुळांशी जोडलेले ठेवण्यासाठी हे डिजिटल व्यासपीठ तयार करण्यात आले आहे.</p>
+        </div>
+    </section>
+
+    <!-- वंशावळ -->
+    <section id="family-tree">
+        <h2 class="section-title">चक्रुपे परिवार वंशावळ</h2>
+        
+        <!-- मुख्य वंशावळ दृश्य -->
+        <div id="main-tree">
+            <div class="tree-root">
+                <div class="member-card male">
+                    <div class="avatar">ना</div>
+                    <div class="member-name">नामदेवराव चक्रुपे</div>
+                    <div class="member-role">मूळ पुरुष</div>
+                </div>
+                <br>⬇<br>
+                <div class="member-card male">
+                    <div class="avatar">गो</div>
+                    <div class="member-name">गोविंदराव नामदेवराव चक्रुपे</div>
+                    <div class="member-role">दुसरी पिढी</div>
+                </div>
+            </div>
+
+            <p style="text-align:center; color: var(--maroon); font-weight:bold;">👇 सविस्तर परिवार पाहण्यासाठी खालीलपैकी कोणत्याही नावावर क्लिक करा 👇</p>
+
+            <div class="branches-grid">
+                <div class="member-card male clickable" onclick="openBranch('dagduji')">
+                    <div class="avatar">द</div>
+                    <div class="member-name">१. दगडूजी गोविंदराव चक्रुपे</div>
+                    <div class="member-role">शाखा पाहण्यासाठी क्लिक करा</div>
+                </div>
+                <div class="member-card male clickable" onclick="openBranch('nagorao')">
+                    <div class="avatar">ना</div>
+                    <div class="member-name">२. नागोराव गोविंदराव चक्रुपे</div>
+                    <div class="member-role">शाखा पाहण्यासाठी क्लिक करा</div>
+                </div>
+                <div class="member-card male clickable" onclick="openBranch('baburao')">
+                    <div class="avatar">बा</div>
+                    <div class="member-name">३. बाबुराव गोविंदराव चक्रुपे</div>
+                    <div class="member-role">शाखा पाहण्यासाठी क्लिक करा</div>
+                </div>
+                <div class="member-card male clickable" onclick="openBranch('vyankatrao')">
+                    <div class="avatar">व्यं</div>
+                    <div class="member-name">४. व्यंकटराव गोविंदराव चक्रुपे</div>
+                    <div class="member-role">शाखा पाहण्यासाठी क्लिक करा</div>
+                </div>
+                <div class="member-card male clickable" onclick="openBranch('shivram')">
+                    <div class="avatar">शि</div>
+                    <div class="member-name">५. शिवराम गोविंदराव चक्रुपे</div>
+                    <div class="member-role">शाखा पाहण्यासाठी क्लिक करा</div>
+                </div>
+
+        <!-- दगडूजी शाखा (सविस्तर आणि स्वतंत्र परिवार मांडणी) -->
+        <div id="dagduji" class="branch-detail">
+            <button class="back-btn" onclick="closeBranch()">← मुख्य वंशावळीवर परत जा</button>
+            <h3 style="text-align:center; color:var(--maroon); font-size:1.8rem; margin-bottom:20px;">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
+            
+            <!-- १. प्रमुख दांपत्य -->
+            <div class="gen-row" style="background:#fdfbf7; border-radius:10px; margin-bottom:20px;">
+                <span class="gen-label">प्रमुख दांपत्य (पहिली पिढी)</span>
+                <div class="member-card male"><div class="avatar">द</div><div class="member-name">दगडूजी गोविंदराव चक्रुपे</div></div>
+                <span style="font-size:1.5rem; color:var(--maroon); font-weight:bold;">+</span>
+                <div class="member-card female"><div class="avatar">इं</div><div class="member-name">इंदिराबाई दगडूजी चक्रुपे</div></div>
+            </div>
+
+            <!-- २. दोन्ही मुलांचे स्वतंत्र परिवार (Side-by-Side Boxes) -->
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+                
+                <!-- उप-परिवार १: सुरेश दगडूजी चक्रुपे -->
+                <div style="border:2px solid #e2d5c1; border-radius:12px; padding:15px; background:#fffaf2;">
+                    <h4 style="text-align:center; color:var(--maroon); border-bottom:1px solid #d4af37; padding-bottom:8px; margin-bottom:12px;">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
+                    
+                    <!-- पती-पत्नी -->
+                    <div style="text-align:center; margin-bottom:15px;">
+                        <div class="member-card male"><div class="avatar">सु</div><div class="member-name">सुरेश दगडूजी चक्रुपे</div></div>
+                        <div class="member-card female"><div class="avatar">सु</div><div class="member-name">सुरेखा सुरेश चक्रुपे</div></div>
+                    </div>
+
+                    <!-- मुले आणि सुना (नातवंडे) -->
+                    <div class="gen-row">
+                        <span class="gen-label">मुले व सुना</span>
+                        <div class="member-card male"><div class="avatar">नि</div><div class="member-name">नितीन सुरेश चक्रुपे</div></div>
+                        <div class="member-card female"><div class="avatar">आ</div><div class="member-name">आशा नितीन चक्रुपे</div></div>
+                        <br>
+                        <div class="member-card male"><div class="avatar">ग</div><div class="member-name">गणेश सुरेश चक्रुपे</div></div>
+                        <div class="member-card female"><div class="avatar">स</div><div class="member-name">सरस्वती गणेश चक्रुपे</div></div>
+                    </div>
+
+                    <!-- नातवंडांची मुले (पणतू / पणती) -->
+                    <div class="gen-row">
+                        <span class="gen-label">त्यांची मुले (चौथी पिढी)</span>
+                        <div class="member-card female"><div class="avatar">जा</div><div class="member-name">जान्व्ही नितीन चक्रुपे</div></div>
+                        <div class="member-card male"><div class="avatar">गा</div><div class="member-name">गार्विक गणेश चक्रुपे</div></div>
+                    </div>
+                </div>
+
+                <!-- उप-परिवार २: अरुण दगडूजी चक्रुपे -->
+                <div style="border:2px solid #e2d5c1; border-radius:12px; padding:15px; background:#f4f8ff;">
+                    <h4 style="text-align:center; color:var(--male-blue); border-bottom:1px solid #1e40af; padding-bottom:8px; margin-bottom:12px;">२. अरुण दगडूजी चक्रुपे परिवार</h4>
+                    
+                    <!-- पती-पत्नी -->
+                    <div style="text-align:center; margin-bottom:15px;">
+                        <div class="member-card male"><div class="avatar">अ</div><div class="member-name">अरुण दगडूजी चक्रुपे</div></div>
+                        <div class="member-card female"><div class="avatar">सिं</div><div class="member-name">सिंधू अरुण चक्रुपे</div></div>
+                    </div>
+
+                    <!-- मुले -->
+                    <div class="gen-row">
+                        <span class="gen-label">मुले</span>
+                        <div class="member-card male"><div class="avatar">अ</div><div class="member-name">अमित अरुण चक्रुपे</div></div>
+                        <!-- येथे दुसरे मूल असल्यास खालील ओळ कॉपी करून नाव बदला -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
