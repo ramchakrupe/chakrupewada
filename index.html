@@ -3,156 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>चक्रुपे वाडा | Chakrupe Family</title>
+<title>चक्रुपे वाडा</title>
 <style>
-:root { --maroon: #6b1d1d; --gold: #d4af37; --cream: #fdfbf7; --dark: #2c1e16; --blue: #1e40af; --pink: #be185d; }
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; scroll-behavior: smooth; }
-body { background: var(--cream); color: var(--dark); line-height: 1.6; }
-header { background: var(--dark); position: sticky; top: 0; z-index: 99; border-bottom: 2px solid var(--gold); padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-.logo { font-size: 1.6rem; color: var(--gold); font-weight: bold; text-decoration: none; }
-nav a { color: #fff; text-decoration: none; margin-left: 15px; font-weight: bold; }
-.hero { height: 70vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('wada.jpg') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 20px; }
-.hero h1 { font-size: 3rem; color: var(--gold); }
-.hero p { max-width: 680px; margin: 10px 0 20px; color: #f3e8d2; }
-section { padding: 45px 3%; max-width: 1250px; margin: auto; }
-.title { text-align: center; font-size: 2rem; color: var(--maroon); margin-bottom: 20px; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; }
-.center { text-align: center; }
-.card { display: inline-block; background: #fff; padding: 10px 12px; margin: 5px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); min-width: 135px; vertical-align: top; text-decoration: none; color: inherit; }
-.click { cursor: pointer; border: 2px solid #e5d5b5; transition: 0.2s; }
-.click:hover { background: #fff8e7; border-color: var(--gold); transform: translateY(-3px); }
-.click:hover .name { text-decoration: underline; color: var(--maroon); }
-.av { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.15rem; background: #f3f3f3; }
-.m .av { border: 3px solid var(--blue); color: var(--blue); }
-.f .av { border: 3px solid var(--pink); color: var(--pink); }
-.name { font-weight: bold; font-size: 0.88rem; }
-.role { font-size: 0.75rem; color: #666; }
-.detail { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--gold); margin-top: 25px; }
-.detail:target { display: block; }
-.btn { display: inline-block; background: var(--maroon); color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; margin-bottom: 12px; }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
-.sub { border: 2px solid #e2d5c1; border-radius: 12px; padding: 15px; background: #fffaf2; margin-top: 15px; }
-.grid3 .sub { margin-top: 0; }
-.couples-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; border-top: 1px dashed #ccc; padding-top: 15px; margin-top: 12px; }
-.couple-branch { display: flex; flex-direction: column; align-items: center; }
-.child-row { border-top: 1px dashed #ddd; padding-top: 10px; margin-top: 10px; text-align: center; }
-.gal img { width: 100%; max-width: 400px; border-radius: 8px; }
-footer { background: var(--dark); color: #fff; text-align: center; padding: 15px; margin-top: 40px; }
+:root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
+body{background:var(--c);color:var(--d);line-height:1.5;text-align:center}
+header{background:var(--d);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;color:var(--g);font-weight:bold;text-decoration:none}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold}
+.hero{height:65vh;background:linear-gradient(#0008,#0009),url('wada.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px}
+.hero h1{font-size:3rem;color:var(--g)}
+section{padding:40px 3%;max-width:1250px;margin:auto}
+.title{font-size:1.9rem;color:var(--m);margin-bottom:20px;border-bottom:2px solid var(--g);display:inline-block;padding-bottom:4px}
+.card{display:inline-block;background:#fff;padding:10px;margin:4px;border-radius:10px;box-shadow:0 2px 6px #0002;min-width:130px;vertical-align:top;text-decoration:none;color:inherit}
+.click{cursor:pointer;border:2px solid #e5d5b5;transition:.2s}
+.click:hover{background:#fff8e7;border-color:var(--g);transform:translateY(-3px)}
+.av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#f3f3f3}
+.m .av{border:3px solid var(--b);color:var(--b)}
+.f .av{border:3px solid var(--p);color:var(--p)}
+.name{font-weight:bold;font-size:.85rem}
+.role{font-size:.72rem;color:#666}
+.detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
+.detail:target{display:block}
+.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;padding:7px 16px;border-radius:20px;font-weight:bold;margin:8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
+.sub{border:2px solid #e2d5c1;border-radius:12px;padding:14px;background:#fffaf2;margin-top:12px}
+.grid3 .sub{margin-top:0}
+.row{border-top:1px dashed #ccc;padding-top:10px;margin-top:10px}
+.flex{display:flex;flex-wrap:wrap;justify-content:center;gap:25px}
+footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
 </style>
 </head>
 <body>
+<header><a href="#home" class="logo">चक्रुपे वाडा</a><nav><a href="#home">मुख्य पान</a><a href="#history">इतिहास</a><a href="#tree">वंशावळ</a><a href="#gallery">गॅलरी</a></nav></header>
+<div id="home" class="hero"><h1>चक्रुपे वाडा</h1><h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2><a href="#tree" class="btn">आमची वंशावळ पहा →</a></div>
+<section id="history"><h2 class="title">आमचा इतिहास</h2><p>कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p></section>
 
-<header>
-  <a href="#home" class="logo">चक्रुपे वाडा</a>
-  <nav>
-    <a href="#home">मुख्य पान</a>
-    <a href="#history">इतिहास</a>
-    <a href="#tree">वंशावळ</a>
-    <a href="#gallery">गॅलरी</a>
-  </nav>
-</header>
-
-<div id="home" class="hero">
-  <h1>चक्रुपे वाडा</h1>
-  <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2>
-  <p>पिढ्यानपिढ्यांचा वारसा, संस्कृती आणि एकत्र कुटुंबाच्या अतूट नात्यांची साक्ष देणारे आमचे ऐतिहासिक आणि हक्काचे घर.</p>
-  <a href="#tree" class="btn">आमची वंशावळ पहा →</a>
-</div>
-
-<section id="history" class="center">
-  <h2 class="title">आमचा इतिहास</h2>
-  <p>चक्रुपे वाडा हा केवळ दगड-विटांचा वाडा नसून, आमच्या पूर्वजांच्या कष्टाचे, संस्कारांचे आणि एकजुटीचे प्रतीक आहे. कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p>
-  <br>
-  <p>येथे सण-उत्सव, कौटुंबिक स्नेहसंमेलन आणि परंपरा आजही तितक्याच उत्साहाने जपल्या जातात. नवीन पिढीला आपल्या मुळांशी जोडलेले ठेवण्यासाठी हे डिजिटल व्यासपीठ तयार करण्यात आले आहे.</p>
-</section>
-
-<section id="tree" class="center">
+<section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
-  <div>
-    <div class="card m"><div class="av">ना</div><div class="name">नामदेवराव चक्रुपे</div><div class="role">मूळ पुरुष</div></div><br>⬇<br>
-    <div class="card m"><div class="av">गो</div><div class="name">गोविंदराव नामदेवराव चक्रुपे</div><div class="role">दुसरी पिढी</div></div>
-    <p style="color:var(--maroon); font-weight:bold; margin:15px 0;">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>
-    <div>
-      <a href="#dagduji" class="card m click"><div class="av">द</div><div class="name">१. दगडूजी गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-      <a href="#nagorao" class="card m click"><div class="av">ना</div><div class="name">२. नागोराव गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-      <a href="#baburao" class="card m click"><div class="av">बा</div><div class="name">३. बाबुराव गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-      <a href="#vyankatrao" class="card m click"><div class="av">व्यं</div><div class="name">४. व्यंकटराव गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-      <a href="#shivram" class="card m click"><div class="av">शि</div><div class="name">५. शिवराम गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-      <a href="#madhukar" class="card m click"><div class="av">म</div><div class="name">६. मधुकर गोविंदराव चक्रुपे</div><div class="role">शाखा पहा</div></a>
-    </div>
-  </div>
+  <div id="root"></div>
 
-  <!-- १. दगडूजी शाखा -->
   <div id="dagduji" class="detail">
     <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--maroon);">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
-    <div style="margin:12px 0;">
-      <div class="card m"><div class="av">द</div><div class="name">दगडूजी गोविंदराव चक्रुपे</div></div>
-      <div class="card f"><div class="av">इं</div><div class="name">इंदिराबाई दगडूजी चक्रुपे</div></div>
-    </div>
-    <div class="sub">
-      <h4 style="color:var(--maroon); margin-bottom:10px;">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
-      <div>
-        <div class="card m"><div class="av">सु</div><div class="name">सुरेश दगडूजी चक्रुपे</div></div>
-        <div class="card f"><div class="av">सु</div><div class="name">सुरेखा सुरेश चक्रुपे</div></div>
-      </div>
-      <div class="couples-row">
-        <div class="couple-branch">
-          <div>
-            <div class="card m"><div class="av">नि</div><div class="name">नितीन सुरेश चक्रुपे</div></div>
-            <div class="card f"><div class="av">आ</div><div class="name">आशा नितीन चक्रुपे</div></div>
-          </div>
-          <div class="child-row">
-            <div class="card f"><div class="av">जा</div><div class="name">जानवी नितीन चक्रुपे</div></div>
-          </div>
-        </div>
-        <div class="couple-branch">
-          <div>
-            <div class="card m"><div class="av">ग</div><div class="name">गणेश सुरेश चक्रुपे</div></div>
-            <div class="card f"><div class="av">स</div><div class="name">सरस्वती गणेश चक्रुपे</div></div>
-          </div>
-          <div class="child-row">
-            <div class="card m"><div class="av">गा</div><div class="name">गार्विक गणेश चक्रुपे</div></div>
-          </div>
-        </div>
+    <h3 style="color:var(--m)">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
+    <div id="d-head"></div>
+    <div class="sub"><h4 style="color:var(--m)">१. सुरेश दगडूजी चक्रुपे परिवार</h4><div id="d-suresh"></div>
+      <div class="row flex">
+        <div><div id="d-nitin"></div><div class="row" id="d-nitin-c"></div></div>
+        <div><div id="d-ganesh"></div><div class="row" id="d-ganesh-c"></div></div>
       </div>
     </div>
-    <div class="sub" style="background:#f4f8ff;">
-      <h4 style="color:var(--blue); margin-bottom:10px;">२. अरुण दगडूजी चक्रुपे परिवार</h4>
-      <div>
-        <div class="card m"><div class="av">अ</div><div class="name">अरुण दगडूजी चक्रुपे</div></div>
-        <div class="card f"><div class="av">सिं</div><div class="name">सिंधू अरुण चक्रुपे</div></div>
+    <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. अरुण दगडूजी चक्रुपे परिवार</h4><div id="d-arun"></div><div class="row" id="d-arun-c"></div></div>
+  </div>
+
+  <div id="nagorao" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">नागोराव गोविंदराव चक्रुपे शाखा</h3>
+    <div id="n-head"></div>
+    <div class="grid3">
+      <div class="sub"><h4 style="color:var(--m)">१. ओमप्रकाश नागोराव चक्रुपे परिवार</h4><div id="n-om"></div>
+        <div class="row"><div id="n-shyam"></div><div class="row" id="n-shyam-c"></div></div>
       </div>
-      <div class="child-row">
-        <div class="card m"><div class="av">अ</div><div class="name">अमित अरुण चक्रुपे</div></div>
+      <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. भारत नागोराव चक्रुपे परिवार</h4><div id="n-bharat"></div>
+        <div class="row"><div id="n-balaji"></div><div class="row" id="n-balaji-c"></div></div>
+      </div>
+      <div class="sub" style="background:#f4fff7"><h4 style="color:green">३. रमेश नागोराव चक्रुपे परिवार</h4><div id="n-ramesh"></div>
+        <div class="row"><div id="n-deepak"></div><div class="row" id="n-deepak-c"></div></div>
       </div>
     </div>
   </div>
 
-  <!-- २. नागोराव शाखा (तिन्ही परिवार एकाच आडव्या रांगेत) -->
-  <div id="nagorao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--maroon);">नागोराव गोविंदराव चक्रुपे शाखा</h3>
-    <div style="margin:12px 0;">
-      <div class="card m"><div class="av">ना</div><div class="name">नागोराव गोविंदराव चक्रुपे</div></div>
-      <div class="card f"><div class="av">पा</div><div class="name">पार्वतीबाई नागोराव चक्रुपे</div></div>
-    </div>
-    <div class="grid3">
-      <div class="sub">
-        <h4 style="color:var(--maroon);">१. ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
-        <div>
-          <div class="card m"><div class="av">ओं</div><div class="name">ओमप्रकाश नागोराव चक्रुपे</div></div>
-          <div class="card f"><div class="av">भा</div><div class="name">भारती ओमप्रकाश चक्रुपे</div></div>
-        </div>
-        <div class="child-row">
-          <div class="card m"><div class="av">श्या</div><div class="name">श्याम ओमप्रकाश चक्रुपे</div></div>
-          <div class="card f"><div class="av">अ</div><div class="name">अनिता ओमप्रकाश चक्रुपे</div></div>
-        </div>
-      </div>
-      <div class="sub" style="background:#f4f8ff;">
-        <h4 style="color:var(--blue);">२. भारत नागोराव चक्रुपे परिवार</h4>
-        <div>
-          <div class="card m"><div class="av">भा</div><div class="name">भारत नागोराव चक्रुपे</div></div>
-          <div class="card f"><div class="av">अ</div><div class="name">अनिता भारत चक्रुपे</div></div>
-        </div>
-        <div class="child-row">
-          <div class="card m"><div class="av">बा</div><div class="name">बालाजी भारत चक्रुपे</div></div>
+  <div id="baburao" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3>बाबुराव गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच जोडली जाईल.</p></div>
+  <div id="vyankatrao" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3>व्यंकटराव गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच जोडली जाईल.</p></div>
+  <div id="shivram" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3>शिवराम गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच जोडली जाईल.</p></div>
+  <div id="madhukar" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3>मधुकर गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच जोडली जाईल.</p></div>
+</section>
+
+<section id="gallery"><h2 class="title">फोटो गॅलरी</h2><div><img src="wada.jpg" alt="वाडा" style="max-width:350px;border-radius:8px"></div></section>
+<footer>© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in)</footer>
+
+<script>
+const C=(n,g,r='')=>`<div class="card ${g}"><div class="av">${n.trim()[0]}</div><div class="name">${n}</div>${r?`<div class="role">${r}</div>`:''}</div>`;
+const L=(n,id)=>`<a href="#${id}" class="card m click"><div class="av">${n.split('.')[1].trim()[0]}</div><div class="name">${n}</div><div class="role">शाखा पहा</div></a>`;
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(x=>C(x[0],x[1],x[2])).join('');
+
+document.getElementById('root').innerHTML=C('नामदेवराव चक्रुपे','m','मूळ पुरुष')+'<br>⬇<br>'+C('गोविंदराव नामदेवराव चक्रुपे','m','दुसरी पिढी')+'<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>'+
+[['१. दगडूजी गोविंदराव चक्रुपे','dagduji'],['२. नागोराव गोविंदराव चक्रुपे','nagorao'],['३. बाबुराव गोविंदराव चक्रुपे','baburao'],['४. व्यंकटराव गोविंदराव चक्रुपे','vyankatrao'],['५. शिवराम गोविंदराव चक्रुपे','shivram'],['६. मधुकर गोविंदराव चक्रुपे','madhukar']].map(b=>L(b[0],b[1])).join('');
+
+fill('d-head',[['दगडूजी गोविंदराव चक्रुपे','m'],['इंदिराबाई दगडूजी चक्रुपे','f']]);
+fill('d-suresh',[['सुरेश दगडूजी चक्रुपे','m'],['सुरेखा सुरेश चक्रुपे','f']]);
+fill('d-nitin',[['नितीन सुरेश चक्रुपे','m'],['आशा नितीन चक्रुपे','f']]);
+fill('d-nitin-c',[['जानवी नितीन चक्रुपे','f']]);
+fill('d-ganesh',[['गणेश सुरेश चक्रुपे','m'],['सरस्वती गणेश चक्रुपे','f']]);
+fill('d-ganesh-c',[['गार्विक गणेश चक्रुपे','m']]);
+fill('d-arun',[['अरुण दगडूजी चक्रुपे','m'],['सिंधू अरुण चक्रुपे','f']]);
+fill('d-arun-c',[['अमित अरुण चक्रुपे','m']]);
+
+fill('n-head',[['नागोराव गोविंदराव चक्रुपे','m'],['पार्वतीबाई नागोराव चक्रुपे','f']]);
+fill('n-om',[['ओमप्रकाश नागोराव चक्रुपे','m'],['भारती ओमप्रकाश चक्रुपे','f']]);
+fill('n-shyam',[['श्याम ओमप्रकाश चक्रुपे','m'],['अनिता ओमप्रकाश चक्रुपे','f']]);
+fill('n-shyam-c',[['अक्षय श्याम चक्रुपे','m'],['आरती अक्षय चक्रुपे','f']]);
+fill('n-bharat',[['भारत नागोराव चक्रुपे','m'],['अनिता भारत चक्रुपे','f']]);
+fill('n-balaji',[['बालाजी भारत चक्रुपे','m'],['विजया बालाजी चक्रुपे','f']]);
+fill('n-balaji-c',[['ईश्वर बालाजी चक्रुपे','m']]);
+fill('n-ramesh',[['रमेश नागोराव चक्रुपे','m'],['विद्या रमेश चक्रुपे','f']]);
+fill('n-deepak',[['दीपक रमेश चक्रुपे','m']]);
+fill('n-deepak-c',[['मुलगी १ दीपक चक्रुपे','f'],['मुलगी २ दीपक चक्रुपे','f']]);
+</script>
+</body>
+</html>
