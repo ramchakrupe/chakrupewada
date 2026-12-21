@@ -19,6 +19,7 @@ section { padding: 50px 4%; max-width: 1150px; margin: auto; }
 .card { display: inline-block; background: #fff; padding: 12px; margin: 6px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); min-width: 145px; vertical-align: top; }
 .click { cursor: pointer; border: 2px solid #e5d5b5; transition: 0.2s; }
 .click:hover { background: #fff8e7; border-color: var(--gold); transform: translateY(-3px); }
+.click:hover .name { text-decoration: underline; color: var(--maroon); }
 .av { width: 55px; height: 55px; border-radius: 50%; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; background: #f3f3f3; }
 .m .av { border: 3px solid var(--blue); color: var(--blue); }
 .f .av { border: 3px solid var(--pink); color: var(--pink); }
@@ -27,15 +28,10 @@ section { padding: 50px 4%; max-width: 1150px; margin: auto; }
 .detail { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--gold); margin-top: 20px; }
 .detail.active { display: block; }
 .btn { background: var(--maroon); color: #fff; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 5px; }
-
-/* पूर्ण रुंदीचे उप-परिवार कार्ड्स (दूसऱ्या फोटोप्रमाणे मांडणीसाठी) */
 .sub { border: 2px solid #e2d5c1; border-radius: 12px; padding: 18px; background: #fffaf2; margin-top: 20px; width: 100%; }
 .couples-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; border-top: 1px dashed #ccc; padding-top: 15px; margin-top: 12px; }
 .couple-branch { display: flex; flex-direction: column; align-items: center; }
 .child-row { border-top: 1px dashed #ddd; padding-top: 10px; margin-top: 10px; text-align: center; }
-
-.ui-form { background: #f0f4f8; padding: 15px; border-radius: 10px; margin-top: 15px; display: none; }
-.ui-form input, .ui-form select { padding: 8px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
 .gal img { width: 100%; max-width: 400px; border-radius: 8px; }
 footer { background: var(--dark); color: #fff; text-align: center; padding: 15px; margin-top: 40px; }
 </style>
@@ -75,38 +71,26 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
       <div class="card m click" onclick="openTab('baburao')"><div class="av">बा</div><div class="name">३. बाबुराव गोविंदराव चक्रुपे</div><div class="role">क्लिक करा</div></div>
       <div class="card m click" onclick="openTab('vyankatrao')"><div class="av">व्यं</div><div class="name">४. व्यंकटराव गोविंदराव चक्रुपे</div><div class="role">क्लिक करा</div></div>
       <div class="card m click" onclick="openTab('shivram')"><div class="av">शि</div><div class="name">५. शिवराम गोविंदराव चक्रुपे</div><div class="role">क्लिक करा</div></div>
+      <div class="card m click" onclick="openTab('madhukar')"><div class="av">म</div><div class="name">६. मधुकर गोविंदराव चक्रुपे</div><div class="role">क्लिक करा</div></div>
     </div>
   </div>
 
-  <!-- १. दगडूजी शाखा (दुसऱ्या फोटोप्रमाणे अचूक मांडणी) -->
+  <!-- १. दगडूजी शाखा -->
   <div id="dagduji" class="detail">
-    <button class="btn" onclick="goBack()">← परत जा</button>
-    <button class="btn" style="background:#1e40af;" onclick="toggleForm('form-dagduji')">+ नवीन सदस्य जोडा</button>
+    <button class="btn" onclick="goBack()">← मुख्य वंशावळीवर परत जा</button>
     <h3 style="color:var(--maroon); margin-top:10px;">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
-    
-    <div id="form-dagduji" class="ui-form">
-      <input type="text" id="name-dagduji" placeholder="सदस्याचे पूर्ण नाव लिहा">
-      <select id="gender-dagduji"><option value="m">पुरुष (Male)</option><option value="f">स्त्री (Female)</option></select>
-      <select id="family-dagduji"><option value="suresh-box">सुरेश परिवार</option><option value="arun-box">अरुण परिवार</option></select>
-      <button class="btn" onclick="addMember('dagduji')">जोडा</button>
-    </div>
-
     <div style="margin:15px 0;">
       <div class="card m"><div class="av">द</div><div class="name">दगडूजी गोविंदराव चक्रुपे</div></div>
       <div class="card f"><div class="av">इं</div><div class="name">इंदिराबाई दगडूजी चक्रुपे</div></div>
     </div>
 
-    <!-- उप-परिवार १: सुरेश दगडूजी चक्रुपे -->
-    <div class="sub" id="suresh-box">
+    <div class="sub">
       <h4 style="color:var(--maroon); margin-bottom:10px;">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
       <div>
         <div class="card m"><div class="av">सु</div><div class="name">सुरेश दगडूजी चक्रुपे</div></div>
         <div class="card f"><div class="av">सु</div><div class="name">सुरेखा सुरेश चक्रुपे</div></div>
       </div>
-
-      <!-- दोन्ही मुले एका आडव्या रांगेत आणि त्यांची मुले बरोबर त्यांच्या खाली -->
       <div class="couples-row">
-        <!-- नितीन आणि आशा + जान्व्ही -->
         <div class="couple-branch">
           <div>
             <div class="card m"><div class="av">नि</div><div class="name">नितीन सुरेश चक्रुपे</div></div>
@@ -116,8 +100,6 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
             <div class="card f"><div class="av">जा</div><div class="name">जान्व्ही नितीन चक्रुपे</div></div>
           </div>
         </div>
-
-        <!-- गणेश आणि सरस्वती + गार्विक -->
         <div class="couple-branch">
           <div>
             <div class="card m"><div class="av">ग</div><div class="name">गणेश सुरेश चक्रुपे</div></div>
@@ -130,8 +112,7 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
       </div>
     </div>
 
-    <!-- उप-परिवार २: अरुण दगडूजी चक्रुपे -->
-    <div class="sub" id="arun-box" style="background:#f4f8ff;">
+    <div class="sub" style="background:#f4f8ff;">
       <h4 style="color:var(--blue); margin-bottom:10px;">२. अरुण दगडूजी चक्रुपे परिवार</h4>
       <div>
         <div class="card m"><div class="av">अ</div><div class="name">अरुण दगडूजी चक्रुपे</div></div>
@@ -143,28 +124,43 @@ footer { background: var(--dark); color: #fff; text-align: center; padding: 15px
     </div>
   </div>
 
-  <!-- इतर शाखा -->
-  <div id="nagorao" class="detail"><button class="btn" onclick="goBack()">← परत जा</button><h3>नागोराव गोविंदराव चक्रुपे शाखा</h3><p>ओमप्रकाश, भारत, रमेश यांचा परिवार येथे जोडला जाईल.</p></div>
-  <div id="baburao" class="detail"><button class="btn" onclick="goBack()">← परत जा</button><h3>बाबुराव गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच येत आहे.</p></div>
-  <div id="vyankatrao" class="detail"><button class="btn" onclick="goBack()">← परत जा</button><h3>व्यंकटराव गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच येत आहे.</p></div>
-  <div id="shivram" class="detail"><button class="btn" onclick="goBack()">← परत जा</button><h3>शिवराम गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच येत आहे.</p></div>
-</section>
+  <!-- २. नागोराव शाखा -->
+  <div id="nagorao" class="detail">
+    <button class="btn" onclick="goBack()">← मुख्य वंशावळीवर परत जा</button>
+    <h3 style="color:var(--maroon); margin-top:10px;">नागोराव गोविंदराव चक्रुपे शाखा</h3>
+    <div style="margin:15px 0;">
+      <div class="card m"><div class="av">ना</div><div class="name">नागोराव गोविंदराव चक्रुपे</div></div>
+      <div class="card f"><div class="av">पा</div><div class="name">पार्वतीबाई नागोराव चक्रुपे</div></div>
+    </div>
+    <div class="sub">
+      <h4 style="color:var(--maroon); margin-bottom:10px;">१. ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
+      <div>
+        <div class="card m"><div class="av">ओं</div><div class="name">ओमप्रकाश नागोराव चक्रुपे</div></div>
+        <div class="card f"><div class="av">भा</div><div class="name">भारती ओमप्रकाश चक्रुपे</div></div>
+      </div>
+      <div class="child-row">
+        <div class="card m"><div class="av">बा</div><div class="name">बालाजी ओमप्रकाश चक्रुपे</div></div>
+        <div class="card m"><div class="av">प</div><div class="name">परमेश्वर ओमप्रकाश चक्रुपे</div></div>
+      </div>
+    </div>
+    <div class="sub" style="background:#f4f8ff;">
+      <h4 style="color:var(--blue); margin-bottom:10px;">२. भारत नागोराव चक्रुपे परिवार</h4>
+      <div>
+        <div class="card m"><div class="av">भा</div><div class="name">भारत नागोराव चक्रुपे</div></div>
+        <div class="card f"><div class="av">अ</div><div class="name">अनिता भारत चक्रुपे</div></div>
+      </div>
+      <div class="child-row">
+        <div class="card m"><div class="av">दी</div><div class="name">दीपक भारत चक्रुपे</div></div>
+      </div>
+    </div>
+    <div class="sub" style="background:#f4fff7;">
+      <h4 style="color:green; margin-bottom:10px;">३. रमेश नागोराव चक्रुपे परिवार</h4>
+      <div>
+        <div class="card m"><div class="av">र</div><div class="name">रमेश नागोराव चक्रुपे</div></div>
+        <div class="card f"><div class="av">वि</div><div class="name">विद्या रमेश चक्रुपे</div></div>
+      </div>
+    </div>
+  </div>
 
-<section id="gallery" class="center">
-  <h2 class="title">फोटो गॅलरी</h2>
-  <div class="gal"><img src="wada.jpg" alt="चक्रुपे वाडा"></div>
-</section>
-
-<footer>© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in)</footer>
-
-<script>
-function openTab(id) {
-  document.getElementById('mainTree').style.display = 'none';
-  document.querySelectorAll('.detail').forEach(d => d.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-function goBack() {
-  document.querySelectorAll('.detail').forEach(d => d.classList.remove('active'));
-  document.getElementById('mainTree').style.display = 'block';
-}
-function toggleForm(formId) {
+  <!-- इतर ४ शाखा -->
+  <div id="baburao" class="detail"><button class="btn" onclick="goBack()">← परत जा</button><h3>बाबुराव गोविंदराव चक्रुपे शाखा</h3><p>माहिती लवकरच जोडली जाईल.</p></div>
