@@ -1169,6 +1169,41 @@ footer {
   border-radius: 12px;
   border: 1px solid #e5d5b5;
 }
+/* शाखा कार्ड्स मजकुराशिवाय क्लिक करण्यायोग्य (Interactive) दिसण्यासाठी */
+.card.click {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%);
+  border: 1.5px solid #d4b886;
+  border-bottom: 4px solid var(--m);
+  padding: 12px 8px 22px;
+  box-shadow: 0 5px 14px rgba(107, 29, 29, 0.1);
+  transition: all 0.25s ease;
+}
+.card.click::after {
+  content: "▾";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 0.85rem;
+  color: var(--m);
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  transition: 0.25s;
+}
+.card.click:hover {
+  background: linear-gradient(180deg, #fffdf8 0%, #ffefc7 100%);
+  border-color: var(--g);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(107, 29, 29, 0.18);
+}
+.card.click:hover::after {
+  background: var(--m);
+  color: var(--g);
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -1538,10 +1573,10 @@ function C(n, g, r, img) {
 }
 
 function L(n, id) {
-  var cleanName = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim();
-  var initial = cleanName.charAt(0);
-  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div><div class="role">शाखा पहा</div></a>';
+  var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
+  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
 }
+
 
 
 
