@@ -531,6 +531,12 @@ nav a:hover {
   color: var(--g);
   transform: none;
 }
+/* कार्यक्रम कार्ड्स ग्रिड डिझाईन */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+.info-box { background: #fff; border: 1.5px solid #e5d5b5; border-top: 4px solid var(--m); border-radius: 14px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+.info-box h3 { color: var(--m); font-size: 1.15rem; margin-bottom: 8px; }
+.info-box p { font-size: .92rem; color: #444; line-height: 1.65; }
+.tag-date { display: inline-block; background: #fff8e7; border: 1px solid var(--g); color: var(--m); font-size: .78rem; font-weight: bold; padding: 3px 12px; border-radius: 15px; margin-bottom: 8px; }
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -718,6 +724,31 @@ nav a:hover {
     </div>
   </div>
 </section>
+<!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
+<section id="events">
+  <h2 class="title">कौटुंबिक कार्यक्रम</h2>
+  <div class="info-grid">
+    <div id="bday" class="info-box">
+      <span class="tag-date">शुभेच्छा सोहळा</span>
+      <h3>🎂 वाढदिवस</h3>
+      <p>चक्रुपे परिवारातील सर्व लहान-थोर सदस्यांचे वाढदिवस येथे साजरे केले जातात आणि सर्वांकडून शुभेच्छा दिल्या जातात.</p>
+    </div>
+    <div id="wedding" class="info-box">
+      <span class="tag-date">मंगल सोहळा</span>
+      <h3>💍 विवाह सोहळा</h3>
+      <p>परिवारातील आगामी विवाह सोहळ्यांची तारीख, मुहूर्त आणि ठिकाणाची सविस्तर माहिती येथे दिली जाईल.</p>
+    </div>
+    <div id="dharmik" class="info-box">
+      <span class="tag-date">परंपरा व भक्ती</span>
+      <h3>🪔 धार्मिक कार्यक्रम</h3>
+      <p>कुलदैवत पूजा, सत्यनारायण महापूजा, यात्रा आणि वाड्यावरील सर्व वार्षिक धार्मिक विधींची माहिती.</p>
+    </div>
+  </div>
+</section>
+
+<!-- याच्या खाली तुमचा जुना गॅलरी विभाग असेल -->
+<section id="gallery">
+  <h2 class="title">फोटो गॅलरी</h2>
 
 <section id="gallery">
   <h2 class="title">फोटो गॅलरी</h2>
