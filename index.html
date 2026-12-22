@@ -537,6 +537,115 @@ nav a:hover {
 .info-box h3 { color: var(--m); font-size: 1.15rem; margin-bottom: 8px; }
 .info-box p { font-size: .92rem; color: #444; line-height: 1.65; }
 .tag-date { display: inline-block; background: #fff8e7; border: 1px solid var(--g); color: var(--m); font-size: .78rem; font-weight: bold; padding: 3px 12px; border-radius: 15px; margin-bottom: 8px; }
+/* अत्याधुनिक शाही फुटर डिझाईन (Modern Royal Footer) */
+footer {
+  width: 100%;
+  background: radial-gradient(circle at top, #4a1818 0%, #1c0f0a 100%);
+  color: #f5efe6;
+  padding: 50px 5% 20px;
+  margin-top: 55px;
+  border-top: 4px solid var(--g);
+  box-shadow: 0 -10px 30px rgba(44, 30, 22, 0.25);
+  position: relative;
+}
+.f-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  align-items: stretch;
+}
+.f-box {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.f-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--g);
+  background: rgba(255, 255, 255, 0.08);
+}
+.f-box h4 {
+  font-family: 'Rozha One', serif;
+  color: var(--g);
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.f-box p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #e8dfd5;
+}
+.f-map-box {
+  padding: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1.5px solid var(--g);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-map-box iframe {
+  width: 100%;
+  height: 205px;
+  border: none;
+  border-radius: 12px;
+}
+.dir-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #d4af37, #b58e22);
+  color: #1c0f0a;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: 0.2s;
+}
+.dir-btn:hover {
+  background: #fff3c4;
+}
+.f-phone {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 16px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--g);
+  border-radius: 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.f-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+}
+.f-links a {
+  color: var(--g);
+  text-decoration: none;
+}
+.f-links a:hover {
+  text-decoration: underline;
+}
+.f-copy {
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  padding-top: 16px;
+  font-size: 0.84rem;
+  color: #cbbba8;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -770,32 +879,38 @@ nav a:hover {
 
 <footer>
   <div class="f-grid">
-    <!-- डावा कॉलम: आमच्याबद्दल -->
-    <div class="f-col">
-      <h4>चक्रुपे वाडा</h4>
+    <!-- डावे ग्लास कार्ड: आमच्याबद्दल -->
+    <div class="f-box">
+      <h4>॥ चक्रुपे वाडा ॥</h4>
       <p>चक्रुपे परिवार हा परंपरा, संस्कार आणि एकजुटीचा वारसा जपणारा एकत्रित परिवार आहे. सर्व पिढ्यांना एका डिजिटल धाग्यात जोडण्यासाठी हे व्यासपीठ तयार केले आहे.</p>
     </div>
 
-   
-    <!-- मधला कॉलम: भोइसमुद्रगा, लातूर नकाशा -->
-    <div class="f-col f-map">
-     <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d18003.783802369173!2d76.45611059795696!3d18.44605731993668!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcf876687cb418d%3A0x861fc3eac78a4e5f!2sBhoisamudrga%2C%20Maharashtra%20413531!5e0!3m2!1sen!2sin!4v1797929039302!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <!-- मधले कार्ड: नकाशा आणि रस्ता पहा बटण -->
+    <div class="f-map-box">
+      <iframe src="https://google.com" allowfullscreen="" loading="lazy"></iframe>
+      <a class="dir-btn" target="_blank" href="https://google.com">📍 Google Maps वर थेट रस्ता पहा</a>
     </div>
 
-</script>
-
-
-
-    <!-- उजवा कॉलम: पत्ता व संपर्क -->
-    <div class="f-col">
-      <h4>वाड्याचा पत्ता</h4>
-      <p>📍 चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातुर, जि. लातुर, महाराष्ट्र</p>
-      <h4 style="margin-top:12px">संपर्क साधा</h4>
-      <p>📞 संपर्क: +91 9359912280<br> </p>
+    <!-- उजवे ग्लास कार्ड: पत्ता व थेट कॉल -->
+    <div class="f-box">
+      <h4>वाड्याचा पत्ता व संपर्क</h4>
+      <p>📍 चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१</p>
+      <div>
+        <a href="tel:+919359912280" class="f-phone">📞 +91 9359912280</a>
+      </div>
     </div>
+  </div>
+
+  <div class="f-links">
+    <a href="#home">मुख्य पान</a> •
+    <a href="#tree">वंशावळ</a> •
+    <a href="#history">इतिहास</a> •
+    <a href="#events">कार्यक्रम</a> •
+    <a href="#gallery">गॅलरी</a>
   </div>
   <div class="f-copy">© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in) | सर्व हक्क राखीव</div>
 </footer>
+
 
 <script>
 function C(n, g, r, img) {
