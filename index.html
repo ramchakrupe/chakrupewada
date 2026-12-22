@@ -1637,25 +1637,28 @@ section {
   <section id="videos">
   <h2 class="title">कार्यक्रमांचे व्हिडिओ</h2>
   <div class="vid-grid">
-    <!-- व्हिडिओ १: GitHub वर अपलोड केलेला व्हिडिओ (उदा. wada_video.mp4) -->
+    <!-- व्हिडिओ १: MP4 व्हिडिओ फाईल (mayanksfun.mp4) -->
     <div class="vid-card">
       <div class="vid-wrap">
-        <video controls poster="wada.jpg">
+        <video controls playsinline poster="wada.jpg">
           <source src="mayanksfun.mp4" type="video/mp4">
           तुमचा ब्राउझर व्हिडिओला सपोर्ट करत नाही.
         </video>
       </div>
-      <div class="vid-title">🎬 चक्रुपे वाडा स्नेहसंमेलन व आठवणी</div>
+      <div class="vid-title">🎬 मयंक आणि परिवार आठवणी</div>
     </div>
 
-    <!-- व्हिडिओ २: YouTube व्हिडिओ जोडण्यासाठी (फक्त VIDEO_ID बदला) -->
+    <!-- व्हिडिओ २: YouTube व्हिडिओ (सिंहगड ट्रेक एक विलक्षण अनुभव) -->
     <div class="vid-card">
-      <div class="vid-wrap">
-        <iframe src="https://youtube.com/shorts/ZHuJC_ebHRo?si=-FiiNAKBW-v0cUPC" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="vid-title">🎥 वार्षिक धार्मिक सोहळा व दर्शन</div>
+      <div class="vid-wrap" id="yt-vid-1"></div>
+      <div class="vid-title">🎥 सिंहगड ट्रेक - एक विलक्षण अनुभव</div>
     </div>
   </div>
+</section>
+<script>
+  document.getElementById('yt-vid-1').innerHTML = '<iframe src="https://www.youtube.' + 'com/embed/ZHuJC_ebHRo" allowfullscreen loading="lazy"></iframe>';
+</script>
+
 </section>
 
 <section id="blessings">
