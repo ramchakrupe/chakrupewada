@@ -19,10 +19,8 @@ section{padding:40px 3%;max-width:1250px;margin:auto}
 .click{cursor:pointer;border:2px solid #e5d5b5;transition:.2s}
 .click:hover{background:#fff8e7;border-color:var(--g);transform:translateY(-3px)}
 .av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#f3f3f3}
-.m .av{border:3px solid var(--b);color:var(--b)}
-.f .av{border:3px solid var(--p);color:var(--p)}
-.name{font-weight:bold;font-size:.85rem}
-.role{font-size:.72rem;color:#666}
+.m .av{border:3px solid var(--b);color:var(--b)}.f .av{border:3px solid var(--p);color:var(--p)}
+.name{font-weight:bold;font-size:.85rem}.role{font-size:.72rem;color:#666}
 .detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
 .detail:target{display:block}
 .btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;padding:7px 16px;border-radius:20px;font-weight:bold;margin:8px}
@@ -39,36 +37,21 @@ footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
 </style>
 </head>
 <body>
-
 <header><a href="#home" class="logo">चक्रुपे वाडा</a><nav><a href="#home">मुख्य पान</a><a href="#history">इतिहास</a><a href="#tree">वंशावळ</a><a href="#gallery">गॅलरी</a></nav></header>
-
 <div id="home" class="hero"><h1>चक्रुपे वाडा</h1><h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2><a href="#tree" class="btn">आमची वंशावळ पहा →</a></div>
-
 <section id="history"><h2 class="title">आमचा इतिहास</h2><p>कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p></section>
-
 <section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
   <div id="root"></div>
 
-  <div id="dagduji" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">दगडूजी गोविंदराव चक्रुपे शाखा</h3>
-    <div id="d-head"></div>
+  <div id="dagduji" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">दगडूजी गोविंदराव चक्रुपे शाखा</h3><div id="d-head"></div>
     <div class="grid2-asym">
-      <div class="sub"><h4 style="color:var(--m)">१. सुरेश दगडूजी चक्रुपे परिवार</h4><div id="d-suresh"></div>
-        <div class="row flex">
-          <div><div id="d-nitin"></div><div class="row" id="d-nitin-c"></div></div>
-          <div><div id="d-ganesh"></div><div class="row" id="d-ganesh-c"></div></div>
-        </div>
-      </div>
+      <div class="sub"><h4 style="color:var(--m)">१. सुरेश दगडूजी चक्रुपे परिवार</h4><div id="d-suresh"></div><div class="row flex"><div><div id="d-nitin"></div><div class="row" id="d-nitin-c"></div></div><div><div id="d-ganesh"></div><div class="row" id="d-ganesh-c"></div></div></div></div>
       <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. अरुण दगडूजी चक्रुपे परिवार</h4><div id="d-arun"></div><div class="row" id="d-arun-c"></div></div>
     </div>
   </div>
 
-  <div id="nagorao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">नागोराव गोविंदराव चक्रुपे शाखा</h3>
-    <div id="n-head"></div>
+  <div id="nagorao" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">नागोराव गोविंदराव चक्रुपे शाखा</h3><div id="n-head"></div>
     <div class="grid3">
       <div class="sub"><h4 style="color:var(--m)">१. ओमप्रकाश नागोराव चक्रुपे परिवार</h4><div id="n-om"></div><div class="row"><div id="n-shyam"></div><div class="row" id="n-shyam-c"></div></div></div>
       <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. भारत नागोराव चक्रुपे परिवार</h4><div id="n-bharat"></div><div class="row"><div id="n-balaji"></div><div class="row" id="n-balaji-c"></div></div></div>
@@ -76,51 +59,29 @@ footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
     </div>
   </div>
 
-  <div id="baburao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">बाबुराव गोविंदराव चक्रुपे शाखा</h3>
-    <div id="b-head"></div>
+  <div id="baburao" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">बाबुराव गोविंदराव चक्रुपे शाखा</h3><div id="b-head"></div>
     <div class="grid-baburao">
       <div class="sub" style="background:#fffdf7"><h4 style="color:var(--d)">१. रंगनाथ बाबुराव चक्रुपे</h4><div id="b-rangnath"></div></div>
-      <div class="sub"><h4 style="color:var(--m)">२. सुभाष बाबुराव चक्रुपे परिवार</h4><div id="b-subhash"></div>
-        <div class="row flex">
-          <div><div id="b-sushil"></div><div class="row" id="b-sushil-c"></div></div>
-          <div><div id="b-suraj"></div><div class="row" id="b-suraj-c"></div></div>
-        </div>
-      </div>
-      <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">३. विठ्ठल बाबुराव चक्रुपे परिवार</h4><div id="b-vitthal"></div>
-        <div class="row flex">
-          <div><div id="b-rukesh"></div><div class="row" id="b-rukesh-c"></div></div>
-          <div><div id="b-abhijeet"></div></div>
-        </div>
-      </div>
+      <div class="sub"><h4 style="color:var(--m)">२. सुभाष बाबुराव चक्रुपे परिवार</h4><div id="b-subhash"></div><div class="row flex"><div><div id="b-sushil"></div><div class="row" id="b-sushil-c"></div></div><div><div id="b-suraj"></div><div class="row" id="b-suraj-c"></div></div></div></div>
+      <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">३. विठ्ठल बाबुराव चक्रुपे परिवार</h4><div id="b-vitthal"></div><div class="row flex"><div><div id="b-rukesh"></div><div class="row" id="b-rukesh-c"></div></div><div><div id="b-abhijeet"></div></div></div></div>
     </div>
   </div>
 
-  <div id="vyankatrao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">व्यंकटराव गोविंदराव चक्रुपे शाखा</h3>
-    <div id="v-head"></div>
+  <div id="vyankatrao" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">व्यंकटराव गोविंदराव चक्रुपे शाखा</h3><div id="v-head"></div>
     <div class="grid2">
       <div class="sub"><h4 style="color:var(--m)">१. राजकुमार व्यंकटराव चक्रुपे परिवार</h4><div id="v-rajkumar"></div><div class="row" id="v-rajkumar-c"></div></div>
       <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. उद्धव व्यंकटराव चक्रुपे परिवार</h4><div id="v-uddhav"></div><div class="row" id="v-uddhav-c"></div></div>
     </div>
   </div>
 
-  <div id="shivram" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">शिवराम गोविंदराव चक्रुपे शाखा</h3>
-    <div id="s-head"></div>
+  <div id="shivram" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">शिवराम गोविंदराव चक्रुपे शाखा</h3><div id="s-head"></div>
     <div class="grid2">
       <div class="sub"><h4 style="color:var(--m)">१. श्रीनिवास शिवराम चक्रुपे परिवार</h4><div id="s-shrinivas"></div><div class="row" id="s-shrinivas-c"></div></div>
       <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. सुहास शिवराम चक्रुपे परिवार</h4><div id="s-suhas"></div><div class="row" id="s-suhas-c"></div></div>
     </div>
   </div>
 
-  <div id="madhukar" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">मधुकर गोविंदराव चक्रुपे शाखा</h3>
-    <div id="m-head"></div>
+  <div id="madhukar" class="detail"><a href="#tree" class="btn">✕ बंद करा</a><h3 style="color:var(--m)">मधुकर गोविंदराव चक्रुपे शाखा</h3><div id="m-head"></div>
     <div class="grid3">
       <div class="sub"><h4 style="color:var(--m)">१. प्रवीण मधुकर चक्रुपे परिवार</h4><div id="m-pravin"></div><div class="row" id="m-pravin-c"></div></div>
       <div class="sub" style="background:#f4f8ff"><h4 style="color:var(--b)">२. राम मधुकर चक्रुपे परिवार</h4><div id="m-ram"></div><div class="row" id="m-ram-c"></div></div>
@@ -128,21 +89,16 @@ footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
     </div>
   </div>
 </section>
-
 <section id="gallery"><h2 class="title">फोटो गॅलरी</h2><div><img src="wada.jpg" alt="वाडा" style="max-width:350px;border-radius:8px"></div></section>
 <footer>© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in)</footer>
-
 <script>
-const C=(n,g,r='')=>`<div class="card ${g}"><div class="av">${n.trim()[0]}</div><div class="name">${n}</div>${r?`<div class="role">${r}</div>`:''}</div>`;
-const L=(n,id)=>`<a href="#${id}" class="card m click"><div class="av">${n.split('.')[1].trim()[0]}</div><div class="name">${n}</div><div class="role">शाखा पहा</div></a>`;
+function C(n,g,r){return '<div class="card '+g+'"><div class="av">'+n.trim()[0]+'</div><div class="name">'+n+'</div>'+(r?'<div class="role">'+r+'</div>':'')+'</div>';}
+function L(n,id){return '<a href="#'+id+'" class="card m click"><div class="av">'+n.split('.')[1].trim()[0]+'</div><div class="name">'+n+'</div><div class="role">शाखा पहा</div></a>';}
+function fill(id,a){var e=document.getElementById(id);if(e)e.innerHTML=a.map(function(x){return C(x[0],x[1],x[2]);}).join('');}
 
-document.getElementById('root').innerHTML=
-  C('नामदेवराव चक्रुपे','m','मूळ पुरुष')+'<br>⬇<br>'+
-  C('गोविंदराव नामदेवराव चक्रुपे','m','दुसरी पिढी')+
-  '<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>'+
-  [['१. दगडूजी गोविंदराव चक्रुपे','dagduji'],['२. नागोराव गोविंदराव चक्रुपे','nagorao'],['३. बाबुराव गोविंदराव चक्रुपे','baburao'],['४. व्यंकटराव गोविंदराव चक्रुपे','vyankatrao'],['५. शिवराम गोविंदराव चक्रुपे','shivram'],['६. मधुकर गोविंदराव चक्रुपे','madhukar']].map(b=>L(b[0],b[1])).join('');
+document.getElementById('root').innerHTML=C('नामदेवराव चक्रुपे','m','मूळ पुरुष')+'<br>⬇<br>'+C('गोविंदराव नामदेवराव चक्रुपे','m','दुसरी पिढी')+'<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>'+[['१. दगडूजी गोविंदराव चक्रुपे','dagduji'],['२. नागोराव गोविंदराव चक्रुपे','nagorao'],['३. बाबुराव गोविंदराव चक्रुपे','baburao'],['४. व्यंकटराव गोविंदराव चक्रुपे','vyankatrao'],['५. शिवराम गोविंदराव चक्रुपे','shivram'],['६. मधुकर गोविंदराव चक्रुपे','madhukar']].map(function(b){return L(b[0],b[1]);}).join('');
 
-const data={
+var D={
   'd-head':[['दगडूजी गोविंदराव चक्रुपे','m'],['इंदिराबाई दगडूजी चक्रुपे','f']],
   'd-suresh':[['सुरेश दगडूजी चक्रुपे','m'],['सुरेखा सुरेश चक्रुपे','f']],
   'd-nitin':[['नितीन सुरेश चक्रुपे','m'],['आशा नितीन चक्रुपे','f']],
@@ -152,3 +108,42 @@ const data={
   'd-arun':[['अरुण दगडूजी चक्रुपे','m'],['सिंधू अरुण चक्रुपे','f']],
   'd-arun-c':[['अमित अरुण चक्रुपे','m']],
   'n-head':[['नागोराव गोविंदराव चक्रुपे','m'],['पार्वतीबाई नागोराव चक्रुपे','f']],
+  'n-om':[['ओमप्रकाश नागोराव चक्रुपे','m'],['भारती ओमप्रकाश चक्रुपे','f']],
+  'n-shyam':[['श्याम ओमप्रकाश चक्रुपे','m'],['अनिता ओमप्रकाश चक्रुपे','f']],
+'n-shyam-c':[['अक्षय श्याम चक्रुपे','m'],['आरती अक्षय चक्रुपे','f']],
+'n-bharat':[['भारत नागोराव चक्रुपे','m'],['अनिता भारत चक्रुपे','f']],
+'n-balaji':[['बालाजी भारत चक्रुपे','m'],['विजया बालाजी चक्रुपे','f']],
+'n-balaji-c':[['ईश्वर बालाजी चक्रुपे','m']],
+'n-ramesh':[['रमेश नागोराव चक्रुपे','m'],['विद्या रमेश चक्रुपे','f']],
+'n-deepak':[['दीपक रमेश चक्रुपे','m']],
+'n-deepak-c':[['मुलगी १ दीपक चक्रुपे','f'],['मुलगी २ दीपक चक्रुपे','f']],
+'b-head':[['बाबुराव गोविंदराव चक्रुपे','m'],['कमळाबाई बाबुराव चक्रुपे','f']],
+'b-rangnath':[['रंगनाथ बाबुराव चक्रुपे','m']],
+'b-subhash':[['सुभाष बाबुराव चक्रुपे','m'],['शकुंतला सुभाष चक्रुपे','f']],
+'b-sushil':[['सुशील सुभाष चक्रुपे','m'],['लक्ष्मी सुशील चक्रुपे','f']],
+'b-sushil-c':[['गौरव सुशील चक्रुपे','m'],['पिहू सुशील चक्रुपे','f']],
+'b-suraj':[['सूरज सुभाष चक्रुपे','m'],['अंजली सूरज चक्रुपे','f']],
+'b-suraj-c':[['ध्रुव सूरज चक्रुपे','m'],['हिमाणी सूरज चक्रुपे','f']],
+'b-vitthal':[['विठ्ठल बाबुराव चक्रुपे','m'],['राधा विठ्ठल चक्रुपे','f']],
+'b-rukesh':[['रुकेश विठ्ठल चक्रुपे','m'],['अंकिता रुकेश चक्रुपे','f']],
+'b-rukesh-c':[['अवनी रुकेश चक्रुपे','f']],
+'b-abhijeet':[['अभिजीत विठ्ठल चक्रुपे','m'],['वैशाली अभिजीत चक्रुपे','f']],
+'v-head':[['व्यंकटराव गोविंदराव चक्रुपे','m'],['भागीरथी व्यंकटराव चक्रुपे','f']],
+'v-rajkumar':[['राजकुमार व्यंकटराव चक्रुपे','m'],['सुरेखा राजकुमार चक्रुपे','f']],
+'v-rajkumar-c':[['दत्ता राजकुमार चक्रुपे','m'],['ऋषी राजकुमार चक्रुपे','m'],['श्वेता राजकुमार चक्रुपे','f']],
+'v-uddhav':[['उद्धव व्यंकटराव चक्रुपे','m'],['सुचिता उद्धव चक्रुपे','f']],
+'v-uddhav-c':[['प्रिती उद्धव चक्रुपे','f'],['प्राची उद्धव चक्रुपे','f'],['समर्थ उद्धव चक्रुपे','m']],
+'s-head':[['शिवराम गोविंदराव चक्रुपे','m'],['बेबिसरोजा शिवराम चक्रुपे','f']],
+'s-shrinivas':[['श्रीनिवास शिवराम चक्रुपे','m'],['प्रियंका श्रीनिवास चक्रुपे','f']],
+'s-shrinivas-c':[['रितेश श्रीनिवास चक्रुपे','m']],
+'s-suhas':[['सुहास शिवराम चक्रुपे','m'],['मीरा सुहास चक्रुपे','f']],
+'s-suhas-c':[['शंतनु सुहास चक्रुपे','m']],
+'m-head':[['मधुकर गोविंदराव चक्रुपे','m'],['कमल मधुकर चक्रुपे','f']],
+'m-pravin':[['प्रवीण मधुकर चक्रुपे','m'],['मनीषा प्रवीण चक्रुपे','f']],
+'m-pravin-c':[['वेदांत प्रवीण चक्रुपे','m']],
+'m-ram':[['राम मधुकर चक्रुपे','m'],['अश्विनी राम चक्रुपे','f']],
+'m-ram-c':[['मयंक राम चक्रुपे','m'],['श्रावणी राम चक्रुपे','f']],
+'m-sham':[['शाम मधुकर चक्रुपे','m'],['स्वाती शाम चक्रुपे','f']],
+'m-sham-c':[['ईरा शाम चक्रुपे','f'],['क्रीशिव शाम चक्रुपे','m']]
+};
+Object.keys(D).forEach(function(k){fill(k,D[k]);});
