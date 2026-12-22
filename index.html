@@ -820,6 +820,32 @@ footer {
   animation: evPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   overflow: hidden;
 }
+    .bday-card {
+  position: relative !important;
+}
+
+.bday-card > span:first-child,
+.bday-card > button:first-child,
+.bday-close {
+  position: absolute !important;
+  top: 14px !important;
+  right: 16px !important;
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--g);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  z-index: 10;
+}
+
 .bday-card::before {
   content: "✦  ॥ अभिष्टचिंतन ॥  ✦";
   display: block;
