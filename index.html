@@ -146,6 +146,9 @@ header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
 .stat-box b { display: block; font-size: 1.5rem; color: var(--m); }
 .stat-box span { font-size: 0.85rem; color: #555; font-weight: 600; }
 
+    .av { overflow: hidden; }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -325,11 +328,14 @@ header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
 </section>
 
 <footer>© २०२६ चक्रुपे वाडा (chakrupewada.in)</footer>
-
 <script>
-function C(n, g, r) {
+function C(n, g, r, img) {
+  var letter = n.replace('स्व.', '').trim().charAt(0);
+  var avatarContent = img 
+    ? '<img src="' + img + '" alt="' + n + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + letter + '\'">' 
+    : letter;
   var roleHtml = r ? '<div class="role">' + r + '</div>' : '';
-  return '<div class="card ' + g + '"><div class="av">' + n.trim().charAt(0) + '</div><div class="name">' + n + '</div>' + roleHtml + '</div>';
+  return '<div class="card ' + g + '"><div class="av">' + avatarContent + '</div><div class="name">' + n + '</div>' + roleHtml + '</div>';
 }
 
 function L(n, id) {
@@ -340,9 +346,10 @@ function L(n, id) {
 function fill(id, a) {
   var e = document.getElementById(id);
   if (e) {
-    e.innerHTML = a.map(function(x) { return C(x[0], x[1], x[2]); }).join('');
+    e.innerHTML = a.map(function(x) { return C(x[0], x[1], x[2], x[3]); }).join('');
   }
 }
+
 
 document.getElementById('root').innerHTML =
   C('स्व.नामदेवराव चक्रुपे', 'm', 'मूळ पुरुष') + '<br>⬇<br>' +
@@ -405,7 +412,7 @@ var D = {
   'm-head': [['स्व.मधुकर गोविंदराव चक्रुपे', 'm'], ['कमल मधुकर चक्रुपे', 'f']],
   'm-pravin': [['प्रवीण मधुकर चक्रुपे', 'm'], ['मनीषा प्रवीण चक्रुपे', 'f']],
   'm-pravin-c': [['वेदांत प्रवीण चक्रुपे', 'm']],
-  'm-ram': [['राम मधुकर चक्रुपे', 'm'], ['अश्विनी राम चक्रुपे', 'f']],
+  'm-ram': [['राम मधुकर चक्रुपे', 'm', '', 'ram.jpg'], ['अश्विनी राम चक्रुपे', 'f']],
   'm-ram-c': [['मयंक राम चक्रुपे', 'm'], ['श्रावणी राम चक्रुपे', 'f']],
   'm-sham': [['शाम मधुकर चक्रुपे', 'm'], ['स्वाती शाम चक्रुपे', 'f']],
   'm-sham-c': [['ईरा शाम चक्रुपे', 'f'], ['क्रीशिव शाम चक्रुपे', 'm']]
