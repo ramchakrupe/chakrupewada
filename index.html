@@ -1108,6 +1108,67 @@ footer {
   color: #444;
   line-height: 1.6;
 }
+/* टप्पा ५: वाडा आठवणी व आशीर्वाद भिंत (Blessings & Memories Wall) */
+.bless-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1150px;
+  margin: 10px auto 24px;
+}
+.bless-card {
+  background: linear-gradient(135deg, #fffdf9, #fff7e6);
+  border: 1.5px solid #e5cfa3;
+  border-top: 4px solid var(--g);
+  border-radius: 18px;
+  padding: 24px 20px 18px;
+  position: relative;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(44, 30, 22, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.bless-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--m);
+}
+.bless-quote {
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--g);
+  opacity: 0.45;
+  position: absolute;
+  top: 10px;
+  right: 18px;
+}
+.bless-text {
+  font-size: 0.94rem;
+  color: #3a2a20;
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.bless-author {
+  border-top: 1px dashed #d4b886;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bless-author b {
+  color: var(--m);
+  font-size: 0.95rem;
+}
+.bless-author span {
+  font-size: 0.78rem;
+  color: #666;
+  background: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #e5d5b5;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -1389,6 +1450,45 @@ footer {
     </div>
     -->
   </div>
+</section>
+<section id="blessings">
+  <h2 class="title">वाडा आठवणी व आशीर्वाद भिंत</h2>
+  <div class="bless-grid">
+    <!-- संदेश १ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"चक्रुपे वाड्याच्या मातीशी आणि आपल्या पूर्वजांच्या संस्कारांशी आपली नवीन पिढी अशीच घट्ट जोडलेली राहो. सर्व परिवाराला उत्तम आरोग्य व उदंड यश मिळो, हाच आशीर्वाद!"</p>
+      <div class="bless-author">
+        <b>ज्येष्ठ मार्गदर्शक मंडळी</b>
+        <span>चक्रुपे परिवार</span>
+      </div>
+    </div>
+
+    <!-- संदेश २ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"नोकरी व व्यवसायानिमित्त आपण कितीही लांब असलो, तरी भोइसमुद्रगा येथील वाड्यावर एकत्र आल्यावर जो आनंद मिळतो तो शब्दांत सांगता येत नाही."</p>
+      <div class="bless-author">
+        <b>सर्व परिवार सदस्य</b>
+        <span>आठवणी</span>
+      </div>
+    </div>
+
+    <!-- संदेश ३ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"सहाही शाखांचा हा एकत्रित डिजिटल वृक्ष पाहून मन अभिमानाने भरून येते. ही एकजूट अशीच पिढ्यान्‌पिढ्या कायम राहो."</p>
+      <div class="bless-author">
+        <b>नवीन पिढी</b>
+        <span>शुभेच्छा</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- नवीन संदेश पाठवण्यासाठी थेट WhatsApp बटण -->
+  <a class="btn" href="whatsapp://send?phone=919359912280&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%87%20%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%88%E0%A4%9F%E0%A4%B5%E0%A4%B0%E0%A5%80%E0%A4%B2%20%27%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%AD%E0%A4%BF%E0%A4%82%E0%A4%A4%27%20%E0%A4%AE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A5%87%20%E0%A4%AE%E0%A4%BE%E0%A4%9D%E0%A4%BE%20%E0%A4%B8%E0%A4%82%E0%A4%A6%E0%A5%87%E0%A4%B6%20%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87%3A%20">
+    ✍️ तुमचा आशीर्वाद / आठवण पाठवा
+  </a>
 </section>
 
 
