@@ -322,6 +322,59 @@ footer {
     color: var(--d);
   }
 }
+/* तरंगणारे व्हॉट्सॲप शेअर बटण */
+.wa-share {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.45);
+  border: 2px solid #fff;
+  transition: transform 0.25s ease;
+}
+.wa-share:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #1ebe5d;
+}
+@media(max-width: 650px) {
+  .wa-share { bottom: 14px; right: 14px; padding: 9px 14px; font-size: 0.82rem; }
+}
+/* वर जाण्यासाठी छोटे सोनेरी बटण (Back to Top) */
+#top-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--m);
+  color: var(--g);
+  border: 2px solid var(--g);
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+#top-btn:hover {
+  background: var(--d);
+  transform: translateY(-3px);
+}
+@media(max-width: 650px) {
+  #top-btn { bottom: 14px; left: 14px; width: 40px; height: 40px; font-size: 1.1rem; }
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -357,7 +410,6 @@ footer {
     <p>येथे सण-उत्सव, कौटुंबिक स्नेहसंमेलन आणि परंपरा आजही तितक्याच उत्साहाने जपल्या जातात. नवीन पिढीला आपल्या मुळांशी जोडलेले ठेवण्यासाठी हे डिजिटल व्यासपीठ तयार करण्यात आले आहे.</p>
   </div>
 </section>
-
 
 <section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
@@ -704,6 +756,13 @@ document.addEventListener('click', function(e) {
     modal.style.display = 'flex';
   }
 });
+// खाली स्क्रोल केल्यावर 'वर जा' बटण दाखवण्यासाठी
+window.addEventListener('scroll', function() {
+  var topBtn = document.getElementById('top-btn');
+  if (topBtn) {
+    topBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
+  }
+});
 
 </script>
   <div id="img-modal" onclick="this.style.display='none'">
@@ -711,5 +770,10 @@ document.addEventListener('click', function(e) {
   <img id="modal-pic" src="" alt="">
   <p id="modal-name"></p>
 </div>
+  <a class="wa-share" target="_blank" href="https://whatsapp.com">
+  📲 व्हॉट्सॲपवर शेअर करा
+</a>
+<button id="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="वर जा">↑</button>
+
 </body>
 </html>
