@@ -4,6 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>चक्रुपे वाडा</title>
+  /* आधुनिक फॅमिली ट्री कनेक्टर रेषा आणि पती-पत्नी जोडी डिझाईन */
+.detail .row {
+  position: relative;
+  border-top: none !important;
+  padding-top: 22px !important;
+  margin-top: 12px !important;
+}
+
+/* आई-वडिलांपासून खाली येणारी मुख्य उभी रेषा */
+.detail .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  background: var(--g);
+}
+
+/* एकापेक्षा जास्त मुले असल्यास आडवी जोडणारी रेषा (Flex बॉक्ससाठी) */
+.detail .row.flex::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--g);
+}
+.detail .row.flex::before {
+  height: 11px;
+}
+.detail .row.flex > div {
+  position: relative;
+  padding-top: 6px;
+}
+.detail .row.flex > div::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 2px;
+  height: 17px;
+  background: var(--g);
+}
+
+/* पती-पत्नीच्या कार्डमधील जोडणारा दुवा */
+.detail .card + .card {
+  position: relative;
+}
+.detail .card + .card::before {
+  content: "♥";
+  position: absolute;
+  left: -11px;
+  top: 24px;
+  font-size: 11px;
+  color: var(--m);
+  background: #fff;
+  border: 1px solid var(--g);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  z-index: 2;
+}
+
+/* मुलांच्या कार्डवर लहान ठिपका (Node) जो रेषेला जोडतो */
+.detail .row .card {
+  border-top: 3px solid var(--m);
+}
+
 <style>
   :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
