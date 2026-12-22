@@ -1023,6 +1023,91 @@ footer {
   color: #3a2a20;
   line-height: 1.7;
 }
+/* टप्पा ४: परिवार अभिमान व यशोगाथा कार्ड्स (Family Achievements) */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1150px;
+  margin: 10px auto 0;
+}
+.ach-card {
+  background: linear-gradient(145deg, #fffdf9, #fff5e1);
+  border: 1.5px solid #e2c896;
+  border-bottom: 4px solid var(--m);
+  border-radius: 18px;
+  padding: 24px 18px 20px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(107, 29, 29, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ach-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--g);
+  box-shadow: 0 12px 26px rgba(107, 29, 29, 0.16);
+}
+.ach-trophy {
+  position: absolute;
+  top: -14px;
+  right: 16px;
+  background: linear-gradient(135deg, #8b1e1e, #4a1212);
+  color: var(--g);
+  border: 1.5px solid var(--g);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.ach-pic {
+  width: 82px;
+  height: 82px;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--g), var(--m));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ach-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.ach-pic span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--m);
+  font-family: 'Rozha One', serif;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ach-card h3 {
+  color: var(--m);
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+.ach-role {
+  display: inline-block;
+  color: #1e40af;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.ach-card p {
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -1256,6 +1341,37 @@ footer {
     </div>
   </div>
 </section>
+<section id="achievements">
+  <h2 class="title">परिवार अभिमान व यशोगाथा</h2>
+  <div class="ach-grid">
+    <!-- कार्ड १ -->
+    <div class="ach-card">
+      <div class="ach-trophy">🏆 उच्च शिक्षण व यश</div>
+      <div class="ach-pic"><img src="ram.jpg" alt="राम मधुकर चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">रा</span></div>
+      <h3>राम मधुकर चक्रुपे</h3>
+      <div class="ach-role">डिजिटल व तांत्रिक पुढाकार</div>
+      <p>चक्रुपे परिवाराची संपूर्ण वंशावळ व इतिहास आधुनिक डिजिटल माध्यमातून जगासमोर आणण्याचे मोलाचे कार्य.</p>
+    </div>
+
+    <!-- कार्ड २ (उदाहरण - तुम्ही येथे नाव व माहिती बदलू शकता) -->
+    <div class="ach-card">
+      <div class="ach-trophy">🎓 शैक्षणिक यश</div>
+      <div class="ach-pic"><span>सु</span></div>
+      <h3>सदस्याचे नाव येथे लिहा</h3>
+      <div class="ach-role">पदवी / पद (उदा. डॉक्टर / इंजिनिअर)</div>
+      <p>परिवाराचे नाव उंचावणारी विशेष शैक्षणिक किंवा व्यावसायिक कामगिरी येथे थोडक्यात लिहा.</p>
+    </div>
+
+    <!-- कार्ड ३ (उदाहरण - तुम्ही येथे नाव व माहिती बदलू शकता) -->
+    <div class="ach-card">
+      <div class="ach-trophy">⭐ विशेष सन्मान</div>
+      <div class="ach-pic"><span>च</span></div>
+      <h3>सदस्याचे नाव येथे लिहा</h3>
+      <div class="ach-role">क्षेत्र (उदा. व्यवसाय / सामाजिक कार्य)</div>
+      <p>विविध क्षेत्रांत उल्लेखनीय कामगिरी करून चक्रुपे घराण्याचा नावलौकिक वाढवल्याबद्दल अभिमान.</p>
+    </div>
+  </div>
+</section>
 
 <!-- याच्या खाली तुमचा जुना गॅलरी विभाग असेल -->
 <section id="gallery">
@@ -1461,7 +1577,7 @@ document.querySelectorAll('#root a.click').forEach(function(link) {
 
 // कोणत्याही सदस्याच्या फोटोवर क्लिक केल्यावर तो मोठा दाखवण्यासाठी
 document.addEventListener('click', function(e) {
-  if (e.target && e.target.matches('.av img,.gal-card img')) {
+  if (e.target && e.target.matches('.av img,.gal-card img,.ach-pic img')) {
     var modal = document.getElementById('img-modal');
     document.getElementById('modal-pic').src = e.target.src;
     document.getElementById('modal-name').innerText = e.target.alt;
