@@ -1274,43 +1274,37 @@ window.addEventListener('scroll', function() {
     topBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
   }
 });
-// वेबसाईट उघडल्यावर ०.६ सेकंदात आगामी कार्यक्रमाचा पॉप-अप दाखवण्यासाठी
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    var evPopup = document.getElementById('event-popup');
-    if (evPopup) {
-      evPopup.style.display = 'flex';
-    }
-  }, 600);
-});
-// वाढदिवसाची यादी (फक्त 'महिना-तारीख' या स्वरूपात उदा. '12-22' म्हणजे २२ डिसेंबर)
-
+// १. वाढदिवसाची यादी ('महिना-तारीख' उदा. '12-22' म्हणजे २२ डिसेंबर)
 var birthdays = [
   { date: '12-22', name: 'राम मधुकर चक्रुपे' },
   { date: '01-15', name: 'सुशील सुभाष चक्रुपे' },
-  { date: '22-02', name: 'मयंक राम चक्रुपे' }
+  { date: '02-22', name: 'मयंक राम चक्रुपे' }
 ];
 
-(function checkBirthday() {
+// २. वेबसाईट उघडल्यावर आधी वाढदिवस आणि नंतर कार्यक्रमाचा पॉप-अप दाखवण्यासाठी
+window.addEventListener('load', function() {
   var today = new Date();
   var mm = String(today.getMonth() + 1).padStart(2, '0');
   var dd = String(today.getDate()).padStart(2, '0');
   var todayStr = mm + '-' + dd;
 
-  var todayBdays = birthdays.filter(function(b) { return b.date === todayStr; });
-  if (todayBdays.length > 0) {
-    var names = todayBdays.map(function(b) { return '<span class="b-name">' + b.name + '</span>'; }).join('');
-    var banner = document.getElementById('bday-banner');
-    banner.innerHTML = '<div class="bday-card">' +
-      '<span class="bday-close" onclick="document.getElementById(\'bday-banner\').style.display=\'none\'">✕</span>' +
-      '<h3>🎂 वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>' +
-      '<p>आज चक्रुपे परिवारातील' + names + 'यांचा वाढदिवस आहे! संपूर्ण चक्रुपे परिवारातर्फे उदंड आयुष्याच्या हार्दिक शुभेच्छा!</p>' +
-      '<button class="btn" style="margin-top:16px;cursor:pointer" onclick="document.getElementById(\'bday-banner\').style.display=\'none\'">धन्यवाद ✕</button>' +
-      '</div>';
-    banner.style.display = 'flex';
+  var list = [];
+  for (var i = 0; i < birthdays.length; i++) {
+    if (birthdays[i].date === todayStr) {
+      list.push(birthdays[i].name);
+    }
   }
-})();
 
+  var bdayModal = document.getElementById('bday-banner');
+  var evModal = document.getElementById('event-popup');
+
+  if (list.length > 0 && bdayModal) {
+    document.getElementById('bday-names').innerText = list.join(' आणि ');
+    setTimeout(function() { bdayModal.style.display = 'flex'; }, 400);
+  } else if (evModal) {
+    setTimeout(function() { evModal.style.display = 'flex'; }, 500);
+  }
+});
 
 </script>
   <div id="img-modal" onclick="this.style.display='none'">
@@ -1355,6 +1349,17 @@ var birthdays = [
     <a href="#events" class="btn" onclick="document.getElementById('event-popup').style.display='none'">सविस्तर माहिती पहा →</a>
   </div>
 </div>
-<div id="bday-banner"></div>
+<!-- वाढदिवस शुभेच्छा पॉप-अप बॉक्स -->
+<div id="bday-banner" onclick="if(event.target===this)this.style.display='none'">
+  <div class="bday-card">
+    <span class="bday-close" onclick="document.getElementById('bday-banner').style.display='none'">✕</span>
+    <h3>🎂 वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>
+    <p>आज चक्रुपे परिवारातील</p>
+    <span id="bday-names" class="b-name"></span>
+    <p>यांचा वाढदिवस आहे! संपूर्ण चक्रुपे परिवारातर्फे उदंड आयुष्याच्या हार्दिक शुभेच्छा!</p>
+    <button class="btn" style="margin-top:16px;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none'">धन्यवाद ✕</button>
+  </div>
+</div>
+
 </body>
 </html>
