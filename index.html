@@ -208,6 +208,121 @@ footer {
 .gal-card img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; cursor: zoom-in; display: block; }
 .gal-card p { font-size: 0.85rem; font-weight: bold; color: var(--m); margin-top: 8px; }
 
+    /* लेटेस्ट स्टायलिश फ्रंट लूक (Hero, Floating Stats & Royal History Card) */
+.hero {
+  height: 78vh;
+  background: linear-gradient(180deg, rgba(20,10,5,0.55) 0%, rgba(44,18,12,0.88) 100%), url('wada.jpg') center/cover fixed;
+  border-bottom: 4px solid var(--g);
+  position: relative;
+}
+.hero-badge {
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid var(--g);
+  color: var(--g);
+  padding: 5px 18px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(4px);
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  background: linear-gradient(to bottom, #fff6d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8));
+  margin-bottom: 8px;
+}
+.hero h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  color: #f3ece1;
+  max-width: 650px;
+  margin-bottom: 18px;
+}
+.hero .btn {
+  background: linear-gradient(135deg, #8b1e1e, #5a1212);
+  border: 1.5px solid var(--g);
+  padding: 11px 28px;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s ease;
+}
+.hero .btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.55);
+}
+
+/* तरंगणारे स्टॅट्स कार्ड्स (Floating Stats) */
+.stats {
+  position: relative;
+  z-index: 10;
+  margin: -42px auto 10px;
+  gap: 18px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--g);
+  border-bottom: 4px solid var(--m);
+  border-radius: 16px;
+  padding: 16px 26px;
+  min-width: 165px;
+  box-shadow: 0 10px 25px rgba(44, 30, 22, 0.12);
+  transition: transform 0.25s;
+}
+.stat-box:hover { transform: translateY(-5px); }
+.stat-box b { font-size: 1.8rem; }
+
+/* रॉयल इतिहास कार्ड */
+.hist-card {
+  background: linear-gradient(135deg, #fffdf9, #fff6e5);
+  border: 1.5px solid #e5cfa3;
+  border-left: 5px solid var(--m);
+  border-right: 5px solid var(--m);
+  border-radius: 18px;
+  padding: 28px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(107, 29, 29, 0.07);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.hist-card p + p { margin-top: 12px; }
+
+    /* मोबाईलवर लहान स्क्रीनसाठी सुटसुटीत हेडर मेनू */
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    padding: 10px 3% 8px;
+    gap: 8px;
+  }
+  .logo {
+    font-size: 1.45rem;
+  }
+  nav {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    margin: 0;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 20px;
+  }
+  nav a:active {
+    background: var(--g);
+    color: var(--d);
+  }
+}
+
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -224,21 +339,25 @@ footer {
 </header>
 
 <div id="home" class="hero">
+  <div class="hero-badge">॥ श्री ॥ परंपरा • संस्कार • एकत्रित परिवार</div>
   <h1>चक्रुपे वाडा</h1>
   <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2>
   <a href="#tree" class="btn">आमची वंशावळ पहा →</a>
 </div>
-  <div class="stats">
-    <div class="stat-box"><b>६</b><span>मुख्य शाखा</span></div>
-    <div class="stat-box"><b>५</b><span>पिढ्यांचा वारसा</span></div>
-    <div class="stat-box"><b>७०+</b><span>परिवार सदस्य</span></div>
-  </div>
+<div class="stats">
+  <div class="stat-box"><b>६</b><span>मुख्य शाखा</span></div>
+  <div class="stat-box"><b>५</b><span>पिढ्यांचा वारसा</span></div>
+  <div class="stat-box"><b>७०+</b><span>परिवार सदस्य</span></div>
+</div>
 
 <section id="history">
   <h2 class="title">आमचा इतिहास</h2>
-  <p>चक्रुपे वाडा हा केवळ दगड-विटांचा वाडा नसून, आमच्या पूर्वजांच्या कष्टाचे, संस्कारांचे आणि एकजुटीचे प्रतीक आहे. कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p>
-  <p>येथे सण-उत्सव, कौटुंबिक स्नेहसंमेलन आणि परंपरा आजही तितक्याच उत्साहाने जपल्या जातात. नवीन पिढीला आपल्या मुळांशी जोडलेले ठेवण्यासाठी हे डिजिटल व्यासपीठ तयार करण्यात आले आहे.</p>
+  <div class="hist-card">
+    <p>चक्रुपे वाडा हा केवळ दगड-विटांचा वाडा नसून, आमच्या पूर्वजांच्या कष्टाचे, संस्कारांचे आणि एकजुटीचे प्रतीक आहे. कै. नामदेवराव चक्रुपे आणि कै. गोविंदराव चक्रुपे यांच्या आशीर्वादाने बहरलेला हा वटवृक्ष आज अनेक पिढ्यांपर्यंत पसरला आहे.</p>
+    <p>येथे सण-उत्सव, कौटुंबिक स्नेहसंमेलन आणि परंपरा आजही तितक्याच उत्साहाने जपल्या जातात. नवीन पिढीला आपल्या मुळांशी जोडलेले ठेवण्यासाठी हे डिजिटल व्यासपीठ तयार करण्यात आले आहे.</p>
+  </div>
 </section>
+
 
 <section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
@@ -439,9 +558,11 @@ function C(n, g, r, img) {
 }
 
 function L(n, id) {
-  var initial = n.replace(/^\d+\.\s*(स्व\.)?/, '').trim().charAt(0);
+  var cleanName = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim();
+  var initial = cleanName.charAt(0);
   return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div><div class="role">शाखा पहा</div></a>';
 }
+
 
 
 function fill(id, a) {
