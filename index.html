@@ -48,6 +48,16 @@ footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
   #baburao .grid-baburao { grid-template-columns: 1fr; }
   #baburao .row.flex { flex-wrap: wrap; }
 }
+
+  /* सर्च बॉक्स आणि हायलाइट डिझाईन */
+.s-wrap { max-width: 450px; margin: 0 auto 20px; position: relative; }
+#s-box { width: 100%; padding: 12px 18px; border: 2px solid var(--g); border-radius: 25px; font-size: 1rem; outline: none; background: #fff; box-shadow: 0 3px 8px #0001; }
+#s-res { background: #fff; border: 1px solid #ddd; border-radius: 12px; margin-top: 5px; max-height: 240px; overflow-y: auto; text-align: left; box-shadow: 0 5px 15px #0002; display: none; }
+.s-item { display: block; padding: 10px 15px; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: var(--d); font-size: .9rem; }
+.s-item:hover { background: #fff8e7; }
+.s-item small { color: var(--m); display: block; font-size: .75rem; font-weight: bold; }
+.hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: .3s; }
+
 </style>
 </head>
 <body>
@@ -76,6 +86,11 @@ footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
 
 <section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
+    <div class="s-wrap">
+    <input type="text" id="s-box" placeholder="🔍 नाव शोधा (उदा. सुशील, मयंक, Sushil)...">
+    <div id="s-res"></div>
+  </div>
+
   <div id="root"></div>
 
   <div id="dagduji" class="detail">
@@ -303,6 +318,45 @@ var D = {
 };
 
 Object.keys(D).forEach(function(k) { fill(k, D[k]); });
+  // मराठी व इंग्रजी सर्च फंक्शन
+var trMap = {'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ः':'h','्':'','क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l','क्ष':'ksh','ज्ञ':'dny','अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+function toEng(s) {
+  return s.toLowerCase().split('').map(function(c) { return trMap[c] !== undefined ? trMap[c] : c; }).join('');
+}
+
+var sBox = document.getElementById('s-box');
+var sRes = document.getElementById('s-res');
+
+sBox.addEventListener('input', function() {
+  var q = this.value.trim().toLowerCase();
+  sRes.innerHTML = '';
+  if (!q) { sRes.style.display = 'none'; return; }
+  
+  var cards = document.querySelectorAll('.detail .card');
+  var found = 0;
+  cards.forEach(function(c) {
+    var name = c.querySelector('.name').innerText;
+    if (name.toLowerCase().indexOf(q) > -1 || toEng(name).indexOf(q) > -1) {
+      var det = c.closest('.detail');
+      var bName = det.querySelector('h3').innerText;
+      var a = document.createElement('a');
+      a.href = '#' + det.id;
+      a.className = 's-item';
+      a.innerHTML = name + '<small>' + bName + '</small>';
+      a.onclick = function() {
+        sRes.style.display = 'none';
+        document.querySelectorAll('.hl').forEach(function(h) { h.classList.remove('hl'); });
+        c.classList.add('hl');
+        setTimeout(function() { c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 150);
+      };
+      sRes.appendChild(a);
+      found++;
+    }
+  });
+  if (found === 0) sRes.innerHTML = '<div class="s-item" style="color:#888">कोणतेही नाव सापडले नाही</div>';
+  sRes.style.display = 'block';
+});
+
 </script>
 
 </body>
