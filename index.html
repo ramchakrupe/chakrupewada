@@ -148,6 +148,13 @@ header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
 
     .av { overflow: hidden; }
 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* फोटोवर क्लिक केल्यावर मोठा दिसण्यासाठी (Lightbox Modal) */
+.av img { cursor: zoom-in; transition: transform 0.2s; }
+.av img:hover { transform: scale(1.1); }
+#img-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
+#img-modal img { max-width: 90%; max-height: 75vh; border: 4px solid var(--g); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+#img-modal p { color: #fff; font-size: 1.2rem; font-weight: bold; margin-top: 14px; }
+#img-modal span { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.2rem; font-weight: bold; cursor: pointer; }
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -471,6 +478,20 @@ document.querySelectorAll('#root a.click').forEach(function(link) {
       }, 60);
     }
   });
+});
+<div id="img-modal" onclick="this.style.display='none'">
+  <span>✕</span>
+  <img id="modal-pic" src="" alt="">
+  <p id="modal-name"></p>
+</div>
+// कोणत्याही सदस्याच्या फोटोवर क्लिक केल्यावर तो मोठा दाखवण्यासाठी
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.matches('.av img')) {
+    var modal = document.getElementById('img-modal');
+    document.getElementById('modal-pic').src = e.target.src;
+    document.getElementById('modal-name').innerText = e.target.alt;
+    modal.style.display = 'flex';
+  }
 });
 
 </script>
