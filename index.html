@@ -847,6 +847,62 @@ footer {
   text-decoration: underline;
 }
 
+/* टप्पा २: नाते शोधा स्मार्ट टूल (Relationship Finder) */
+.rel-box {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, #fffdf8, #fff5e2);
+  border: 1.5px solid var(--g);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 5px 15px rgba(107, 29, 29, 0.08);
+}
+.rel-title {
+  font-weight: bold;
+  color: var(--m);
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+}
+.rel-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.rel-inputs select {
+  padding: 9px 14px;
+  border: 1.5px solid #d4b886;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--d);
+  min-width: 210px;
+  outline: none;
+}
+.rel-btn {
+  background: var(--m);
+  color: #fff;
+  border: 1.5px solid var(--g);
+  padding: 9px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+.rel-btn:hover { background: var(--d); }
+#rel-ans {
+  margin-top: 12px;
+  font-weight: bold;
+  color: var(--m);
+  font-size: 1rem;
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px dashed var(--g);
+  display: none;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -892,6 +948,16 @@ footer {
     <div class="s-wrap">
     <input type="text" id="s-box" placeholder="🔍 नाव शोधा (उदा. सुशील, मयंक, Sushil)...">
     <div id="s-res"></div>
+  </div>
+  <!-- नाते शोधा स्मार्ट टूल -->
+  <div class="rel-box">
+    <div class="rel-title">🤝 परिवारातील दोन सदस्यांमधील नाते शोधा</div>
+    <div class="rel-inputs">
+      <select id="rel-p1"><option value="">पहिली व्यक्ती निवडा...</option></select>
+      <select id="rel-p2"><option value="">दुसरी व्यक्ती निवडा...</option></select>
+      <button class="rel-btn" onclick="findRelation()">नाते पहा</button>
+    </div>
+    <div id="rel-ans"></div>
   </div>
 
   <div id="root"></div>
@@ -1305,6 +1371,88 @@ window.addEventListener('load', function() {
     setTimeout(function() { evModal.style.display = 'flex'; }, 500);
   }
 });
+// नाते शोधा टूलसाठी सर्व नावे आपोआप गोळा करणे व नाते शोधणे
+var allMembers = [];
+(function initRelFinder() {
+  var genMap = {
+    'head': 3,
+    'suresh': 4, 'arun': 4, 'om': 4, 'bharat': 4, 'ramesh': 4, 'rangnath': 4, 'subhash': 4, 'vitthal': 4, 'rajkumar': 4, 'uddhav': 4, 'shrinivas': 4, 'suhas': 4, 'pravin': 4, 'ram': 4, 'sham': 4,
+    'nitin': 5, 'ganesh': 5, 'arun-c': 5, 'shyam': 5, 'balaji': 5, 'deepak': 5, 'sushil': 5, 'suraj': 5, 'rukesh': 5, 'abhijeet': 5, 'rajkumar-c': 5, 'uddhav-c': 5, 'shrinivas-c': 5, 'suhas-c': 5, 'pravin-c': 5, 'ram-c': 5, 'sham-c': 5,
+    'nitin-c': 6, 'ganesh-c': 6, 'shyam-c': 6, 'balaji-c': 6, 'deepak-c': 6, 'sushil-c': 6, 'suraj-c': 6, 'rukesh-c': 6
+  };
+
+  allMembers.push({ name: 'स्व.नामदेवराव चक्रुपे', g: 'm', gen: 1, branch: 'root', group: 'root', spouse: false });
+  allMembers.push({ name: 'स्व.गोविंदराव नामदेवराव चक्रुपे', g: 'm', gen: 2, branch: 'root', group: 'root', spouse: false });
+
+  Object.keys(D).forEach(function(key) {
+    var branch = key.split('-')[0];
+    var subKey = key.substring(2);
+    var gen = genMap[subKey] || 5;
+    var isChildList = key.endsWith('-c');
+
+    D[key].forEach(function(person, idx) {
+      var isSpouse = (!isChildList && idx === 1 && person[1] === 'f');
+      allMembers.push({
+        name: person[0],
+        g: person[1],
+        gen: gen,
+        branch: branch,
+        group: key,
+        spouse: isSpouse
+      });
+    });
+  });
+
+  var s1 = document.getElementById('rel-p1');
+  var s2 = document.getElementById('rel-p2');
+  if (s1 && s2) {
+    allMembers.forEach(function(m, i) {
+      var opt = '<option value="' + i + '">' + m.name + '</option>';
+      s1.innerHTML += opt;
+      s2.innerHTML += opt;
+    });
+  }
+})();
+
+function findRelation() {
+  var i1 = document.getElementById('rel-p1').value;
+  var i2 = document.getElementById('rel-p2').value;
+  var ans = document.getElementById('rel-ans');
+  if (i1 === '' || i2 === '') { ans.style.display = 'block'; ans.innerText = 'कृपया दोन्ही व्यक्तींची नावे निवडा.'; return; }
+  if (i1 === i2) { ans.style.display = 'block'; ans.innerText = 'तुम्ही एकाच व्यक्तीचे नाव दोनदा निवडले आहे!'; return; }
+
+  var p1 = allMembers[i1], p2 = allMembers[i2];
+  var diff = p2.gen - p1.gen;
+  var sameBranch = (p1.branch === p2.branch);
+  var sameGroup = (p1.group === p2.group);
+  var rel = '';
+
+  if (sameGroup && !p1.group.endsWith('-c')) {
+    rel = (p1.g === 'm') ? 'पती - पत्नी (जोडपे)' : 'पत्नी - पती (जोडपे)';
+  } else if (diff === 0) {
+    if (sameGroup) rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'सख्खे भाऊ' : 'सख्ख्या बहिणी') : 'सख्खे भाऊ - बहीण';
+    else if (sameBranch) rel = 'चुलत भाऊ / बहीण (एकाच शाखेतील)';
+    else rel = 'चुलत भाऊ / बहीण (वेगवेगळ्या शाखेतील)';
+  } else if (Math.abs(diff) === 1) {
+    var older = diff > 0 ? p1 : p2;
+    var younger = diff > 0 ? p2 : p1;
+    var isParent = (older.group + '-c' === younger.group);
+    if (isParent) {
+      rel = (older.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (younger.g === 'm' ? 'मुलगा' : 'मुलगी');
+    } else {
+      rel = (older.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (younger.g === 'm' ? 'पुतण्या' : 'पुतणी');
+    }
+  } else if (Math.abs(diff) === 2) {
+    var elder = diff > 0 ? p1 : p2;
+    var grand = diff > 0 ? p2 : p1;
+    rel = (elder.g === 'm' ? 'आजोबा' : 'आजी') + ' आणि ' + (grand.g === 'm' ? 'नातू' : 'नात');
+  } else {
+    rel = (diff > 0 ? 'पणजोबा / पूर्वज' : 'पणतू / पुढील पिढी') + ' (' + Math.abs(diff) + ' पिढ्यांचे अंतर)';
+  }
+
+  ans.style.display = 'block';
+  ans.innerHTML = '✨ <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते: <span style="color:#1e40af;font-size:1.1rem">' + rel + '</span>';
+}
 
 </script>
   <div id="img-modal" onclick="this.style.display='none'">
