@@ -346,9 +346,10 @@ function C(n, g, r, img) {
 }
 
 function L(n, id) {
-  var initial = n.split('.')[1].trim().charAt(0);
+  var initial = n.replace(/^\d+\.\s*(स्व\.)?/, '').trim().charAt(0);
   return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div><div class="role">शाखा पहा</div></a>';
 }
+
 
 function fill(id, a) {
   var e = document.getElementById(id);
@@ -479,11 +480,7 @@ document.querySelectorAll('#root a.click').forEach(function(link) {
     }
   });
 });
-<div id="img-modal" onclick="this.style.display='none'">
-  <span>✕</span>
-  <img id="modal-pic" src="" alt="">
-  <p id="modal-name"></p>
-</div>
+
 // कोणत्याही सदस्याच्या फोटोवर क्लिक केल्यावर तो मोठा दाखवण्यासाठी
 document.addEventListener('click', function(e) {
   if (e.target && e.target.matches('.av img')) {
@@ -495,6 +492,10 @@ document.addEventListener('click', function(e) {
 });
 
 </script>
-
+  <div id="img-modal" onclick="this.style.display='none'">
+  <span>✕</span>
+  <img id="modal-pic" src="" alt="">
+  <p id="modal-name"></p>
+</div>
 </body>
 </html>
