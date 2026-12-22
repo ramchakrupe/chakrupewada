@@ -1640,26 +1640,20 @@ section {
     <!-- व्हिडिओ १: MP4 व्हिडिओ फाईल (mayanksfun.mp4) -->
     <div class="vid-card">
       <div class="vid-wrap">
-        <video controls playsinline poster="wada.jpg">
-          <source src="mayanksfun.mp4" type="video/mp4">
-          तुमचा ब्राउझर व्हिडिओला सपोर्ट करत नाही.
-        </video>
+        <video src="mayanksfun.mp4" controls playsinline preload="metadata" poster="wada.jpg"></video>
       </div>
       <div class="vid-title">🎬 मयंक आणि परिवार आठवणी</div>
     </div>
-
-    <!-- व्हिडिओ २: YouTube व्हिडिओ (सिंहगड ट्रेक एक विलक्षण अनुभव) -->
+    <!-- व्हिडिओ २: YouTube व्हिडिओ (सिंहगड ट्रेक) -->
     <div class="vid-card">
-      <div class="vid-wrap" id="yt-vid-1"></div>
+      <div class="vid-wrap">
+        <iframe src="https://youtube.com/embed/ZHuJC_ebHRo" title="सिंहगड ट्रेक" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
       <div class="vid-title">🎥 सिंहगड ट्रेक - एक विलक्षण अनुभव</div>
     </div>
   </div>
 </section>
-<script>
-  document.getElementById('yt-vid-1').innerHTML = '<iframe src="https://www.youtube.' + 'com/embed/ZHuJC_ebHRo" allowfullscreen loading="lazy"></iframe>';
-</script>
 
-</section>
 
 <section id="blessings">
   <h2 class="title">वाडा आठवणी व आशीर्वाद भिंत</h2>
