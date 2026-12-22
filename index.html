@@ -5,19 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>चक्रुपे वाडा</title>
 <style>
-  /* बाबुराव शाखेची स्वच्छ आणि बाजूबाजूला दिसणारी मांडणी (रेषांशिवाय) */
-#baburao .grid-baburao { grid-template-columns: 0.65fr 1.65fr 1.65fr; gap: 10px; }
-#baburao .row.flex { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
-#baburao .row.flex > div { flex: 1; }
-#baburao .card { min-width: 85px; max-width: 47%; padding: 8px 4px; margin: 2px; }
-#baburao .name { font-size: .78rem; }
-#b-rangnath .card { max-width: 100%; }
-
-@media(max-width: 950px) {
-  #baburao .grid-baburao { grid-template-columns: 1fr; }
-  #baburao .row.flex { flex-wrap: wrap; }
-}
-:root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
+  :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
 body{background:var(--c);color:var(--d);line-height:1.5;text-align:center}
 header{background:var(--d);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
@@ -48,6 +36,18 @@ section{padding:40px 3%;max-width:1250px;margin:auto}
 .row{border-top:1px dashed #ccc;padding-top:10px;margin-top:10px}
 .flex{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
 footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
+/* बाबुराव शाखेची स्वच्छ आणि बाजूबाजूला दिसणारी मांडणी (रेषांशिवाय) */
+#baburao .grid-baburao { grid-template-columns: 0.65fr 1.65fr 1.65fr; gap: 10px; }
+#baburao .row.flex { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
+#baburao .row.flex > div { flex: 1; }
+#baburao .card { min-width: 85px; max-width: 47%; padding: 8px 4px; margin: 2px; }
+#baburao .name { font-size: .78rem; }
+#b-rangnath .card { max-width: 100%; }
+
+@media(max-width: 950px) {
+  #baburao .grid-baburao { grid-template-columns: 1fr; }
+  #baburao .row.flex { flex-wrap: wrap; }
+}
 </style>
 </head>
 <body>
