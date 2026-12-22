@@ -424,6 +424,74 @@ nav a:hover {
   nav a { font-size: 0.8rem; padding: 5px 10px; background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.35); }
   .sep { display: none; }
 }
+/* आधुनिक संपर्क पॉप-अप कार्ड (Contact Modal) */
+#contact-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(20, 10, 5, 0.8);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.c-card {
+  background: linear-gradient(135deg, #fffdf9, #fff5e4);
+  border: 2px solid var(--g);
+  border-top: 6px solid var(--m);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.25s ease;
+}
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.c-close {
+  position: absolute;
+  top: 12px; right: 16px;
+  font-size: 1.5rem;
+  color: var(--m);
+  cursor: pointer;
+  font-weight: bold;
+}
+.c-card h3 {
+  font-family: 'Rozha One', serif;
+  font-size: 1.7rem;
+  color: var(--m);
+  margin-bottom: 6px;
+}
+.c-sub { font-size: 0.88rem; color: #555; margin-bottom: 18px; }
+.c-info {
+  background: #fff;
+  border: 1px solid #e5d5b5;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.c-btns { display: flex; flex-direction: column; gap: 10px; }
+.c-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: 0.2s;
+}
+.c-btn:hover { transform: translateY(-2px); }
+.c-call { background: var(--m); border: 1.5px solid var(--g); }
+.c-wa { background: #25D366; }
+.c-mail { background: var(--d); }
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -438,7 +506,8 @@ nav a:hover {
     <a href="#history">इतिहास</a><span class="sep">|</span>
     <a href="#events">कार्यक्रम</a><span class="sep">|</span>
     <a href="#gallery">गॅलरी</a><span class="sep">|</span>
-    <a href="#contact">संपर्क</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('contact-modal').style.display='flex'">संपर्क</a>
+
   </nav>
 
 </header>
@@ -828,6 +897,21 @@ window.addEventListener('scroll', function() {
 </a>
 
 <button id="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="वर जा">↑</button>
+<div id="contact-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="c-card">
+    <span class="c-close" onclick="document.getElementById('contact-modal').style.display='none'">✕</span>
+    <h3>चक्रुपे वाडा संपर्क</h3>
+    <p class="c-sub">वंशावळीत नवीन नाव, फोटो किंवा कार्यक्रमाची माहिती जोडण्यासाठी थेट संपर्क साधा:</p>
+    <div class="c-info">
+      📍 <b>पत्ता:</b> चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१
+    </div>
+    <div class="c-btns">
+      <a href="tel:+919359912280" class="c-btn c-call">📞 थेट कॉल करा (+91 9359912280)</a>
+      <a href="whatsapp://send?phone=919359912280&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%87%20%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%88%E0%A4%9F%E0%A4%B5%E0%A4%B0%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%85%E0%A4%AA%E0%A4%A1%E0%A5%87%E0%A4%9F%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." class="c-btn c-wa">💬 व्हॉट्सॲपवर मेसेज पाठवा</a>
+      <a href="mailto:info@chakrupewada.in" class="c-btn c-mail">✉️ info@chakrupewada.in</a>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
