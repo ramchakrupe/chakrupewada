@@ -792,6 +792,24 @@ footer {
   line-height: 1.75;
   color: var(--d);
 }
+/* आजचे वाढदिवस बॅनर डिझाईन (Birthday Banner) */
+#bday-banner {
+  display: none;
+  background: linear-gradient(135deg, #6b1d1d, #9b2226, #6b1d1d);
+  color: #fff;
+  border-bottom: 3px solid var(--g);
+  padding: 12px 15px;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(107, 29, 29, 0.35);
+  animation: glowBanner 2s infinite alternate;
+}
+#bday-banner span {
+  color: var(--g);
+  font-size: 1.12rem;
+  text-decoration: underline;
+}
+@keyframes glowBanner { from { box-shadow: 0 2px 10px rgba(212,175,55,0.2); } to { box-shadow: 0 4px 20px rgba(212,175,55,0.6); } }
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -816,7 +834,7 @@ footer {
     <a href="javascript:void(0)" onclick="document.getElementById('contact-modal').style.display='flex'">संपर्क</a>
 
   </nav>
-
+<div id="bday-banner"></div>
 </header>
 
 <div id="home" class="hero">
@@ -1228,6 +1246,27 @@ window.addEventListener('load', function() {
     }
   }, 600);
 });
+// वाढदिवसाची यादी (फक्त 'महिना-तारीख' या स्वरूपात उदा. '12-22' म्हणजे २२ डिसेंबर)
+var birthdays = [
+  { date: '12-22', name: 'राम मधुकर चक्रुपे' },
+  { date: '01-15', name: 'सुशील सुभाष चक्रुपे' },
+  { date: '05-10', name: 'मयंक राम चक्रुपे' }
+];
+
+(function checkBirthday() {
+  var today = new Date();
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var dd = String(today.getDate()).padStart(2, '0');
+  var todayStr = mm + '-' + dd;
+
+  var todayBdays = birthdays.filter(function(b) { return b.date === todayStr; });
+  if (todayBdays.length > 0) {
+    var names = todayBdays.map(function(b) { return '<span>' + b.name + '</span>'; }).join(' आणि ');
+    var banner = document.getElementById('bday-banner');
+    banner.innerHTML = '🎂 आज चक्रुपे परिवारातील ' + names + ' यांचा वाढदिवस आहे! परिवारातर्फे हार्दिक शुभेच्छा! 🎉';
+    banner.style.display = 'block';
+  }
+})();
 
 </script>
   <div id="img-modal" onclick="this.style.display='none'">
