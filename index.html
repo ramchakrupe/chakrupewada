@@ -201,6 +201,13 @@ footer {
   color: #ccc;
 }
 
+    /* फोटो गॅलरी ग्रिड आणि क्लिक इफेक्ट */
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 1100px; margin: 15px auto 0; }
+.gal-card { background: #fff; padding: 8px; border-radius: 12px; border: 1.5px solid #e5d5b5; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: 0.25s; }
+.gal-card:hover { transform: translateY(-4px); border-color: var(--g); }
+.gal-card img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; cursor: zoom-in; display: block; }
+.gal-card p { font-size: 0.85rem; font-weight: bold; color: var(--m); margin-top: 8px; }
+
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -376,8 +383,21 @@ footer {
 
 <section id="gallery">
   <h2 class="title">फोटो गॅलरी</h2>
-  <div><img src="wada.jpg" alt="वाडा" style="max-width:350px;border-radius:8px"></div>
+  <div class="gal-grid">
+    <div class="gal-card">
+      <img src="wada.jpg" alt="ऐतिहासिक चक्रुपे वाडा">
+      <p>ऐतिहासिक चक्रुपे वाडा</p>
+    </div>
+    <!-- नवीन फोटो जोडण्यासाठी खालील भाग कॉपी-पेस्ट करा आणि फोटोचे नाव बदला -->
+    <!--
+    <div class="gal-card">
+      <img src="photo2.jpg" alt="कौटुंबिक स्नेहसंमेलन">
+      <p>कौटुंबिक स्नेहसंमेलन</p>
+    </div>
+    -->
+  </div>
 </section>
+
 
 <footer>
   <div class="f-grid">
@@ -556,7 +576,7 @@ document.querySelectorAll('#root a.click').forEach(function(link) {
 
 // कोणत्याही सदस्याच्या फोटोवर क्लिक केल्यावर तो मोठा दाखवण्यासाठी
 document.addEventListener('click', function(e) {
-  if (e.target && e.target.matches('.av img')) {
+  if (e.target && e.target.matches('.av img,.gal-card img')) {
     var modal = document.getElementById('img-modal');
     document.getElementById('modal-pic').src = e.target.src;
     document.getElementById('modal-name').innerText = e.target.alt;
