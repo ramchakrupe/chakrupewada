@@ -1204,6 +1204,146 @@ footer {
   background: var(--m);
   color: var(--g);
 }
+/* ================= भाग १: भारदस्त शाही रंगसंगती व आधुनिक UI ================= */
+body {
+  background-color: #fbf6ed;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px), radial-gradient(rgba(107, 29, 29, 0.06) 1px, #fbf6ed 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* नोटिफिकेशन बेल व पॉप-अप (Notification System) */
+.notif-btn {
+  position: relative;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1.5px solid var(--g);
+  color: var(--g);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin-left: 8px;
+  transition: 0.25s;
+}
+.notif-btn:hover { background: var(--g); color: var(--d); transform: scale(1.08); }
+.notif-dot {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 11px; height: 11px;
+  background: #ff2a2a;
+  border: 2px solid #1f120b;
+  border-radius: 50%;
+  animation: pulseDot 1.5s infinite;
+}
+@keyframes pulseDot { 0% { transform: scale(0.9); } 50% { transform: scale(1.25); } 100% { transform: scale(0.9); } }
+
+#notif-panel {
+  display: none;
+  position: fixed;
+  top: 68px; right: 4%;
+  width: 320px; max-width: 92vw;
+  background: linear-gradient(145deg, #2c130e, #4a1515);
+  color: #fff;
+  border: 2px solid var(--g);
+  border-radius: 16px;
+  padding: 16px;
+  z-index: 9998;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: left;
+}
+#notif-panel h4 { color: var(--g); border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 8px; margin-bottom: 10px; font-size: 1rem; }
+.n-item { background: rgba(255,255,255,0.07); padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.85rem; border-left: 3px solid var(--g); }
+.n-item small { color: var(--g); display: block; font-size: 0.72rem; margin-bottom: 3px; }
+
+/* प्रत्येक सेक्शनला भारदस्त रॉयल लूक */
+section {
+  margin: 28px auto;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(74, 14, 14, 0.06);
+  padding: 40px 3%;
+}
+.title {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  background: linear-gradient(to right, #5a1212, #9b2226, #5a1212);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 3px solid var(--g);
+  padding: 0 15px 6px;
+}
+
+/* डिजिटल थीम असलेले 'कौटुंबिक कार्यक्रम' बॅनर्स (Digital Event Banners) */
+.dig-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.dig-banner {
+  background: linear-gradient(135deg, #3b0d0d 0%, #6b1d1d 50%, #2c0b0b 100%);
+  color: #fff;
+  border: 2px solid var(--g);
+  border-radius: 20px;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(74, 14, 14, 0.28);
+  transition: transform 0.3s ease;
+}
+.dig-banner::after {
+  content: "✦";
+  position: absolute;
+  bottom: -15px; right: 10px;
+  font-size: 5rem;
+  color: rgba(212, 175, 55, 0.08);
+  pointer-events: none;
+}
+.dig-banner:hover { transform: translateY(-6px); box-shadow: 0 16px 35px rgba(212, 175, 55, 0.35); }
+.dig-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff3b0, #d4af37);
+  color: #2c0b0b;
+  font-weight: bold;
+  font-size: 0.78rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.dig-banner h3 { font-family: 'Rozha One', serif; color: var(--g); font-size: 1.55rem; margin-bottom: 8px; }
+.dig-banner p { font-size: 0.92rem; color: #f5ebe0; line-height: 1.65; }
+
+/* कार्यक्रमांचे व्हिडिओ गॅलरी (Video Gallery) */
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 15px auto 0;
+}
+.vid-card {
+  background: #2c1e16;
+  border: 2px solid var(--g);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+}
+.vid-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
+.vid-wrap iframe, .vid-wrap video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.vid-title { padding: 12px 15px; color: var(--g); font-weight: bold; font-size: 0.95rem; background: linear-gradient(90deg, #2c1e16, #4a1515); }
+
+/* यशोगाथा व आशीर्वाद भिंतीला गडद शाही उजाळा */
+.ach-card, .bless-card {
+  background: linear-gradient(145deg, #ffffff, #fdf2dc);
+  border: 1.5px solid #d4af37;
+  box-shadow: 0 10px 25px rgba(107, 29, 29, 0.1);
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -1226,6 +1366,7 @@ footer {
     </div>
     <a href="#gallery">गॅलरी</a><span class="sep">|</span>
     <a href="javascript:void(0)" onclick="document.getElementById('contact-modal').style.display='flex'">संपर्क</a>
+    <button class="notif-btn" onclick="toggleNotif()" title="नवीन अपडेट्स">🔔<span id="n-dot" class="notif-dot"></span></button>
 
   </nav>
 
@@ -1243,6 +1384,11 @@ footer {
   <div class="stat-box"><b>७०+</b><span>परिवार सदस्य</span></div>
 </div>
 
+<div id="notif-panel">
+  <h4>🔔 ताज्या घडामोडी व अपडेट्स</h4>
+  <div class="n-item"><small>नवीन सुविधा • २०२६</small>परिवारातील 'नाते शोधा' टूल आणि वाढदिवस शुभेच्छा कार्ड सुरू झाले आहे!</div>
+  <div class="n-item"><small>स्नेहसंमेलन अपडेट</small>चक्रुपे परिवार स्नेहसंमेलन २०२६ चे नियोजन सुरू आहे.</div>
+</div>
 
 <section id="tree">
   <h2 class="title">चक्रुपे परिवार वंशावळ</h2>
@@ -1418,24 +1564,26 @@ footer {
 </section>
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
 <section id="events">
-  <h2 class="title">कौटुंबिक कार्यक्रम</h2>
-  <div class="info-grid">
-    <div id="bday" class="info-box">
-      <span class="tag-date">शुभेच्छा सोहळा</span>
-      <h3>🎂 वाढदिवस</h3>
-      <p>चक्रुपे परिवारातील सर्व लहान-थोर सदस्यांचे वाढदिवस येथे साजरे केले जातात आणि सर्वांकडून शुभेच्छा दिल्या जातात.</p>
+  <section id="events">
+  <h2 class="title">कौटुंबिक कार्यक्रम व डिजिटल निमंत्रणे</h2>
+  <div class="dig-banner-grid">
+    <div id="bday" class="dig-banner">
+      <span class="dig-badge">🎂 अभिष्टचिंतन सोहळा</span>
+      <h3>वाढदिवस शुभेच्छा</h3>
+      <p>चक्रुपे परिवारातील सर्व सदस्यांचे वाढदिवस डिजिटल पद्धतीने साजरे केले जातात. आज कोणाचा वाढदिवस असल्यास मुख्य पानावर विशेष कार्ड झळकते.</p>
     </div>
-    <div id="wedding" class="info-box">
-      <span class="tag-date">मंगल सोहळा</span>
-      <h3>💍 विवाह सोहळा</h3>
-      <p>परिवारातील आगामी विवाह सोहळ्यांची तारीख, मुहूर्त आणि ठिकाणाची सविस्तर माहिती येथे दिली जाईल.</p>
+    <div id="wedding" class="dig-banner">
+      <span class="dig-badge">💍 शुभमंगल सावधान</span>
+      <h3>विवाह सोहळा निमंत्रण</h3>
+      <p>परिवारातील आगामी विवाह सोहळ्यांची डिजिटल निमंत्रण पत्रिका, तारीख, मुहूर्त आणि स्थळाची सविस्तर माहिती येथे प्रसिद्ध केली जाईल.</p>
     </div>
-    <div id="dharmik" class="info-box">
-      <span class="tag-date">परंपरा व भक्ती</span>
-      <h3>🪔 धार्मिक कार्यक्रम</h3>
-      <p>कुलदैवत पूजा, सत्यनारायण महापूजा, यात्रा आणि वाड्यावरील सर्व वार्षिक धार्मिक विधींची माहिती.</p>
+    <div id="dharmik" class="dig-banner">
+      <span class="dig-badge">🪔 कुलधर्म व कुलाचार</span>
+      <h3>धार्मिक कार्यक्रम व यात्रा</h3>
+      <p>कुलदैवत पूजा, सत्यनारायण महापूजा, भोइसमुद्रगा ग्रामदैवत यात्रा आणि वाड्यावरील सर्व वार्षिक धार्मिक विधींचे वेळापत्रक.</p>
     </div>
   </div>
+
 </section>
 <section id="achievements">
   <h2 class="title">परिवार अभिमान व यशोगाथा</h2>
@@ -1847,6 +1995,28 @@ function findRelation() {
 
   ans.style.display = 'block';
   ans.innerHTML = '✨ <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते: <span style="color:#1e40af;font-size:1.1rem">' + rel + '</span>';
+}
+// नोटिफिकेशन बेल व नवीन अपडेट अलर्ट (Android, iOS व Laptop साठी)
+var SITE_VERSION = 'v1.1'; // जेव्हा नवीन अपडेट कराल तेव्हा हे 'v1.2', 'v1.3' असे बदला
+
+(function checkUpdates() {
+  var seen = localStorage.getItem('chakrupe_ver');
+  var dot = document.getElementById('n-dot');
+  if (seen === SITE_VERSION && dot) {
+    dot.style.display = 'none';
+  }
+})();
+
+function toggleNotif() {
+  var panel = document.getElementById('notif-panel');
+  var dot = document.getElementById('n-dot');
+  if (panel.style.display === 'block') {
+    panel.style.display = 'none';
+  } else {
+    panel.style.display = 'block';
+    if (dot) dot.style.display = 'none';
+    localStorage.setItem('chakrupe_ver', SITE_VERSION);
+  }
 }
 
 </script>
