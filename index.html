@@ -4,7 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>चक्रुपे वाडा</title>
-  /* आधुनिक फॅमिली ट्री कनेक्टर रेषा आणि पती-पत्नी जोडी डिझाईन */
+  <style>
+  :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
+body{background:var(--c);color:var(--d);line-height:1.5;text-align:center}
+header{background:var(--d);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;color:var(--g);font-weight:bold;text-decoration:none}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold}
+.hero{height:65vh;background:linear-gradient(#0008,#0009),url('wada.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px}
+.hero h1{font-size:3rem;color:var(--g)}
+section{padding:40px 3%;max-width:1250px;margin:auto}
+.title{font-size:1.9rem;color:var(--m);margin-bottom:20px;border-bottom:2px solid var(--g);display:inline-block;padding-bottom:4px}
+.card{display:inline-block;background:#fff;padding:8px 6px;margin:3px;border-radius:10px;box-shadow:0 2px 6px #0002;min-width:105px;max-width:46%;vertical-align:top;text-decoration:none;color:inherit}
+.click{cursor:pointer;border:2px solid #e5d5b5;transition:.2s}
+.click:hover{background:#fff8e7;border-color:var(--g);transform:translateY(-3px)}
+.av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#f3f3f3}
+.m .av{border:3px solid var(--b);color:var(--b)}
+.f .av{border:3px solid var(--p);color:var(--p)}
+.name{font-weight:bold;font-size:.85rem}
+.role{font-size:.72rem;color:#666}
+.detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
+.detail:target{display:block}
+.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;padding:7px 16px;border-radius:20px;font-weight:bold;margin:8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;align-items:start}
+.grid2-asym{display:grid;grid-template-columns:1.7fr 1fr;gap:15px;margin-top:15px;align-items:start}
+.grid-baburao{display:grid;grid-template-columns:0.8fr 1.6fr 1.6fr;gap:15px;margin-top:15px;align-items:start}
+@media(max-width:950px){.grid2,.grid2-asym,.grid-baburao{grid-template-columns:1fr}}
+.sub{border:2px solid #e2d5c1;border-radius:12px;padding:14px;background:#fffaf2;margin-top:12px}
+.grid3 .sub,.grid2 .sub,.grid2-asym .sub,.grid-baburao .sub{margin-top:0}
+.row{border-top:1px dashed #ccc;padding-top:10px;margin-top:10px}
+.flex{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
+/* बाबुराव शाखेची स्वच्छ आणि बाजूबाजूला दिसणारी मांडणी (रेषांशिवाय) */
+#baburao .grid-baburao { grid-template-columns: 0.65fr 1.65fr 1.65fr; gap: 10px; }
+#baburao .row.flex { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
+#baburao .row.flex > div { flex: 1; }
+#baburao .card { min-width: 85px; max-width: 47%; padding: 8px 4px; margin: 2px; }
+#baburao .name { font-size: .78rem; }
+#b-rangnath .card { max-width: 100%; }
+
+@media(max-width: 950px) {
+  #baburao .grid-baburao { grid-template-columns: 1fr; }
+  #baburao .row.flex { flex-wrap: wrap; }
+}
+
+  /* सर्च बॉक्स आणि हायलाइट डिझाईन */
+.s-wrap { max-width: 450px; margin: 0 auto 20px; position: relative; }
+#s-box { width: 100%; padding: 12px 18px; border: 2px solid var(--g); border-radius: 25px; font-size: 1rem; outline: none; background: #fff; box-shadow: 0 3px 8px #0001; }
+#s-res { background: #fff; border: 1px solid #ddd; border-radius: 12px; margin-top: 5px; max-height: 240px; overflow-y: auto; text-align: left; box-shadow: 0 5px 15px #0002; display: none; }
+.s-item { display: block; padding: 10px 15px; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: var(--d); font-size: .9rem; }
+.s-item:hover { background: #fff8e7; }
+.s-item small { color: var(--m); display: block; font-size: .75rem; font-weight: bold; }
+.hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: .3s; }
+/* आधुनिक फॅमिली ट्री कनेक्टर रेषा आणि पती-पत्नी जोडी डिझाईन */
 .detail .row {
   position: relative;
   border-top: none !important;
@@ -74,60 +127,6 @@
 .detail .row .card {
   border-top: 3px solid var(--m);
 }
-
-<style>
-  :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
-body{background:var(--c);color:var(--d);line-height:1.5;text-align:center}
-header{background:var(--d);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:1.5rem;color:var(--g);font-weight:bold;text-decoration:none}
-nav a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold}
-.hero{height:65vh;background:linear-gradient(#0008,#0009),url('wada.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px}
-.hero h1{font-size:3rem;color:var(--g)}
-section{padding:40px 3%;max-width:1250px;margin:auto}
-.title{font-size:1.9rem;color:var(--m);margin-bottom:20px;border-bottom:2px solid var(--g);display:inline-block;padding-bottom:4px}
-.card{display:inline-block;background:#fff;padding:8px 6px;margin:3px;border-radius:10px;box-shadow:0 2px 6px #0002;min-width:105px;max-width:46%;vertical-align:top;text-decoration:none;color:inherit}
-.click{cursor:pointer;border:2px solid #e5d5b5;transition:.2s}
-.click:hover{background:#fff8e7;border-color:var(--g);transform:translateY(-3px)}
-.av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#f3f3f3}
-.m .av{border:3px solid var(--b);color:var(--b)}
-.f .av{border:3px solid var(--p);color:var(--p)}
-.name{font-weight:bold;font-size:.85rem}
-.role{font-size:.72rem;color:#666}
-.detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
-.detail:target{display:block}
-.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;padding:7px 16px;border-radius:20px;font-weight:bold;margin:8px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;align-items:start}
-.grid2-asym{display:grid;grid-template-columns:1.7fr 1fr;gap:15px;margin-top:15px;align-items:start}
-.grid-baburao{display:grid;grid-template-columns:0.8fr 1.6fr 1.6fr;gap:15px;margin-top:15px;align-items:start}
-@media(max-width:950px){.grid2,.grid2-asym,.grid-baburao{grid-template-columns:1fr}}
-.sub{border:2px solid #e2d5c1;border-radius:12px;padding:14px;background:#fffaf2;margin-top:12px}
-.grid3 .sub,.grid2 .sub,.grid2-asym .sub,.grid-baburao .sub{margin-top:0}
-.row{border-top:1px dashed #ccc;padding-top:10px;margin-top:10px}
-.flex{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
-/* बाबुराव शाखेची स्वच्छ आणि बाजूबाजूला दिसणारी मांडणी (रेषांशिवाय) */
-#baburao .grid-baburao { grid-template-columns: 0.65fr 1.65fr 1.65fr; gap: 10px; }
-#baburao .row.flex { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
-#baburao .row.flex > div { flex: 1; }
-#baburao .card { min-width: 85px; max-width: 47%; padding: 8px 4px; margin: 2px; }
-#baburao .name { font-size: .78rem; }
-#b-rangnath .card { max-width: 100%; }
-
-@media(max-width: 950px) {
-  #baburao .grid-baburao { grid-template-columns: 1fr; }
-  #baburao .row.flex { flex-wrap: wrap; }
-}
-
-  /* सर्च बॉक्स आणि हायलाइट डिझाईन */
-.s-wrap { max-width: 450px; margin: 0 auto 20px; position: relative; }
-#s-box { width: 100%; padding: 12px 18px; border: 2px solid var(--g); border-radius: 25px; font-size: 1rem; outline: none; background: #fff; box-shadow: 0 3px 8px #0001; }
-#s-res { background: #fff; border: 1px solid #ddd; border-radius: 12px; margin-top: 5px; max-height: 240px; overflow-y: auto; text-align: left; box-shadow: 0 5px 15px #0002; display: none; }
-.s-item { display: block; padding: 10px 15px; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: var(--d); font-size: .9rem; }
-.s-item:hover { background: #fff8e7; }
-.s-item small { color: var(--m); display: block; font-size: .75rem; font-weight: bold; }
-.hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: .3s; }
 
 </style>
 </head>
