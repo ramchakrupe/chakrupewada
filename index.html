@@ -155,6 +155,51 @@ header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
 #img-modal img { max-width: 90%; max-height: 75vh; border: 4px solid var(--g); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
 #img-modal p { color: #fff; font-size: 1.2rem; font-weight: bold; margin-top: 14px; }
 #img-modal span { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.2rem; font-weight: bold; cursor: pointer; }
+/* ३-कॉलम आधुनिक फुटर डिझाईन */
+footer {
+  background: linear-gradient(135deg, #2c1e16, #4a1515);
+  color: #f5efe6;
+  padding: 40px 5% 15px;
+  margin-top: 40px;
+  border-top: 3px solid var(--g);
+  text-align: center;
+}
+.f-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  align-items: center;
+}
+.f-col h4 {
+  color: var(--g);
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.f-col p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #e6dfd5;
+  margin-bottom: 8px;
+}
+.f-map iframe {
+  width: 100%;
+  height: 210px;
+  border: 2px solid var(--g);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.f-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 15px;
+  font-size: 0.85rem;
+  color: #ccc;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -334,7 +379,30 @@ header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
   <div><img src="wada.jpg" alt="वाडा" style="max-width:350px;border-radius:8px"></div>
 </section>
 
-<footer>© २०२६ चक्रुपे वाडा (chakrupewada.in)</footer>
+<footer>
+  <div class="f-grid">
+    <!-- डावा कॉलम: आमच्याबद्दल -->
+    <div class="f-col">
+      <h4>चक्रुपे वाडा</h4>
+      <p>चक्रुपे परिवार हा परंपरा, संस्कार आणि एकजुटीचा वारसा जपणारा एकत्रित परिवार आहे. सर्व पिढ्यांना एका डिजिटल धाग्यात जोडण्यासाठी हे व्यासपीठ तयार केले आहे.</p>
+    </div>
+
+    <!-- मधला कॉलम: नकाशा -->
+    <div class="f-col f-map">
+      <iframe src="https://google.com" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- उजवा कॉलम: पत्ता व संपर्क -->
+    <div class="f-col">
+      <h4>वाड्याचा पत्ता</h4>
+      <p>📍 चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातुर, जि. लातुर, महाराष्ट्र</p>
+      <h4 style="margin-top:12px">संपर्क साधा</h4>
+      <p>📞 संपर्क: +91 9359912280<br> </p>
+    </div>
+  </div>
+  <div class="f-copy">© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in) | सर्व हक्क राखीव</div>
+</footer>
+
 <script>
 function C(n, g, r, img) {
   var letter = n.replace('स्व.', '').trim().charAt(0);
