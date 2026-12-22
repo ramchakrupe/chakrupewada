@@ -492,6 +492,45 @@ nav a:hover {
 .c-call { background: var(--m); border: 1.5px solid var(--g); }
 .c-wa { background: #25D366; }
 .c-mail { background: var(--d); }
+/* कार्यक्रम सब-मेन्यू (Dropdown) डिझाईन */
+.drop {
+  position: relative;
+  display: inline-block;
+}
+.drop-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c1e16;
+  border: 1.5px solid var(--g);
+  border-radius: 12px;
+  min-width: 170px;
+  padding: 6px;
+  z-index: 999;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  margin-top: 6px;
+}
+.drop:hover .drop-menu,
+.drop:focus-within .drop-menu {
+  display: block;
+}
+.drop-menu a {
+  display: block;
+  padding: 8px 12px;
+  margin: 2px 0;
+  font-size: 0.86rem;
+  border-radius: 8px;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+}
+.drop-menu a:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: var(--g);
+  transform: none;
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -504,7 +543,14 @@ nav a:hover {
     <a href="#home">मुख्य पान</a><span class="sep">|</span>
     <a href="#tree">वंशावळ</a><span class="sep">|</span>
     <a href="#history">इतिहास</a><span class="sep">|</span>
-    <a href="#events">कार्यक्रम</a><span class="sep">|</span>
+        <div class="drop">
+      <a href="#events">कार्यक्रम ▾</a>
+      <div class="drop-menu">
+        <a href="#bday">🎂 वाढदिवस</a>
+        <a href="#wedding">💍 विवाह सोहळा</a>
+        <a href="#dharmik">🪔 धार्मिक कार्यक्रम</a>
+      </div>
+    </div>
     <a href="#gallery">गॅलरी</a><span class="sep">|</span>
     <a href="javascript:void(0)" onclick="document.getElementById('contact-modal').style.display='flex'">संपर्क</a>
 
