@@ -805,47 +805,101 @@ footer {
   align-items: center;
   padding: 20px;
 }
+/* लेटेस्ट स्टायलिश वाढदिवस पॉप-अप कार्ड (Ultra-Stylish Birthday Card) */
 .bday-card {
-  background: linear-gradient(145deg, #6b1d1d, #3b0d0d);
+  background: radial-gradient(circle at top, #7a1c1c 0%, #2c0b0b 100%);
   color: #fff;
   border: 2.5px solid var(--g);
-  border-radius: 22px;
-  padding: 30px 24px;
+  border-radius: 26px;
+  padding: 32px 24px 26px;
   max-width: 440px;
   width: 100%;
   position: relative;
   text-align: center;
-  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.45);
-  animation: evPop 0.35s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.45);
+  animation: evPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
 }
-.bday-close {
-  position: absolute;
-  top: 12px; right: 16px;
-  width: 32px; height: 32px;
-  line-height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+.bday-card::before {
+  content: "✦  ॥ अभिष्टचिंतन ॥  ✦";
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
   color: var(--g);
-  font-size: 1.2rem;
-  font-weight: bold;
-  cursor: pointer;
+  margin-bottom: 10px;
+  opacity: 0.9;
 }
-.bday-close:hover { background: var(--g); color: var(--d); }
+.bday-pic-wrap {
+  width: 105px;
+  height: 105px;
+  margin: 6px auto 14px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #fff3b0, #d4af37, #996515);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bday-pic-wrap img, .bday-letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2c1e16;
+  color: var(--g);
+  font-family: 'Rozha One', serif;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .bday-card h3 {
   font-family: 'Rozha One', serif;
-  color: var(--g);
-  font-size: 1.8rem;
-  margin-bottom: 10px;
+  background: linear-gradient(to bottom, #fff8d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
 }
-.bday-card p { font-size: 1.05rem; line-height: 1.7; color: #f8f1e5; }
 .bday-card span.b-name {
-  display: block;
-  font-size: 1.35rem;
-  color: var(--g);
+  display: inline-block;
+  font-size: 1.3rem;
+  color: #2c0b0b;
+  background: linear-gradient(135deg, #fff3b0, #d4af37);
+  padding: 5px 20px;
+  border-radius: 25px;
   font-weight: bold;
-  margin: 8px 0;
-  text-decoration: underline;
+  margin: 8px 0 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-decoration: none;
 }
+.bday-msg {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #f5ebe0;
+  margin-bottom: 18px;
+}
+.bday-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bday-wa {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border: 1.5px solid #fff;
+  box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+}
+
 
 /* टप्पा २: नाते शोधा स्मार्ट टूल (Relationship Finder) */
 .rel-box {
@@ -1421,37 +1475,46 @@ window.addEventListener('scroll', function() {
     topBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
   }
 });
-// १. वाढदिवसाची यादी ('महिना-तारीख' उदा. '12-22' म्हणजे २२ डिसेंबर)
+// १. वाढदिवसाची यादी (फोटो असल्यास img मध्ये फाईलचे नाव लिहा, नसेल तर '' ठेवा)
 var birthdays = [
-  { date: '12-22', name: 'राम मधुकर चक्रुपे' },
-  { date: '01-15', name: 'सुशील सुभाष चक्रुपे' },
-  { date: '02-22', name: 'मयंक राम चक्रुपे' }
+  { date: '12-22', name: 'राम मधुकर चक्रुपे', img: 'ram.jpg' },
+  { date: '01-15', name: 'सुशील सुभाष चक्रुपे', img: '' },
+  { date: '02-22', name: 'मयंक राम चक्रुपे', img: '' }
 ];
 
-// २. वेबसाईट उघडल्यावर आधी वाढदिवस आणि नंतर कार्यक्रमाचा पॉप-अप दाखवण्यासाठी
+// २. आजचा वाढदिवस तपासणे, फोटो दाखवणे आणि WhatsApp शुभेच्छा लिंक तयार करणे
 window.addEventListener('load', function() {
   var today = new Date();
   var mm = String(today.getMonth() + 1).padStart(2, '0');
   var dd = String(today.getDate()).padStart(2, '0');
   var todayStr = mm + '-' + dd;
 
-  var list = [];
-  for (var i = 0; i < birthdays.length; i++) {
-    if (birthdays[i].date === todayStr) {
-      list.push(birthdays[i].name);
-    }
-  }
-
+  var todayBdays = birthdays.filter(function(b) { return b.date === todayStr; });
   var bdayModal = document.getElementById('bday-banner');
   var evModal = document.getElementById('event-popup');
 
-  if (list.length > 0 && bdayModal) {
-    document.getElementById('bday-names').innerText = list.join(' आणि ');
+  if (todayBdays.length > 0 && bdayModal) {
+    var first = todayBdays[0];
+    var namesStr = todayBdays.map(function(b) { return b.name; }).join(' आणि ');
+    document.getElementById('bday-names').innerText = namesStr;
+
+    // फोटो किंवा नावाचे पहिले अक्षर दाखवण्यासाठी
+    var avBox = document.getElementById('bday-avatar');
+    var letter = first.name.replace('स्व.', '').trim().charAt(0);
+    avBox.innerHTML = first.img 
+      ? '<img src="' + first.img + '" alt="' + first.name + '" onerror="this.parentNode.innerHTML=\'<div class=bday-letter>' + letter + '</div>\'">' 
+      : '<div class="bday-letter">' + letter + '</div>';
+
+    // WhatsApp वर थेट शुभेच्छा पाठवण्याची लिंक
+    var wishText = encodeURIComponent('🎂 वाढदिवसाच्या मनःपूर्वक हार्दिक शुभेच्छा ' + namesStr + '! 🎉 - चक्रुपे परिवार (chakrupewada.in)');
+    document.getElementById('bday-wa-link').href = 'whatsapp://send?text=' + wishText;
+
     setTimeout(function() { bdayModal.style.display = 'flex'; }, 400);
   } else if (evModal) {
     setTimeout(function() { evModal.style.display = 'flex'; }, 500);
   }
 });
+
 // नाते शोधा टूलसाठी सर्व नावे आपोआप गोळा करणे व नाते शोधणे
 var allMembers = [];
 (function initRelFinder() {
@@ -1579,14 +1642,19 @@ function findRelation() {
   </div>
 </div>
 <!-- वाढदिवस शुभेच्छा पॉप-अप बॉक्स (बंद केल्यावर लगेच कार्यक्रमाचा पॉप-अप उघडेल) -->
+<!-- नवीन स्टायलिश वाढदिवस पॉप-अप कार्ड -->
 <div id="bday-banner" onclick="if(event.target===this){this.style.display='none';document.getElementById('event-popup').style.display='flex';}">
   <div class="bday-card">
     <span class="bday-close" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">✕</span>
-    <h3>🎂 वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>
-    <p>आज चक्रुपे परिवारातील</p>
+    <div id="bday-avatar" class="bday-pic-wrap"></div>
+    <h3>वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>
+    <p style="font-size:0.92rem;color:#e6d5b8">आज चक्रुपे परिवारातील</p>
     <span id="bday-names" class="b-name"></span>
-    <p>यांचा वाढदिवस आहे! संपूर्ण चक्रुपे परिवारातर्फे उदंड आयुष्याच्या हार्दिक शुभेच्छा!</p>
-    <button class="btn" style="margin-top:16px;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">धन्यवाद ✕</button>
+    <p class="bday-msg">यांचा वाढदिवस आहे! ईश्वर त्यांना उत्तम आरोग्य, दीर्घायुष्य आणि भरभराट देवो, हीच सदिच्छा! 🎂</p>
+    <div class="bday-btns">
+      <a id="bday-wa-link" class="bday-wa" href="#">📲 शुभेच्छा पाठवा</a>
+      <button class="btn" style="margin:0;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">पुढे जा →</button>
+    </div>
   </div>
 </div>
 
