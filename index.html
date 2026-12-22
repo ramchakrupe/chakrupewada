@@ -1349,17 +1349,18 @@ window.addEventListener('load', function() {
     <a href="#events" class="btn" onclick="document.getElementById('event-popup').style.display='none'">सविस्तर माहिती पहा →</a>
   </div>
 </div>
-<!-- वाढदिवस शुभेच्छा पॉप-अप बॉक्स -->
-<div id="bday-banner" onclick="if(event.target===this)this.style.display='none'">
+<!-- वाढदिवस शुभेच्छा पॉप-अप बॉक्स (बंद केल्यावर लगेच कार्यक्रमाचा पॉप-अप उघडेल) -->
+<div id="bday-banner" onclick="if(event.target===this){this.style.display='none';document.getElementById('event-popup').style.display='flex';}">
   <div class="bday-card">
-    <span class="bday-close" onclick="document.getElementById('bday-banner').style.display='none'">✕</span>
+    <span class="bday-close" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">✕</span>
     <h3>🎂 वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>
     <p>आज चक्रुपे परिवारातील</p>
     <span id="bday-names" class="b-name"></span>
     <p>यांचा वाढदिवस आहे! संपूर्ण चक्रुपे परिवारातर्फे उदंड आयुष्याच्या हार्दिक शुभेच्छा!</p>
-    <button class="btn" style="margin-top:16px;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none'">धन्यवाद ✕</button>
+    <button class="btn" style="margin-top:16px;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">धन्यवाद ✕</button>
   </div>
 </div>
+
 
 </body>
 </html>
