@@ -426,6 +426,21 @@ sBox.addEventListener('input', function() {
   if (found === 0) sRes.innerHTML = '<div class="s-item" style="color:#888">कोणतेही नाव सापडले नाही</div>';
   sRes.style.display = 'block';
 });
+// शाखेवर क्लिक केल्यावर ती आपोआप स्क्रीनच्या समोर येण्यासाठी (Auto-Scroll)
+document.querySelectorAll('#root a.click').forEach(function(link) {
+  link.addEventListener('click', function() {
+    var targetId = this.getAttribute('href');
+    var targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      setTimeout(function() {
+        var headerOffset = 75;
+        var elementPosition = targetEl.getBoundingClientRect().top;
+        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }, 60);
+    }
+  });
+});
 
 </script>
 
