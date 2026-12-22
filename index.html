@@ -375,6 +375,55 @@ footer {
 @media(max-width: 650px) {
   #top-btn { bottom: 14px; left: 14px; width: 40px; height: 40px; font-size: 1.1rem; }
 }
+/* स्टायलिश रॉयल हेडर आणि मेन्यू डिझाईन */
+header {
+  background: linear-gradient(90deg, #1f120b, #3a1612, #1f120b);
+  border-bottom: 2px solid var(--g);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  padding: 12px 4%;
+}
+.logo {
+  font-size: 1.7rem;
+  background: linear-gradient(to bottom, #fff6d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav a {
+  color: #f8f1e5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  position: relative;
+}
+nav a:hover {
+  color: var(--g);
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+.sep {
+  color: rgba(212, 175, 55, 0.45);
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+@media(max-width: 750px) {
+  header { flex-direction: column; gap: 8px; padding: 10px 3%; }
+  nav { justify-content: center; gap: 4px; }
+  nav a { font-size: 0.8rem; padding: 5px 10px; background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.35); }
+  .sep { display: none; }
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -383,12 +432,15 @@ footer {
 
 <header>
   <a href="#home" class="logo">चक्रुपे वाडा</a>
-  <nav>
-    <a href="#home">मुख्य पान</a>
-    <a href="#history">इतिहास</a>
-    <a href="#tree">वंशावळ</a>
-    <a href="#gallery">गॅलरी</a>
+   <nav>
+    <a href="#home">मुख्य पान</a><span class="sep">|</span>
+    <a href="#tree">वंशावळ</a><span class="sep">|</span>
+    <a href="#history">इतिहास</a><span class="sep">|</span>
+    <a href="#events">कार्यक्रम</a><span class="sep">|</span>
+    <a href="#gallery">गॅलरी</a><span class="sep">|</span>
+    <a href="#contact">संपर्क</a>
   </nav>
+
 </header>
 
 <div id="home" class="hero">
