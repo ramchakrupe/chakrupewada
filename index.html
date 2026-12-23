@@ -1019,42 +1019,64 @@ footer {
   white-space: nowrap;
 }
 
-.tb-rel select {
-  padding: 7px 10px;
+.rel-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tb-rel input[type="text"] {
+  padding: 7px 12px;
   border: 1.5px solid #dcc497;
   border-radius: 20px;
   font-size: 0.85rem;
   background: #fff;
   color: var(--d);
-  max-width: 155px;
+  width: 155px;
   outline: none;
-  cursor: pointer;
-}
-
-.rel-btn {
-  background: linear-gradient(135deg, var(--m), #8b2626);
-  color: #fff;
-  border: none;
-  padding: 7px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: bold;
-  cursor: pointer;
   transition: 0.2s;
-  white-space: nowrap;
 }
-.rel-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(107, 29, 29, 0.25); }
 
-#rel-ans {
-  display: none;
-  max-width: 650px;
-  margin: -8px auto 15px;
-  padding: 8px 16px;
-  background: #fff8e7;
+.tb-rel input[type="text"]:focus {
+  border-color: var(--m);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.rel-drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  z-index: 60;
+  background: #fff;
   border: 1.5px solid var(--g);
   border-radius: 12px;
-  font-size: 0.92rem;
+  margin-top: 5px;
+  max-height: 220px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  display: none;
 }
+
+.rel-opt {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f3eee6;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--d);
+}
+
+.rel-opt:hover {
+  background: #fff8e7;
+  color: var(--m);
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .tb-rel input[type="text"] { width: 130px; font-size: 0.8rem; }
+  .rel-drop { width: 210px; }
+}
+
 
 /* मोबाईल स्क्रीनसाठी आटोपशीर मांडणी */
 @media (max-width: 768px) {
@@ -1680,11 +1702,22 @@ if (window.location.hash) {
 
     <div class="tb-divider"></div>
 
-    <!-- उजवा भाग: नाते शोधा -->
+   <!-- उजवा भाग: स्मार्ट सर्च होणारे नाते शोधा टूल -->
     <div class="tb-rel">
       <span class="tb-label">🤝 नाते:</span>
-      <select id="rel-p1"><option value="">व्यक्ती १...</option></select>
-      <select id="rel-p2"><option value="">व्यक्ती २...</option></select>
+      
+      <div class="rel-wrap">
+        <input type="text" id="rel-p1-txt" placeholder="व्यक्ती १ टाइप करा..." autocomplete="off">
+        <input type="hidden" id="rel-p1">
+        <div id="rel-p1-list" class="rel-drop"></div>
+      </div>
+
+      <div class="rel-wrap">
+        <input type="text" id="rel-p2-txt" placeholder="व्यक्ती २ टाइप करा..." autocomplete="off">
+        <input type="hidden" id="rel-p2">
+        <div id="rel-p2-list" class="rel-drop"></div>
+      </div>
+
       <button class="rel-btn" onclick="findRelation()">पहा</button>
     </div>
   </div>
@@ -2326,7 +2359,9 @@ sBox.addEventListener('input', function() {
   var found = 0;
   cards.forEach(function(c) {
     var name = c.querySelector('.name').innerText;
-    if (name.toLowerCase().indexOf(q) > -1 || toEng(name).indexOf(q) > -1) {
+    var words = q.split(/\s+/);
+    var isMatch = words.every(function(w) { return name.toLowerCase().indexOf(w) > -1 || toEng(name).indexOf(w) > -1; });
+    if (isMatch) {
       var det = c.closest('.detail');
       var bName = det ? det.querySelector('h3').innerText : 'स्व. गोविंदराव चक्रुपे यांच्या कन्या (तिसरी पिढी)';
       var a = document.createElement('a');
@@ -2460,16 +2495,67 @@ var allMembers = [];
     });
   });
 
-  var s1 = document.getElementById('rel-p1');
-  var s2 = document.getElementById('rel-p2');
-  if (s1 && s2) {
-    allMembers.forEach(function(m, i) {
-      var opt = '<option value="' + i + '">' + m.name + '</option>';
-      s1.innerHTML += opt;
-      s2.innerHTML += opt;
+    // दोन्ही 'नाते शोधा' बॉक्ससाठी स्मार्ट सर्च फंक्शन (पहिले, मधले किंवा शेवटचे नाव)
+  function setupRelSearch(txtId, valId, listId) {
+    var txt = document.getElementById(txtId);
+    var val = document.getElementById(valId);
+    var list = document.getElementById(listId);
+    if (!txt || !val || !list) return;
+
+    function showMatches(query) {
+      var q = query.trim().toLowerCase();
+      list.innerHTML = '';
+      var words = q ? q.split(/\s+/) : [];
+
+      var matches = allMembers.map(function(m, idx) {
+        return { m: m, idx: idx };
+      }).filter(function(item) {
+        if (words.length === 0) return true;
+        var marName = item.m.name.toLowerCase();
+        var engName = toEng(item.m.name);
+        return words.every(function(w) {
+          return marName.indexOf(w) > -1 || engName.indexOf(w) > -1;
+        });
+      });
+
+      if (matches.length === 0) {
+        list.innerHTML = '<div class="rel-opt" style="color:#888;cursor:default;">नाव सापडले नाही</div>';
+      } else {
+        matches.forEach(function(item) {
+          var div = document.createElement('div');
+          div.className = 'rel-opt';
+          div.innerText = item.m.name;
+          div.onclick = function() {
+            txt.value = item.m.name;
+            val.value = item.idx;
+            list.style.display = 'none';
+          };
+          list.appendChild(div);
+        });
+      }
+      list.style.display = 'block';
+    }
+
+    txt.addEventListener('input', function() {
+      val.value = '';
+      showMatches(this.value);
+    });
+
+    txt.addEventListener('focus', function() {
+      showMatches(this.value);
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!txt.contains(e.target) && !list.contains(e.target)) {
+        list.style.display = 'none';
+      }
     });
   }
+
+  setupRelSearch('rel-p1-txt', 'rel-p1', 'rel-p1-list');
+  setupRelSearch('rel-p2-txt', 'rel-p2', 'rel-p2-list');
 })();
+
 
 function findRelation() {
   var i1 = document.getElementById('rel-p1').value;
