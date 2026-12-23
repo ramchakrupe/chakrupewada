@@ -2044,6 +2044,8 @@ var socHtml = '';
   if (p.yt) socHtml += '<a href="' + p.yt + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>';
   if (p.fb) socHtml += '<a href="' + p.fb + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>';
   document.getElementById('p-socials').innerHTML = socHtml;
+  document.getElementById('profile-modal').style.display = 'flex';
+}
 
 
 function fill(id, a) {
