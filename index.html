@@ -1682,29 +1682,6 @@ if (window.location.hash) {
 .s-yt { background: #FF0000; }
 .s-fb { background: #1877F2; }
 
-.detail .card { cursor: pointer; }
-/* कुटुंबप्रमुखाच्या कार्डवरील एकूण सदस्य संख्या बॅज */
-.card { position: relative; }
-.f-count {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  background: linear-gradient(135deg, #b91c1c, #7f1d1d);
-  color: #fff;
-  border: 2px solid #d4af37;
-  font-size: 0.72rem;
-  font-weight: bold;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 5px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-  z-index: 5;
-}
-
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -2298,14 +2275,8 @@ function getBranchTotal(id) {
 
 function L(n, id) {
   var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
-  var total = getBranchTotal(id);
-  return '<a href="#' + id + '" class="card m click">' +
-           '<span class="f-count" title="एकूण परिवार सदस्य">' + total + '</span>' +
-           '<div class="av">' + initial + '</div>' +
-           '<div class="name">' + n + '</div>' +
-         '</a>';
+  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
 }
-
 
 function fill(id, a) {
   var e = document.getElementById(id);
@@ -2430,11 +2401,6 @@ var trMap = {'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'
 function toEng(s) {
   return s.toLowerCase().split('').map(function(c) { return trMap[c] !== undefined ? trMap[c] : c; }).join('');
 }
-document.querySelectorAll('#root a.click').forEach(function(el) {
-  var id = el.getAttribute('href').replace('#', '');
-  var b = el.querySelector('.f-count');
-  if (b) b.innerText = getBranchTotal(id);
-});
 
 var sBox = document.getElementById('s-box');
 var sRes = document.getElementById('s-res');
