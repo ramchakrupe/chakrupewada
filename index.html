@@ -1797,8 +1797,28 @@ function fill(id, a) {
 
 
 document.getElementById('root').innerHTML =
+  document.getElementById('root').innerHTML =
   C('स्व.नामदेवराव चक्रुपे', 'm', 'मूळ पुरुष') + '<br>⬇<br>' +
-  C('स्व.गोविंदराव नामदेवराव चक्रुपे', 'm', 'दुसरी पिढी') +
+  '<div onclick="var m=document.getElementById(\'govind-daughters\'); m.style.display=(m.style.display===\'none\'?\'block\':\'none\');" class="card m click" style="display:inline-block; cursor:pointer;" title="मुलींची नावे पाहण्यासाठी क्लिक करा">' +
+    '<div class="av">ग</div>' +
+    '<div class="name">स्व.गोविंदराव नामदेवराव चक्रुपे</div>' +
+    '<div class="role">दुसरी पिढी (मुलींची नावे पहा ▾)</div>' +
+  '</div>' +
+  '<div id="govind-daughters" style="display:none; background:#fff5f7; border:1.5px solid #be185d; border-radius:14px; padding:14px; margin:12px auto; max-width:850px;">' +
+    '<h4 style="color:#be185d; margin-bottom:10px;">🌸 स्व. गोविंदराव नामदेवराव चक्रुपे यांच्या ९ मुली 🌸</h4>' +
+    [
+      '१. मुलीचे नाव १',
+      '२. मुलीचे नाव २',
+      '३. मुलीचे नाव ३',
+      '४. मुलीचे नाव ४',
+      '५. मुलीचे नाव ५',
+      '६. मुलीचे नाव ६',
+      '७. मुलीचे नाव ७',
+      '८. मुलीचे नाव ८',
+      '९. मुलीचे नाव ९'
+    ].map(function(name) { return C(name, 'f', 'कन्या'); }).join('') +
+  '</div>' +
+
   '<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>' +
   [
     ['१. स्व.दगडूजी गोविंदराव चक्रुपे', 'dagduji'],
