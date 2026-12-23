@@ -13,6 +13,8 @@
 <meta property="og:image" content="https://chakrupewada.in">
 <meta property="og:url" content="https://chakrupewada.in">
 <meta property="og:type" content="website">
+ <link rel="stylesheet" href="https://cloudflare.com">
+
   <style>
   :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
@@ -1520,13 +1522,18 @@ if (window.location.hash) {
   flex-wrap: wrap;
 }
 .soc-btn {
-  padding: 7px 13px;
-  border-radius: 20px;
+  .soc-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
   color: #fff;
   text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: bold;
-  transition: 0.2s;
+  margin: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 .soc-btn:hover { transform: translateY(-2px); opacity: 0.9; }
 .s-wa { background: #25D366; }
@@ -1534,6 +1541,35 @@ if (window.location.hash) {
 .s-li { background: #0077b5; }
 .s-yt { background: #FF0000; }
 .s-fb { background: #1877F2; }
+
+.detail .card { cursor: pointer; }
+
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.soc-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  margin: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.soc-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.s-wa { background: #25D366; }
+.s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.s-li { background: #0077b5; }
+.s-yt { background: #FF0000; }
+.s-fb { background: #1877F2; }
+
 .detail .card { cursor: pointer; }
 
 </style>
@@ -2028,21 +2064,13 @@ function openProfile(el) {
     ? '<a href="tel:' + p.phone + '" class="prof-call">📞 ' + p.phone + '</a>' 
     : '';
 
-  var socHtml = '';
-  if (p.wa) socHtml += '<a href="https://wa.me' + p.wa + '" target="_blank" class="soc-btn s-wa">WhatsApp</a>';
-  if (p.ig) socHtml += '<a href="' + p.ig + '" target="_blank" class="soc-btn s-ig">Instagram</a>';
-  if (p.li) socHtml += '<a href="' + p.li + '" target="_blank" class="soc-btn s-li">LinkedIn</a>';
-  if (p.yt) socHtml += '<a href="' + p.yt + '" target="_blank" class="soc-btn s-yt">YouTube</a>';
-  if (p.fb) socHtml += '<a href="' + p.fb + '" target="_blank" class="soc-btn s-fb">Facebook</a>';
+var socHtml = '';
+  if (p.wa) socHtml += '<a href="https://wa.me' + p.wa + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>';
+  if (p.ig) socHtml += '<a href="' + p.ig + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>';
+  if (p.li) socHtml += '<a href="' + p.li + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-li" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>';
+  if (p.yt) socHtml += '<a href="' + p.yt + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>';
+  if (p.fb) socHtml += '<a href="' + p.fb + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>';
   document.getElementById('p-socials').innerHTML = socHtml;
-
-  document.getElementById('profile-modal').style.display = 'flex';
-}
-
-function L(n, id) {
-  var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
-  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
-}
 
 
 function fill(id, a) {
