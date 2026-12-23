@@ -939,41 +939,43 @@ footer {
 }
 
 
-/* एकत्रित आटोपशीर सर्च आणि नाते शोधा टूलबार */
+/* एकत्रित आटोपशीर सर्च आणि नाते शोधा टूलबार (प्रीमियम मरून-गोल्डन लूक) */
 .tree-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  max-width: 980px;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
   margin: 0 auto 18px;
-  padding: 10px 16px;
-  background: linear-gradient(135deg, #fffdf9 0%, #fdf4e3 100%);
-  border: 1.5px solid var(--g);
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #fdf6e7 100%);
+  border: 2px solid var(--g);
   border-radius: 50px;
-  box-shadow: 0 4px 14px rgba(107, 29, 29, 0.08);
+  box-shadow: 0 6px 18px rgba(107, 29, 29, 0.12);
 }
 
 .tb-search {
   position: relative;
-  flex: 1 1 250px;
-  max-width: 310px;
+  flex: 1 1 240px;
+  max-width: 300px;
 }
 
 #s-box {
   width: 100%;
-  padding: 8px 15px;
-  border: 1.5px solid #dcc497;
+  padding: 9px 16px;
+  border: 1.5px solid #d4af37;
   border-radius: 25px;
   font-size: 0.9rem;
   outline: none;
   background: #fff;
-  transition: 0.2s;
+  color: var(--d);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
 }
 #s-box:focus {
   border-color: var(--m);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
 
 #s-res {
@@ -981,41 +983,41 @@ footer {
   top: 100%;
   left: 0;
   right: 0;
-  z-index: 50;
+  z-index: 60;
   background: #fff;
-  border: 1px solid var(--g);
-  border-radius: 12px;
+  border: 1.5px solid var(--g);
+  border-radius: 14px;
   margin-top: 6px;
   max-height: 230px;
   overflow-y: auto;
   text-align: left;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
   display: none;
 }
-.s-item { display: block; padding: 8px 14px; border-bottom: 1px solid #f3eee6; text-decoration: none; color: var(--d); font-size: 0.88rem; }
-.s-item:hover { background: #fff8e7; }
+.s-item { display: block; padding: 9px 14px; border-bottom: 1px solid #f3eee6; text-decoration: none; color: var(--d); font-size: 0.88rem; }
+.s-item:hover { background: #fff8e7; color: var(--m); font-weight: bold; }
 .s-item small { color: var(--m); display: block; font-size: 0.72rem; font-weight: bold; }
 .hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: 0.3s; }
 
 .tb-divider {
   width: 1.5px;
-  height: 26px;
-  background: #e2cfa8;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, #d4af37, transparent);
 }
 
 .tb-rel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex: 2 1 380px;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 2 1 400px;
 }
 
 .tb-label {
   font-weight: bold;
   color: var(--m);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   white-space: nowrap;
 }
 
@@ -1025,44 +1027,45 @@ footer {
 }
 
 .tb-rel input[type="text"] {
-  padding: 7px 12px;
-  border: 1.5px solid #dcc497;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  padding: 9px 14px;
+  border: 1.5px solid #d4af37;
+  border-radius: 25px;
+  font-size: 0.88rem;
   background: #fff;
   color: var(--d);
-  width: 155px;
+  width: 165px;
   outline: none;
-  transition: 0.2s;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
 }
 
 .tb-rel input[type="text"]:focus {
   border-color: var(--m);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
 
 .rel-drop {
   position: absolute;
   top: 100%;
   left: 0;
-  width: 240px;
+  width: 245px;
   z-index: 60;
   background: #fff;
   border: 1.5px solid var(--g);
-  border-radius: 12px;
-  margin-top: 5px;
+  border-radius: 14px;
+  margin-top: 6px;
   max-height: 220px;
   overflow-y: auto;
   text-align: left;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
   display: none;
 }
 
 .rel-opt {
-  padding: 8px 12px;
+  padding: 8px 13px;
   border-bottom: 1px solid #f3eee6;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--d);
 }
 
@@ -1072,11 +1075,53 @@ footer {
   font-weight: bold;
 }
 
-@media (max-width: 768px) {
-  .tb-rel input[type="text"] { width: 130px; font-size: 0.8rem; }
-  .rel-drop { width: 210px; }
+/* मरून आणि गोल्डन रंगाचे आकर्षक 'पहा' बटण */
+.tb-rel .rel-btn {
+  background: linear-gradient(135deg, #6b1d1d 0%, #992929 100%) !important;
+  color: #fff !important;
+  border: 1.5px solid var(--g) !important;
+  padding: 9px 20px !important;
+  border-radius: 25px !important;
+  font-size: 0.9rem !important;
+  font-weight: bold !important;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(107, 29, 29, 0.25);
+  transition: 0.2s ease;
+  white-space: nowrap;
 }
 
+.tb-rel .rel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(107, 29, 29, 0.35);
+}
+
+/* नाते उत्तराचा आकर्षक बॅनर */
+#rel-ans {
+  display: none;
+  max-width: 680px;
+  margin: -6px auto 16px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #fffdf7 0%, #fff3d6 100%);
+  border: 1.5px solid var(--g);
+  border-radius: 30px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.18);
+}
+
+/* मोबाईल स्क्रीनसाठी आटोपशीर मांडणी */
+@media (max-width: 768px) {
+  .tree-toolbar {
+    border-radius: 20px;
+    padding: 12px;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tb-divider { display: none; }
+  .tb-search { max-width: 100%; }
+  .tb-rel { justify-content: center; }
+  .tb-rel input[type="text"] { width: 135px; font-size: 0.82rem; padding: 8px 10px; }
+  .rel-drop { width: 215px; }
+}
 
 /* मोबाईल स्क्रीनसाठी आटोपशीर मांडणी */
 @media (max-width: 768px) {
