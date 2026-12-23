@@ -1380,6 +1380,29 @@ section {
   box-shadow: 0 10px 25px rgba(107, 29, 29, 0.1);
 }
 .no-heart .card + .card::before { display: none !important; }
+/* सुरेश परिवार व इतर शाखांमध्ये बहिणींची कार्ड्स एकाच ओळीत राहण्यासाठी */
+@media(min-width: 768px) {
+  .grid2-asym {
+    grid-template-columns: 2.1fr 1fr;
+  }
+  #dagduji .row.flex {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  #dagduji .row.flex .card {
+    min-width: 82px;
+    padding: 7px 4px;
+    margin: 2px;
+  }
+  #dagduji .row.flex .name {
+    font-size: 0.78rem;
+  }
+  /* वरची आडवी सोनेरी रेषा सर्व भावंडांपर्यंत पूर्ण पसरण्यासाठी */
+  #dagduji .row.flex::after {
+    left: 14%;
+    right: 14%;
+  }
+}
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
