@@ -2423,7 +2423,9 @@ var allMembers = [];
 (function initRelFinder() {
   var genMap = {
     'head': 3,
+    'kids': 4,
     'suresh': 4, 'arun': 4, 'om': 4, 'bharat': 4, 'ramesh': 4, 'rangnath': 4, 'subhash': 4, 'vitthal': 4, 'rajkumar': 4, 'uddhav': 4, 'shrinivas': 4, 'suhas': 4, 'pravin': 4, 'ram': 4, 'sham': 4,
+    'suresh-kids': 5, 'bharat-kids': 5, 'ramesh-kids': 5, 'subhash-kids': 5, 'vitthal-kids': 5,
     'nitin': 5, 'ganesh': 5, 'arun-c': 5, 'shyam': 5, 'balaji': 5, 'deepak': 5, 'sushil': 5, 'suraj': 5, 'rukesh': 5, 'abhijeet': 5, 'rajkumar-c': 5, 'uddhav-c': 5, 'shrinivas-c': 5, 'suhas-c': 5, 'pravin-c': 5, 'ram-c': 5, 'sham-c': 5,
     'nitin-c': 6, 'ganesh-c': 6, 'shyam-c': 6, 'balaji-c': 6, 'deepak-c': 6, 'sushil-c': 6, 'suraj-c': 6, 'rukesh-c': 6
   };
@@ -2435,12 +2437,12 @@ var allMembers = [];
     var branch = key.split('-')[0];
     var subKey = key.substring(2);
     var gen = genMap[subKey] || 5;
-    var isChildList = key.endsWith('-c');
+    var isChildList = key.endsWith('-kids') || key.endsWith('-c');
 
     D[key].forEach(function(person, idx) {
       var isSpouse = (!isChildList && idx === 1 && person[1] === 'f');
       allMembers.push({
-        name: person[0],
+        name: person[0].trim(),
         g: person[1],
         gen: gen,
         branch: branch,
@@ -2474,20 +2476,28 @@ function findRelation() {
   var sameGroup = (p1.group === p2.group);
   var rel = '';
 
-  if (sameGroup && !p1.group.endsWith('-c')) {
+  if (p1.name === p2.name) {
+    rel = 'एकच व्यक्ती (वंशावळीत दोन ठिकाणी नोंद)';
+  } else if (sameGroup && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) {
     rel = (p1.g === 'm') ? 'पती - पत्नी (जोडपे)' : 'पत्नी - पती (जोडपे)';
   } else if (diff === 0) {
-    if (sameGroup) rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'सख्खे भाऊ' : 'सख्ख्या बहिणी') : 'सख्खे भाऊ - बहीण';
-    else if (sameBranch) rel = 'चुलत भाऊ / बहीण (एकाच शाखेतील)';
-    else rel = 'चुलत भाऊ / बहीण (वेगवेगळ्या शाखेतील)';
+    if (sameGroup) {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'सख्खे भाऊ' : 'सख्ख्या बहिणी') : 'सख्खे भाऊ - बहीण';
+    } else if (sameBranch) {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'चुलत भाऊ' : 'चुलत बहिणी') : 'चुलत भाऊ - बहीण';
+    } else {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'चुलत भाऊ (वेगवेगळ्या शाखेतील)' : 'चुलत बहिणी (वेगवेगळ्या शाखेतील)') : 'चुलत भाऊ - बहीण (वेगवेगळ्या शाखेतील)';
+    }
   } else if (Math.abs(diff) === 1) {
     var older = diff > 0 ? p1 : p2;
     var younger = diff > 0 ? p2 : p1;
-    var isParent = (older.group + '-c' === younger.group);
+    var isParent = (older.group + '-c' === younger.group) || (older.group + '-kids' === younger.group);
     if (isParent) {
       rel = (older.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (younger.g === 'm' ? 'मुलगा' : 'मुलगी');
     } else {
-      rel = (older.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (younger.g === 'm' ? 'पुतण्या' : 'पुतणी');
+      var elderTitle = (older.g === 'm') ? 'काका / चुलते' : (older.spouse ? 'काकू / चुलती' : 'आत्या');
+      var youngerTitle = (younger.g === 'm') ? (older.g === 'f' && !older.spouse ? 'भाचा' : 'पुतण्या') : (older.g === 'f' && !older.spouse ? 'भाची' : 'पुतणी');
+      rel = elderTitle + ' आणि ' + youngerTitle;
     }
   } else if (Math.abs(diff) === 2) {
     var elder = diff > 0 ? p1 : p2;
@@ -2500,6 +2510,7 @@ function findRelation() {
   ans.style.display = 'block';
   ans.innerHTML = '✨ <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते: <span style="color:#1e40af;font-size:1.1rem">' + rel + '</span>';
 }
+
 // नोटिफिकेशन बेल व नवीन अपडेट अलर्ट (Android, iOS व Laptop साठी)
 var SITE_VERSION = 'v1.1'; // जेव्हा नवीन अपडेट कराल तेव्हा हे 'v1.2', 'v1.3' असे बदला
 
