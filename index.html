@@ -1502,69 +1502,63 @@ section {
     </div>
   </div>
 
-  <div id="nagorao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">स्व.नागोराव गोविंदराव चक्रुपे परिवार</h3>
-    <div id="n-head"></div>
-    <div id="n-kids" class="row no-heart"></div>
-        <div class="grid3">
-      <!-- १. ओमप्रकाश परिवार (शाही मरून थीम) -->
+      <div class="grid3">
+      <!-- १. ओमप्रकाश परिवार -->
       <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
         <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. स्व.ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
         <div id="n-om"></div>
+        <div id="n-om-kids" class="row no-heart"></div>
         <div class="row"><div id="n-shyam"></div><div class="row" id="n-shyam-c"></div></div>
       </div>
 
-      <!-- २. भारत परिवार (शाही निळी थीम) -->
+      <!-- २. भारत परिवार -->
       <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
         <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. भारत नागोराव चक्रुपे परिवार</h4>
         <div id="n-bharat"></div>
+        <div id="n-bharat-kids" class="row no-heart"></div>
         <div class="row"><div id="n-balaji"></div><div class="row no-heart" id="n-balaji-c"></div></div>
       </div>
 
-      <!-- ३. रमेश परिवार (शाही हिरवी थीम) -->
+      <!-- ३. रमेश परिवार -->
       <div class="sub" style="background:#f0fdf4; border:2px solid #15803d; border-top:6px solid #15803d;">
         <h4 style="color:#15803d; background:#dcfce7; padding:6px; border-radius:8px; margin-bottom:10px;">३. स्व.रमेश नागोराव चक्रुपे परिवार</h4>
         <div id="n-ramesh"></div>
+        <div id="n-ramesh-kids" class="row no-heart"></div>
         <div class="row"><div id="n-deepak"></div><div class="row no-heart" id="n-deepak-c"></div></div>
       </div>
     </div>
 
-  </div>
 
-  <div id="baburao" class="detail">
-    <a href="#tree" class="btn">✕ बंद करा</a>
-    <h3 style="color:var(--m)">स्व.बाबुराव गोविंदराव चक्रुपे परिवार</h3>
-    <div id="b-head"></div>
-    <div id="b-kids" class="row no-heart"></div>
-        <div class="grid-baburao">
-      <!-- १. रंगनाथ (सोनेरी/अंबर थीम) -->
+      <div class="grid-baburao">
+      <!-- १. रंगनाथ -->
       <div class="sub" style="background:#fffbeb; border:2px solid #b45309; border-top:6px solid #b45309;">
         <h4 style="color:#b45309; background:#fef3c7; padding:6px; border-radius:8px; margin-bottom:10px;">१. रंगनाथ बाबुराव चक्रुपे</h4>
         <div id="b-rangnath"></div>
       </div>
 
-      <!-- २. सुभाष परिवार (शाही मरून थीम) -->
+      <!-- २. सुभाष परिवार -->
       <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
         <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">२. सुभाष बाबुराव चक्रुपे परिवार</h4>
         <div id="b-subhash"></div>
+        <div id="b-subhash-kids" class="row no-heart"></div>
         <div class="row flex">
           <div><div id="b-sushil"></div><div class="row no-heart" id="b-sushil-c"></div></div>
           <div><div id="b-suraj"></div><div class="row no-heart" id="b-suraj-c"></div></div>
         </div>
       </div>
 
-      <!-- ३. विठ्ठल परिवार (शाही निळी थीम) -->
+      <!-- ३. विठ्ठल परिवार -->
       <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
         <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">३. विठ्ठल बाबुराव चक्रुपे परिवार</h4>
         <div id="b-vitthal"></div>
+        <div id="b-vitthal-kids" class="row no-heart"></div>
         <div class="row flex">
           <div><div id="b-rukesh"></div><div class="row no-heart" id="b-rukesh-c"></div></div>
           <div><div id="b-abhijeet"></div></div>
         </div>
       </div>
     </div>
-  </div>
+
 
   <div id="vyankatrao" class="detail">
     <a href="#tree" class="btn">✕ बंद करा</a>
@@ -1919,8 +1913,9 @@ var D = {
   'n-balaji': [['बालाजी भारत चक्रुपे', 'm'], ['विजया बालाजी चक्रुपे', 'f']],
   'n-balaji-c': [['ईश्वर बालाजी चक्रुपे', 'm']],
   'n-ramesh': [['स्व.रमेश नागोराव चक्रुपे', 'm'], ['विद्या रमेश चक्रुपे', 'f']],
-  'n-deepak': [['दिपक रमेश चक्रुपे', 'm'], ['छाया दिपक चक्रुपे', 'f']],
-  'n-deepak-c': [['मुलगी १ दिपक चक्रुपे', 'f'], ['मुलगी २ दिपक चक्रुपे', 'f']],
+  'n-deepak': [['दिपक रमेश चक्रुपे', 'm'], ['ज्योती दिपक चक्रुपे', 'f']],
+  'n-deepak-c': [['रीया दिपक चक्रुपे', 'f'], ['तुळजा दिपक चक्रुपे', 'f']],
+  'n-ramesh-kids': [['दिपक रमेश चक्रुपे', 'm'], ['मुलगी (लातुर) ', 'f']],
 
   'b-head': [['स्व.बाबुराव गोविंदराव चक्रुपे', 'm'], ['स्व.कमळाबाई बाबुराव चक्रुपे', 'f']],
   'b-kids': [['रंगनाथ बाबुराव चक्रुपे', 'm'], ['सुभाष बाबुराव चक्रुपे', 'm'],['विठ्ठल बाबुराव चक्रुपे', 'm'], ['कलावती चिमले (अहमदपुर)', 'f'], ['(सिंधगाव ताई)', 'f'],['पद्मिन आडनाव (अहमदपुर)', 'f']],
@@ -1948,6 +1943,9 @@ var D = {
   's-shrinivas-c': [['रितेश श्रीनिवास चक्रुपे', 'm']],
   's-suhas': [['सुहास शिवराम चक्रुपे', 'm'], ['मीरा सुहास चक्रुपे', 'f']],
   's-suhas-c': [['शंतनु सुहास चक्रुपे', 'm']],
+  's-shrinivas-c': [['रितेश श्रीनिवास चक्रुपे', 'm'], ['ऋतुजा नलवाड (अहमदपुर)', 'f']],
+
+  
 
   'm-head': [['स्व.मधुकर गोविंदराव चक्रुपे', 'm'], ['कमल मधुकर चक्रुपे', 'f']],
   'm-kids': [[' प्रविण मधुकर चक्रुपे', 'm'], ['राम मधुकर चक्रुपे', 'm'],['शाम मधुकर चक्रुपे', 'm']],
