@@ -2322,19 +2322,22 @@ sBox.addEventListener('input', function() {
   sRes.innerHTML = '';
   if (!q) { sRes.style.display = 'none'; return; }
   
-  var cards = document.querySelectorAll('.detail .card');
+  var cards = document.querySelectorAll('.detail .card, #govind-daughters .card');
   var found = 0;
   cards.forEach(function(c) {
     var name = c.querySelector('.name').innerText;
     if (name.toLowerCase().indexOf(q) > -1 || toEng(name).indexOf(q) > -1) {
       var det = c.closest('.detail');
-      var bName = det.querySelector('h3').innerText;
+      var bName = det ? det.querySelector('h3').innerText : 'स्व. गोविंदराव चक्रुपे यांच्या कन्या (तिसरी पिढी)';
       var a = document.createElement('a');
-      a.href = '#' + det.id;
+      a.href = det ? '#' + det.id : '#govind-daughters';
       a.className = 's-item';
       a.innerHTML = name + '<small>' + bName + '</small>';
       a.onclick = function() {
         sRes.style.display = 'none';
+        if (!det) {
+          document.getElementById('govind-daughters').style.display = 'block';
+        }
         document.querySelectorAll('.hl').forEach(function(h) { h.classList.remove('hl'); });
         c.classList.add('hl');
         setTimeout(function() { c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 150);
@@ -2346,6 +2349,7 @@ sBox.addEventListener('input', function() {
   if (found === 0) sRes.innerHTML = '<div class="s-item" style="color:#888">कोणतेही नाव सापडले नाही</div>';
   sRes.style.display = 'block';
 });
+
 // शाखेवर क्लिक केल्यावर ती आपोआप स्क्रीनच्या समोर येण्यासाठी (Auto-Scroll)
 document.querySelectorAll('#root a.click').forEach(function(link) {
   link.addEventListener('click', function() {
@@ -2432,6 +2436,10 @@ var allMembers = [];
 
   allMembers.push({ name: 'स्व.नामदेवराव चक्रुपे', g: 'm', gen: 1, branch: 'root', group: 'root', spouse: false });
   allMembers.push({ name: 'स्व.गोविंदराव नामदेवराव चक्रुपे', g: 'm', gen: 2, branch: 'root', group: 'root', spouse: false });
+ ['१. बाभळगाव', '२. गंगापुर', '३. रेणापुर', '४. वाडी', '५. सिंधगाव', '६. रामवाडी', '७. मोहगाव', '८. हरंगुळ', '९. यलमवाडी'].forEach(function(dName) {
+    allMembers.push({ name: dName + ' (कन्या)', g: 'f', gen: 3, branch: 'root', group: 'govind-daughters', spouse: false });
+  });
+
 
   Object.keys(D).forEach(function(key) {
     var branch = key.split('-')[0];
