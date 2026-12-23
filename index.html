@@ -1379,6 +1379,7 @@ section {
   border: 1.5px solid #d4af37;
   box-shadow: 0 10px 25px rgba(107, 29, 29, 0.1);
 }
+.no-heart .card + .card::before { display: none !important; }
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -1452,7 +1453,8 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">स्व.दगडूजी गोविंदराव चक्रुपे परिवार</h3>
     <div id="d-head"></div>
-    <div id="d-kids" class="row"></div>
+    <div id="d-kids" class="row no-heart"></div>
+
     <div class="grid2-asym">
       <div class="sub">
         <h4 style="color:var(--m)">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
@@ -1474,6 +1476,7 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">स्व.नागोराव गोविंदराव चक्रुपे परिवार</h3>
     <div id="n-head"></div>
+    <div id="n-kids" class="row no-heart"></div>
     <div class="grid3">
       <div class="sub">
         <h4 style="color:var(--m)">१. स्व.ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
@@ -1497,7 +1500,7 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">स्व.बाबुराव गोविंदराव चक्रुपे परिवार</h3>
     <div id="b-head"></div>
-    <div id="d-kids" class="row"></div>
+    <div id="b-kids" class="row no-heart"></div>
     <div class="grid-baburao">
       <div class="sub" style="background:#fffdf7">
         <h4 style="color:var(--d)">१. रंगनाथ बाबुराव चक्रुपे</h4>
@@ -1526,7 +1529,7 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">व्यंकटराव गोविंदराव चक्रुपे परिवार</h3>
     <div id="v-head"></div>
-    <div class="grid2">
+    <div id="v-kids" class="row no-heart"></div>
       <div class="sub">
         <h4 style="color:var(--m)">१. राजकुमार व्यंकटराव चक्रुपे परिवार</h4>
         <div id="v-rajkumar"></div>
@@ -1544,6 +1547,7 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">शिवराम गोविंदराव चक्रुपे परिवार</h3>
     <div id="s-head"></div>
+    <div id="s-kids" class="row no-heart"></div>
     <div class="grid2">
       <div class="sub">
         <h4 style="color:var(--m)">१. श्रीनिवास शिवराम चक्रुपे परिवार</h4>
@@ -1562,6 +1566,7 @@ section {
     <a href="#tree" class="btn">✕ बंद करा</a>
     <h3 style="color:var(--m)">स्व.मधुकर गोविंदराव चक्रुपे परिवार</h3>
     <div id="m-head"></div>
+    <div id="m-kids" class="row no-heart"></div>
     <div class="grid3">
       <div class="sub">
         <h4 style="color:var(--m)">१. प्रवीण मधुकर चक्रुपे परिवार</h4>
