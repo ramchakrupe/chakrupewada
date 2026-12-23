@@ -1411,6 +1411,131 @@ section {
 if (window.location.hash) {
   history.replaceState(null, null, window.location.pathname);
 }
+    /* सदस्य प्रोफाईल पॉप-अप कार्ड (Member Profile Modal) */
+#profile-modal {
+  display: none;
+  position: fixed;
+  z-index: 10002;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 8, 4, 0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+.prof-card {
+  background: linear-gradient(145deg, #fffdf9, #fff5e4);
+  border: 2.5px solid var(--g);
+  border-top: 8px solid var(--m);
+  border-radius: 22px;
+  padding: 26px 22px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  animation: popIn 0.25s ease;
+}
+.prof-close {
+  position: absolute;
+  top: 12px; right: 15px;
+  width: 32px; height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: rgba(107, 29, 29, 0.12);
+  color: var(--m);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.prof-close:hover { background: var(--m); color: #fff; }
+.prof-pic {
+  width: 105px; height: 105px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--g), var(--m));
+  box-shadow: 0 6px 18px rgba(107, 29, 29, 0.25);
+}
+.prof-pic img, .prof-letter {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  color: var(--m);
+  font-family: 'Rozha One', serif;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prof-card h3 {
+  font-family: 'Rozha One', serif;
+  font-size: 1.65rem;
+  color: var(--m);
+  margin-bottom: 4px;
+}
+.prof-job {
+  display: inline-block;
+  background: #fff8e7;
+  border: 1px solid var(--g);
+  color: var(--d);
+  font-size: 0.86rem;
+  font-weight: bold;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.prof-bio {
+  font-size: 0.92rem;
+  color: #444;
+  line-height: 1.65;
+  background: #fff;
+  border: 1px solid #eadbc2;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.prof-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--m);
+  color: #fff;
+  border: 1.5px solid var(--g);
+  padding: 9px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+  transition: 0.2s;
+}
+.prof-call:hover { background: var(--d); transform: translateY(-2px); }
+.prof-socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.soc-btn {
+  padding: 7px 13px;
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.soc-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.s-wa { background: #25D366; }
+.s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.s-li { background: #0077b5; }
+.s-yt { background: #FF0000; }
+.s-fb { background: #1877F2; }
+.detail .card { cursor: pointer; }
+
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
@@ -1849,21 +1974,75 @@ if (window.location.hash) {
 
 
 <script>
+// सदस्यांची सविस्तर प्रोफाईल माहिती
+var PROFILES = {
+  'राम मधुकर चक्रुपे': {
+    img: 'ram.jpg',
+    job: '💼 सॉफ्टवेअर इंजिनिअर • पुणे',
+    bio: 'चक्रुपे परिवाराची डिजिटल वंशावळ (chakrupewada.in) निर्माण करणारे तांत्रिक पुढाकार घेणारे सदस्य.',
+    phone: '+919359912280',
+    wa: '919359912280',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  }
+};
+
 function C(n, g, r, img) {
+  var p = PROFILES[n] || {};
+  var finalImg = img || p.img || '';
   var letter = n.replace('स्व.', '').trim().charAt(0);
-  var avatarContent = img 
-    ? '<img src="' + img + '" alt="' + n + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + letter + '\'">' 
+  var avatarContent = finalImg 
+    ? '<img src="' + finalImg + '" alt="' + n + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + letter + '\'">' 
     : letter;
   var roleHtml = r ? '<div class="role">' + r + '</div>' : '';
-  return '<div class="card ' + g + '"><div class="av">' + avatarContent + '</div><div class="name">' + n + '</div>' + roleHtml + '</div>';
+  return '<div class="card ' + g + '" data-name="' + n + '" data-img="' + finalImg + '" onclick="openProfile(this)">' +
+           '<div class="av">' + avatarContent + '</div>' +
+           '<div class="name">' + n + '</div>' + roleHtml +
+         '</div>';
+}
+
+function openProfile(el) {
+  var name = el.getAttribute('data-name');
+  var img = el.getAttribute('data-img');
+  var p = PROFILES[name] || {};
+  var letter = name.replace('स्व.', '').trim().charAt(0);
+
+  var picBox = document.getElementById('p-pic');
+  picBox.innerHTML = img 
+    ? '<img src="' + img + '" alt="' + name + '" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<div class=prof-letter>' + letter + '</div>\'">' 
+    : '<div class="prof-letter">' + letter + '</div>';
+
+  document.getElementById('p-name').innerText = name;
+
+  var jobEl = document.getElementById('p-job');
+  if (p.job) { jobEl.innerText = p.job; jobEl.style.display = 'inline-block'; }
+  else { jobEl.style.display = 'none'; }
+
+  var bioEl = document.getElementById('p-bio');
+  bioEl.innerText = p.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
+
+  var phoneWrap = document.getElementById('p-phone-wrap');
+  phoneWrap.innerHTML = p.phone 
+    ? '<a href="tel:' + p.phone + '" class="prof-call">📞 ' + p.phone + '</a>' 
+    : '';
+
+  var socHtml = '';
+  if (p.wa) socHtml += '<a href="https://wa.me' + p.wa + '" target="_blank" class="soc-btn s-wa">WhatsApp</a>';
+  if (p.ig) socHtml += '<a href="' + p.ig + '" target="_blank" class="soc-btn s-ig">Instagram</a>';
+  if (p.li) socHtml += '<a href="' + p.li + '" target="_blank" class="soc-btn s-li">LinkedIn</a>';
+  if (p.yt) socHtml += '<a href="' + p.yt + '" target="_blank" class="soc-btn s-yt">YouTube</a>';
+  if (p.fb) socHtml += '<a href="' + p.fb + '" target="_blank" class="soc-btn s-fb">Facebook</a>';
+  document.getElementById('p-socials').innerHTML = socHtml;
+
+  document.getElementById('profile-modal').style.display = 'flex';
 }
 
 function L(n, id) {
   var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
   return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
 }
-
-
 
 
 function fill(id, a) {
@@ -1939,6 +2118,7 @@ var D = {
   'n-deepak': [['दिपक रमेश चक्रुपे', 'm'], ['ज्योती दिपक चक्रुपे', 'f']],
   'n-deepak-c': [['रीया दिपक चक्रुपे', 'f'], ['तुळजा दिपक चक्रुपे', 'f']],
   'n-ramesh-kids': [['दिपक रमेश चक्रुपे', 'm'], ['मुलगी (लातुर) ', 'f']],
+  
   'b-head': [['स्व.बाबुराव गोविंदराव चक्रुपे', 'm'], ['स्व.कमळाबाई बाबुराव चक्रुपे', 'f']],
   'b-kids': [['रंगनाथ बाबुराव चक्रुपे', 'm'], ['सुभाष बाबुराव चक्रुपे', 'm'], ['विठ्ठल बाबुराव चक्रुपे', 'm'], ['कलावती चिमले (अहमदपुर)', 'f'], ['(सिंधगाव ताई)', 'f'], ['पद्मिन आडनाव (अहमदपुर)', 'f']],
   'b-rangnath': [['रंगनाथ बाबुराव चक्रुपे', 'm']],
@@ -2210,6 +2390,19 @@ document.addEventListener('click', function(event) {
 });
 
 </script>
+  <!-- सदस्य प्रोफाईल कार्ड पॉप-अप -->
+<div id="profile-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="prof-card">
+    <span class="prof-close" onclick="document.getElementById('profile-modal').style.display='none'">✕</span>
+    <div id="p-pic" class="prof-pic"></div>
+    <h3 id="p-name"></h3>
+    <div id="p-job" class="prof-job"></div>
+    <p id="p-bio" class="prof-bio"></p>
+    <div id="p-phone-wrap"></div>
+    <div id="p-socials" class="prof-socials"></div>
+  </div>
+</div>
+
   <div id="img-modal" onclick="this.style.display='none'">
   <span>✕</span>
   <img id="modal-pic" src="" alt="">
