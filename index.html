@@ -1407,13 +1407,15 @@ section {
 .detail .row:empty {
   display: none !important;
 }
-
+// वेबसाइट उघडल्याबरोबर कोणतीही शाखा आपोआप उघडू नये म्हणून
+if (window.location.hash) {
+  history.replaceState(null, null, window.location.pathname);
+}
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
-
- <header>
+<header>
     <a href="#home" class="logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
         <img src="logo.jpg" alt="चक्रुपे वाडा लोगो" style="width: 45px; height: 45px; max-width: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; flex-shrink: 0;">
         <span>चक्रुपे वाडा</span>
@@ -1506,7 +1508,13 @@ section {
     </div>
   </div>
 
-      <div class="grid3">
+     <div id="nagorao" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">स्व.नागोराव गोविंदराव चक्रुपे परिवार</h3>
+    <div id="n-head"></div>
+    <div id="n-kids" class="row no-heart"></div>
+
+    <div class="grid3">
       <!-- १. ओमप्रकाश परिवार -->
       <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
         <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. स्व.ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
@@ -1531,7 +1539,7 @@ section {
         <div class="row"><div id="n-deepak"></div><div class="row no-heart" id="n-deepak-c"></div></div>
       </div>
     </div>
-
+  </div>
 
       <div class="grid-baburao">
       <!-- १. रंगनाथ -->
