@@ -2078,6 +2078,18 @@ function toggleNotif() {
     localStorage.setItem('chakrupe_ver', SITE_VERSION);
   }
 }
+// नोटिफिकेशन पॅनल (notif-panel) आणि पॉपअप्स बाहेर क्लिक केल्यावर बंद करण्यासाठी
+document.addEventListener('click', function(event) {
+  var notifPanel = document.getElementById('notif-panel');
+  var notifBtn = document.querySelector('.notif-btn');
+
+  // जर नोटिफिकेशन पॅनल उघडे असेल आणि क्लिक बेल बटण किंवा पॅनलच्या बाहेर झाले असेल, तर ते बंद करा
+  if (notifPanel && notifPanel.style.display === 'block') {
+    if (!notifPanel.contains(event.target) && !notifBtn.contains(event.target)) {
+      notifPanel.style.display = 'none';
+    }
+  }
+});
 
 </script>
   <div id="img-modal" onclick="this.style.display='none'">
