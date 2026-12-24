@@ -2831,16 +2831,30 @@ document.addEventListener('click', function(event) {
     saveMemberDirectory();
     navigator.clipboard.writeText('var PROFILES = ' + JSON.stringify(PROFILES, null, 2) + ';').then(function() { alert('📋 संपूर्ण अपडेटेड PROFILES कोड कॉपी झाला आहे! आता GitHub वर पेस्ट करा.'); });
   }
-  var ADMIN_PIN = "2280";
-  function unlockRamAdmin() {
-    if (sessionStorage.getItem('cw_ram_unlocked') === 'yes') { document.getElementById('dir-admin-btn').style.display = 'block'; openDirModal(); return; }
-    var pass = prompt("🔐 फक्त राम (Admin) साठी प्रवेश:\nकृपया गुपित पासवर्ड (PIN) टाका:");
-    if (pass === ADMIN_PIN) { sessionStorage.setItem('cw_ram_unlocked', 'yes'); document.getElementById('dir-admin-btn').style.display = 'block'; openDirModal(); }
-    else if (pass !== null) { alert("❌ चुकीचा पासवर्ड!"); }
+    var ADMIN_PIN = "2280";
+
+  function showAdminFormDirectly() {
+    sessionStorage.setItem('cw_ram_unlocked', 'yes');
+    var btn = document.getElementById('dir-admin-btn');
+    if (btn) btn.style.display = 'block';
+    openDirModal();
   }
-  if (window.location.hash === '#admin') setTimeout(unlockRamAdmin, 500);
-  var logoClicks = 0, logoTimer, logoEl = document.querySelector('.logo');
-  if (logoEl) logoEl.addEventListener('click', function(e) { logoClicks++; clearTimeout(logoTimer); if (logoClicks >= 5) { e.preventDefault(); logoClicks = 0; unlockRamAdmin(); } else { logoTimer = setTimeout(function() { logoClicks = 0; }, 2000); } });
+
+  if (window.location.search.indexOf('admin=1') !== -1) {
+    setTimeout(function() {
+      var box = document.createElement('div');
+      box.id = 'ram-pin-box';
+      box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10010;display:flex;justify-content:center;align-items:center;padding:20px;';
+      box.innerHTML = '<div style="background:#fffdf9;border:2px solid #f5b82e;border-radius:18px;padding:22px;max-width:320px;width:100%;text-align:center;">' +
+        '<h3 style="color:#5e0b15;margin-bottom:10px;">🔐 राम Admin प्रवेश</h3>' +
+        '<input type="password" id="ram-pin-inp" placeholder="PIN टाका (2280)" style="width:100%;padding:10px;border:1.5px solid #d4af37;border-radius:10px;text-align:center;font-size:1.1rem;margin-bottom:12px;">' +
+        '<button onclick="if(document.getElementById(\'ram-pin-inp\').value===ADMIN_PIN){document.getElementById(\'ram-pin-box\').remove();showAdminFormDirectly();}else{alert(\'चुकीचा PIN!\');}" style="background:#5e0b15;color:#ffd54f;border:none;padding:9px 22px;border-radius:20px;font-weight:bold;cursor:pointer;">उघडा</button>' +
+        ' <button onclick="document.getElementById(\'ram-pin-box\').remove()" style="background:#ccc;border:none;padding:9px 15px;border-radius:20px;cursor:pointer;">बंद</button>' +
+        '</div>';
+      document.body.appendChild(box);
+    }, 400);
+  }
+
 </script>
 
 <style>
@@ -2879,6 +2893,12 @@ document.addEventListener('click', function(event) {
     var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim(); if (!q) return;
     var chat = document.getElementById('cw-ai-chat'); chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>'; inp.value = '';
     var ans = '', low = q.toLowerCase();
+        if (low === 'admin 2280' || low === 'राम 2280') {
+      toggleAiBox();
+      showAdminFormDirectly();
+      return;
+    }
+
 
     if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
       var words = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
