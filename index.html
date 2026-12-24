@@ -1978,6 +1978,54 @@ if (window.location.hash) {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 </style>
+<style>
+  /* ====== MOBILE RESPONSIVE PERFECTION SHIELD (ALL SECTIONS) ====== */
+  @media (max-width: 650px) {
+    section {
+      margin: 16px 8px !important;
+      padding: 22px 12px !important;
+      border-radius: 18px !important;
+    }
+
+    /* १. शाखेचा पॉप-अप मोबाईलवर पूर्ण सुटसुटीत */
+    .detail:target {
+      width: 96vw !important;
+      max-height: 92vh !important;
+      padding: 0 10px 20px !important;
+    }
+    .detail:target > h3 {
+      font-size: 1.25rem !important;
+      padding: 10px 45px 10px 10px !important;
+      margin: 0 -10px 12px !important;
+    }
+    .detail:target > a.btn {
+      padding: 4px 10px !important;
+      font-size: 0.78rem !important;
+    }
+
+    /* २. 3D इतिहास व कार्यक्रम कार्ड्स मोबाईलवर फुल-विड्थ */
+    .timeline { padding-left: 24px !important; }
+    .tl-item { padding: 16px 14px !important; }
+    .tl-item::before { left: -21px !important; width: 13px !important; height: 13px !important; }
+    .tl-item::after { font-size: 2.5rem !important; right: 10px !important; }
+
+    #events { padding: 18px 10px !important; }
+    #events .dig-banner { padding: 18px 14px !important; }
+
+    /* ३. तळाची बटणे (AI मित्र व WhatsApp) एकमेकांवर न येण्यासाठी */
+    #cw-ai-trigger {
+      bottom: 14px !important;
+      right: 78px !important;
+      padding: 8px 13px !important;
+      font-size: 0.8rem !important;
+    }
+    .wa-share {
+      bottom: 14px !important;
+      right: 12px !important;
+      padding: 9px 12px !important;
+    }
+  }
+</style>
 
 </head>
 <body>
