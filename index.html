@@ -1841,6 +1841,81 @@ if (window.location.hash) {
     letter-spacing: 0.5px;
   }
 </style>
+<style>
+  /* ====== 3D AI-WORLD TIMELINE UPGRADE (#history) ====== */
+  #history {
+    background: radial-gradient(circle at top right, #fff8eb 0%, #f3e4c8 100%) !important;
+    perspective: 1200px;
+  }
+
+  .timeline {
+    counter-reset: cw-era;
+    padding-left: 38px !important;
+  }
+
+  /* चमकणारी 3D टाईमलाईन रेषा */
+  .timeline::before {
+    width: 4px !important;
+    background: linear-gradient(180deg, #f5b82e, #8a1524, #f5b82e) !important;
+    box-shadow: 0 0 12px rgba(245, 184, 46, 0.7) !important;
+  }
+
+  /* 3D फ्लोटिंग कार्ड्स */
+  .tl-item {
+    counter-increment: cw-era;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,246,229,0.92)) !important;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(212, 175, 55, 0.75) !important;
+    border-left: 6px solid #6b1d1d !important;
+    border-bottom: 4px solid #c99a2e !important;
+    border-radius: 20px !important;
+    padding: 22px 26px !important;
+    box-shadow: 0 12px 28px rgba(44, 18, 12, 0.12), inset 0 1px 0 #fff !important;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+  }
+
+  /* कार्डवर माऊस नेल्यास 3D लिफ्ट इफेक्ट */
+  .tl-item:hover {
+    transform: translateY(-7px) rotateX(2deg) scale(1.015) !important;
+    box-shadow: 0 22px 42px rgba(94, 11, 21, 0.22), 0 0 18px rgba(245, 184, 46, 0.4) !important;
+    border-color: #6b1d1d !important;
+  }
+
+  /* उजव्या कोपऱ्यात मोठे 3D क्रमांक (01, 02, 03) */
+  .tl-item::after {
+    content: "0" counter(cw-era);
+    position: absolute;
+    right: 18px;
+    top: 8px;
+    font-family: 'Rozha One', serif;
+    font-size: 3.6rem;
+    line-height: 1;
+    color: rgba(107, 29, 29, 0.08);
+    pointer-events: none;
+  }
+
+  /* चमकणारे टाईमलाईन बिंदू (Nodes) */
+  .tl-item::before {
+    width: 16px !important;
+    height: 16px !important;
+    left: -35px !important;
+    background: radial-gradient(circle, #fff3b0, #f5b82e) !important;
+    border: 3px solid #5e0b15 !important;
+    box-shadow: 0 0 0 4px #fff, 0 0 14px rgba(245, 184, 46, 0.9) !important;
+  }
+
+  /* 3D पिल बॅज */
+  .tl-badge {
+    background: linear-gradient(135deg, #5e0b15, #9b111e) !important;
+    color: #ffd54f !important;
+    border: 1px solid #f5b82e;
+    box-shadow: 0 4px 10px rgba(94, 11, 21, 0.25);
+    padding: 4px 14px !important;
+  }
+</style>
 
 </head>
 <body>
