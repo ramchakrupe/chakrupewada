@@ -3990,7 +3990,7 @@ document.addEventListener('click', function(event) {
     z-index: 0;
     opacity: 1;
     transition: opacity 1.5s ease-in-out;
-    animation: cwKenBurns 60s ease-in-out infinite alternate;
+    animation: cwKenBurns 10s ease-in-out infinite alternate;
   }
 
   /* गडद शाही छटा जेणेकरून सोनेरी अक्षरे स्पष्ट दिसतील */
@@ -4037,7 +4037,7 @@ document.addEventListener('click', function(event) {
     bgLayer.style.backgroundImage = "url('" + heroImages[0] + "')";
     hero.insertBefore(bgLayer, hero.firstChild);
 
-    // दर १ मिनिटाने (60000 ms) फोटो बदलणे (२ मिनिटांसाठी 120000 करा)
+    // दर १ मिनिटाने (5000 ms) फोटो बदलणे (२ मिनिटांसाठी 120000 करा)
     setInterval(function() {
       curIdx = (curIdx + 1) % heroImages.length;
       var nextImg = new Image();
@@ -4047,9 +4047,9 @@ document.addEventListener('click', function(event) {
         setTimeout(function() {
           bgLayer.style.backgroundImage = "url('" + heroImages[curIdx] + "')";
           bgLayer.style.opacity = '1';
-        }, 700);
+        }, 400);
       };
-    }, 60000);
+    }, 5000);
   })();
 </script>
 <!-- ====== SMART 10-DAY EVENT POPUP CONTROLLER ====== -->
