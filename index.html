@@ -1916,6 +1916,68 @@ if (window.location.hash) {
     padding: 4px 14px !important;
   }
 </style>
+<style>
+  /* ====== 3D AI-WORLD COMPACT EVENTS UPGRADE (#events) ====== */
+  #events {
+    padding: 22px 18px 26px !important;
+    margin: 20px auto !important;
+    background: linear-gradient(180deg, #fffdf9 0%, #f7ebd4 100%) !important;
+    border: 2px solid var(--g) !important;
+  }
+
+  #events .title {
+    margin-bottom: 16px !important;
+  }
+
+  /* आजूबाजूची रिकामी जागा काढून कार्ड्स पूर्ण रुंदीत पसरवण्यासाठी */
+  #events .dig-banner-grid {
+    max-width: 100% !important;
+    gap: 16px !important;
+    margin: 0 !important;
+  }
+
+  /* 3D Holographic AI कार्ड्स */
+  #events .dig-banner {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, #8a1524 0%, #45070e 55%, #1c0508 100%) !important;
+    border: 1.5px solid rgba(245, 184, 46, 0.85) !important;
+    border-bottom: 4px solid #f5b82e !important;
+    border-radius: 20px !important;
+    padding: 22px 18px !important;
+    box-shadow: 0 12px 26px rgba(44, 8, 12, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+  }
+
+  /* कार्डवर चमकणारी AI Light Sweep रेषा */
+  #events .dig-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.22), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  #events .dig-banner:hover::before {
+    left: 150%;
+  }
+
+  #events .dig-banner:hover {
+    transform: translateY(-7px) scale(1.02) !important;
+    box-shadow: 0 20px 38px rgba(94, 11, 21, 0.45), 0 0 20px rgba(245, 184, 46, 0.45) !important;
+  }
+
+  #events .dig-badge {
+    background: linear-gradient(135deg, #fff3b0, #f5b82e) !important;
+    color: #2b060a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+</style>
 
 </head>
 <body>
