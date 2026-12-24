@@ -3990,15 +3990,15 @@ document.addEventListener('click', function(event) {
   }
 
   /* बॅकग्राउंड लेयर ज्यावर Zoom-In आणि Left-to-Right मोशन चालेल */
-  #cw-hero-bg {
+    #cw-hero-bg {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center 22% !important;
+    background-size: cover !important;
+    background-position: center top !important;
     z-index: 0;
     opacity: 1;
     transition: opacity 1.5s ease-in-out;
-    animation: cwKenBurns 10s ease-in-out infinite alternate;
+    animation: cwKenBurns 12s ease-in-out infinite alternate;
   }
 
   /* गडद शाही छटा जेणेकरून सोनेरी अक्षरे स्पष्ट दिसतील */
@@ -4017,16 +4017,13 @@ document.addEventListener('click', function(event) {
     z-index: 2;
   }
 
-  /* हळूवार Zoom-In आणि Left-to-Right पॅन ॲनिमेशन */
+  /* संतुलित Zoom-In आणि पॅन ॲनिमेशन (चेहरे न कापता) */
   @keyframes cwKenBurns {
     0% {
-      transform: scale(1.0) translateX(-1.5%);
-    }
-    50% {
-      transform: scale(1.12) translateX(1.5%);
+      transform: scale(1.0) translateY(0%);
     }
     100% {
-      transform: scale(1.05) translateX(0%);
+      transform: scale(1.05) translateY(-1%);
     }
   }
 </style>
@@ -4037,7 +4034,7 @@ document.addEventListener('click', function(event) {
     if (!hero) return;
 
     // येथे तुम्ही आणखी फोटोची नावे जोडू शकता (उदा. 'wada.jpg', 'wadanew.jpg', 'photo3.jpg')
-    var heroImages = ['wada.jpg', 'wadanew.jpg', 'chakulagn.jpg', 'chakulagn1.jpg', 'chakulagn3.jpg', 'chakulagn4.jpg'];
+    var heroImages = ['wada.jpg', 'wadanew.jpg', 'chakulagn.jpg', 'chakulagn1.jpg', 'chakulagn3.jpg', 'rutulagn3.jpg','rutulagn2.jpg','rutulagn1.jpg','chakulagn4.jpg'];
     var curIdx = 0;
 
     var bgLayer = document.createElement('div');
