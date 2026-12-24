@@ -2943,70 +2943,95 @@ document.addEventListener('click', function(event) {
   }
 
   function runFamilyAi() {
-    var inp = document.getElementById('cw-ai-inp');
-    var q = inp.value.trim();
-    if (!q) return;
+  var inp = document.getElementById('cw-ai-inp');
+  var q = inp.value.trim();
+  if (!q) return;
 
-    var chat = document.getElementById('cw-ai-chat');
-    chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>';
-    inp.value = '';
+  var chat = document.getElementById('cw-ai-chat');
+  chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>';
+  inp.value = '';
 
-    var ans = '';
-    var low = q.toLowerCase();
+  var ans = '';
+  var low = q.toLowerCase();
 
-    // वाक्यातील जास्तीचे प्रश्नार्थी शब्द काढून मुख्य नाव शोधणे
-    var cleanName = low
-      .replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|विषयी|चा|ची|चे|\?/g, '')
-      .trim();
+  // १. प्रश्नात दोन नावे असल्यास त्यांचे नाते शोधणे (उदा. "राम आणि ऋषी चे नाते")
+  if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
+    var words = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(w => w.length >= 2);
+    var foundTwo = [];
+    words.forEach(function(w) {
+      var m = allMembers.find(x => x.name && x.name.toLowerCase().includes(w) && !foundTwo.includes(x));
+      if (m) foundTwo.push(m);
+    });
 
-    // १. प्रथम तुमच्या allMembers डेटाबेसमध्ये शोधणे
-    var matches = [];
-    if (typeof allMembers !== 'undefined' && Array.isArray(allMembers) && cleanName.length >= 2) {
-      matches = allMembers.filter(function(m) {
-        return m.name && m.name.toLowerCase().includes(cleanName);
-      });
+    if (foundTwo.length >= 2) {
+      var p1 = foundTwo[0], p2 = foundTwo[1];
+      var diff = p2.gen - p1.gen;
+      var rel = '';
+      if (p1.group === p2.group && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) rel = 'पती - पत्नी (जोडपे)';
+      else if (diff === 0) rel = (p1.group === p2.group) ? 'सख्खे भावंड' : 'चुलत भावंड';
+      else if (Math.abs(diff) === 1) {
+        var older = diff > 0 ? p1 : p2, younger = diff > 0 ? p2 : p1;
+        var isParent = (older.group + '-c' === younger.group) || (older.group + '-kids' === younger.group);
+        rel = isParent ? ((older.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (younger.g === 'm' ? 'मुलगा' : 'मुलगी'))
+                       : ((older.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (younger.g === 'm' ? 'पुतण्या / भाचा' : 'पुतणी / भाची'));
+      } else if (Math.abs(diff) === 2) rel = 'आजोबा/आजी आणि नातू/नात';
+      else rel = Math.abs(diff) + ' पिढ्यांचे अंतर';
+
+      ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते:<br><span style="color:#5e0b15;font-weight:bold;font-size:0.98rem;">✨ ' + rel + '</span>';
     }
-
-    // २. जर allMembers मध्ये न सापडल्यास, थेट वेबपेजवरील वंशावळ कार्ड्समधून (.card) शोधणे
-    if (matches.length === 0 && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
-      var cards = document.querySelectorAll('.card');
-      cards.forEach(function(c) {
-        var nEl = c.querySelector('.name');
-        var rEl = c.querySelector('.role');
-        if (nEl && nEl.innerText.toLowerCase().includes(cleanName)) {
-          matches.push({
-            name: nEl.innerText.trim(),
-            role: rEl ? rEl.innerText.trim() : ''
-          });
-        }
-      });
-    }
-
-    if (matches.length > 0 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
-      ans = '🔍 मला चक्रुपे परिवारात <b>' + matches.length + '</b> नोंद सापडली:<br>';
-      matches.slice(0, 4).forEach(function(m) {
-        var extra = m.gen ? ' (' + m.gen + ' वी पिढी)' : (m.role ? ' - ' + m.role : '');
-        ans += '• <b>' + m.name + '</b>' + extra + '<br>';
-      });
-    } else if (low.includes('पत्ता') || low.includes('कुठे') || low.includes('गाव')) {
-      ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
-    } else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) {
-      ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b> (दगडूजी, नागोराव, बाबुराव, व्यंकटराव, शिवराम आणि मधुकर), <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
-    } else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) {
-      ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
-    } else if (low.includes('इतिहास') || low.includes('स्थापना') || low.includes('नामदेवराव')) {
-      ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
-    } else if (low.includes('संपर्क') || low.includes('फोन')) {
-      ans = '📞 अधिक माहितीसाठी <b>+91 9359912280</b> या क्रमांकावर संपर्क साधा.';
-    } else {
-      ans = 'माफ करा, याबद्दल माहिती सापडली नाही. कृपया सदस्याचे नाव टाईप करा (उदा. <i>राम</i>, <i>सुहास</i>) किंवा खालील बटणे वापरा.';
-    }
-
-    setTimeout(function() {
-      chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>';
-      chat.scrollTop = chat.scrollHeight;
-    }, 250);
   }
+  // २. एका व्यक्तीबद्दल माहिती, मोबाईल नंबर किंवा सध्याचे ठिकाण शोधणे
+  if (!ans) {
+    var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|चा|ची|चे|\?/g, '').trim();
+    var matchedMembers = [];
+
+    if (typeof allMembers !== 'undefined' && cleanName.length >= 2) {
+      matchedMembers = allMembers.filter(m => m.name && m.name.toLowerCase().includes(cleanName));
+    }
+
+    if (matchedMembers.length > 0 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+      var m = matchedMembers[0];
+      var prof = (typeof PROFILES !== 'undefined' && PROFILES[m.name]) ? PROFILES[m.name] : null;
+
+      if (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number')) {
+        if (prof && prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) {
+          ans = '📞 <b>' + m.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>';
+        } else {
+          ans = 'ℹ️ <b>' + m.name + '</b> यांचा मोबाईल नंबर अद्याप वेबसाइटवर नोंदवलेला नाही.';
+        }
+      } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location')) {
+        var locInfo = prof ? (prof.job + ' • ' + prof.bio) : 'मु. पो. भोइसमुद्रगा, ता. लातूर';
+        ans = '📍 <b>' + m.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + locInfo;
+      } else {
+        ans = '👤 <b>' + m.name + '</b> (' + (m.gen || '') + ' वी पिढी)<br>';
+        if (prof) {
+          if (prof.job) ans += '💼 <b>पद/शिक्षण:</b> ' + prof.job + '<br>';
+          if (prof.bio) ans += '📝 ' + prof.bio + '<br>';
+          if (prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) {
+            ans += '📞 <b>संपर्क:</b> <a href="tel:' + prof.phone + '">' + prof.phone + '</a>';
+          }
+        } else {
+          ans += 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
+        }
+      }
+    }
+  }
+
+  // ३. सामान्य प्रश्न (वाड्याचा पत्ता, शाखा, कार्यक्रम, इतिहास)
+  if (!ans) {
+    if (low.includes('पत्ता') || low.includes('गाव')) ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
+    else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b>, <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
+    else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
+    else if (low.includes('इतिहास') || low.includes('स्थापना')) ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
+    else ans = 'माफ करा, याबद्दल माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"राम चा मोबाईल नंबर"</i> असे विचारा.';
+  }
+
+  setTimeout(function() {
+    chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>';
+    chat.scrollTop = chat.scrollHeight;
+  }, 250);
+}
+
 </script>
 <!-- ====== END SMART AI ASSISTANT ====== -->
 
