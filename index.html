@@ -1787,56 +1787,58 @@ if (window.location.hash) {
   }
 </style>
 <style>
-  /* ====== शाखेची वंशावळ समोरच आधुनिक पॉप-अप (Modal) मध्ये उघडण्यासाठी ====== */
+  /* ====== शाखेची वंशावळ आधुनिक, स्टायलिश आणि झिरो-गॅप पॉप-अप मध्ये ====== */
   .detail:target {
     display: block !important;
     position: fixed !important;
     top: 50% !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
-    width: 94vw !important;
-    max-width: 1180px !important;
-    max-height: 88vh !important;
+    width: 95vw !important;
+    max-width: 1200px !important;
+    max-height: 90vh !important;
     overflow-y: auto !important;
     z-index: 10001 !important;
-    background: linear-gradient(180deg, #fffdf9 0%, #fff6e5 100%) !important;
-    border: 3px solid var(--g) !important;
-    border-top: 8px solid var(--m) !important;
-    border-radius: 24px !important;
-    padding: 24px 18px 30px !important;
+    background: radial-gradient(circle at top, #fffdf9 0%, #f9efd9 100%) !important;
+    border: 2.5px solid var(--g) !important;
+    border-radius: 22px !important;
+    padding: 0 16px 24px !important;
     margin: 0 !important;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 100vmax rgba(15, 8, 4, 0.78) !important;
-    animation: branchModalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 100vmax rgba(15, 8, 4, 0.8) !important;
+    animation: branchModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes branchModalPop {
-    from { opacity: 0; transform: translate(-50%, -46%) scale(0.95); }
+    from { opacity: 0; transform: translate(-50%, -47%) scale(0.95); }
     to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   }
 
-  /* पॉप-अपमधील '✕ बंद करा' बटण उजव्या कोपऱ्यात स्टायलिश ठेवण्यासाठी */
+  /* पॉप-अपच्या सर्वात वर स्टायलिश शाही हेडर पट्टी आणि गोल '✕' बटण */
   .detail:target > a.btn {
     position: sticky !important;
-    top: 0 !important;
+    top: 10px !important;
     float: right !important;
-    z-index: 10 !important;
-    background: #5e0b15 !important;
+    z-index: 20 !important;
+    background: linear-gradient(135deg, #9b111e, #5e0b15) !important;
     color: #ffd54f !important;
     border: 1.5px solid var(--g) !important;
-    padding: 6px 16px !important;
-    font-size: 0.85rem !important;
-    margin: 0 0 10px 10px !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
+    border-radius: 50px !important;
+    padding: 5px 14px !important;
+    font-size: 0.82rem !important;
+    margin: 10px 0 0 8px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
   }
 
   .detail:target > h3 {
+    background: linear-gradient(90deg, #4a0810, #7a121e, #4a0810) !important;
+    color: #ffd54f !important;
     font-family: 'Rozha One', serif !important;
-    font-size: clamp(1.4rem, 3vw, 1.9rem) !important;
-    color: #5e0b15 !important;
-    border-bottom: 2px solid var(--g);
-    padding-bottom: 8px;
-    margin-bottom: 14px;
-    clear: both;
+    font-size: clamp(1.35rem, 3vw, 1.85rem) !important;
+    padding: 12px 16px !important;
+    margin: 0 -16px 14px !important;
+    border-bottom: 2.5px solid var(--g) !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    letter-spacing: 0.5px;
   }
 </style>
 
