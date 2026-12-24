@@ -2026,6 +2026,97 @@ if (window.location.hash) {
     }
   }
 </style>
+<style>
+  /* ====== 3D AI-WORLD BLESSING WALL UPGRADE ====== */
+  section:has(.bless-grid), #blessings {
+    background: radial-gradient(circle at top, #fffdf9 0%, #f4e6cc 100%) !important;
+    border: 2px solid var(--g) !important;
+    padding: 28px 20px !important;
+  }
+
+  .bless-grid {
+    gap: 18px !important;
+    max-width: 1160px !important;
+  }
+
+  /* गडद शाही Glassmorphism कार्ड्स */
+  .bless-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #3b080e 0%, #63101a 55%, #240508 100%) !important;
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(245, 184, 46, 0.75) !important;
+    border-top: 4px solid #f5b82e !important;
+    border-radius: 20px !important;
+    padding: 26px 22px 20px !important;
+    box-shadow: 0 14px 30px rgba(44, 8, 12, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+  }
+
+  /* AI प्रकाशझोत (Light Sweep) इफेक्ट */
+  .bless-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .bless-card:hover::before {
+    left: 150%;
+  }
+
+  .bless-card:hover {
+    transform: translateY(-7px) scale(1.02) !important;
+    box-shadow: 0 22px 42px rgba(94, 11, 21, 0.45), 0 0 18px rgba(245, 184, 46, 0.45) !important;
+    border-color: #ffd54f !important;
+  }
+
+  /* अवतरण चिन्ह (Quote Icon) */
+  .bless-quote {
+    color: #ffd54f !important;
+    opacity: 0.35 !important;
+    font-size: 3.4rem !important;
+  }
+
+  /* मजकूर व लेखकाचे नाव स्पष्ट व उठावदार */
+  .bless-text {
+    color: #fff8eb !important;
+    font-size: 0.96rem !important;
+    line-height: 1.75 !important;
+  }
+
+  .bless-author {
+    border-top: 1px dashed rgba(245, 184, 46, 0.4) !important;
+    padding-top: 12px !important;
+  }
+
+  .bless-author b {
+    color: #ffd54f !important;
+    font-size: 0.98rem !important;
+  }
+
+  .bless-author span {
+    background: linear-gradient(135deg, #fff3b0, #f5b82e) !important;
+    color: #2b060a !important;
+    font-weight: bold !important;
+    border: none !important;
+    padding: 3px 12px !important;
+  }
+
+  /* खालील बटणाला चमकणारा AI ग्लो */
+  section:has(.bless-grid) .btn, #blessings .btn {
+    margin-top: 22px !important;
+    padding: 11px 26px !important;
+    font-size: 1rem !important;
+    box-shadow: 0 0 18px rgba(245, 184, 46, 0.45) !important;
+  }
+</style>
 
 </head>
 <body>
