@@ -4217,6 +4217,62 @@ document.addEventListener('click', function(event) {
     });
   })();
 </script>
+<!-- ====== FULL-SCREEN PHOTO LIGHTBOX WITH LEFT/RIGHT BUTTONS ====== -->
+<style>
+  #cw-gal-modal { display: none; position: fixed; inset: 0; background: rgba(10, 5, 3, 0.93); backdrop-filter: blur(8px); z-index: 10012; justify-content: center; align-items: center; padding: 15px; }
+  .gm-box { position: relative; max-width: 90vw; max-height: 85vh; text-align: center; }
+  .gm-box img { max-width: 100%; max-height: 78vh; border: 2.5px solid #f5b82e; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.85); display: block; margin: 0 auto; }
+  .gm-cap { color: #ffd54f; font-size: 1.05rem; font-weight: bold; margin-top: 12px; }
+  .gm-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,0.92); color: #5e0b15; border: 2px solid #f5b82e; font-size: 1.6rem; font-weight: bold; cursor: pointer; z-index: 10013; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+  .gm-prev { left: 16px; } .gm-next { right: 16px; }
+  .gm-close { position: fixed; top: 18px; right: 20px; background: #5e0b15; color: #ffd54f; border: 1.5px solid #f5b82e; padding: 6px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; z-index: 10013; }
+</style>
+
+<div id="cw-gal-modal" onclick="if(event.target===this)closeGalModal()">
+  <button class="gm-close" onclick="closeGalModal()">✕ CLOSE</button>
+  <button class="gm-nav gm-prev" onclick="stepGalPhoto(-1)">‹</button>
+  <div class="gm-box">
+    <img id="gm-img" src="" alt="">
+    <div id="gm-cap" class="gm-cap"></div>
+  </div>
+  <button class="gm-nav gm-next" onclick="stepGalPhoto(1)">›</button>
+</div>
+
+<script>
+  var CW_GALLERY_LIST = [
+    { src: 'wadanew.jpg', title: '🏛 ऐतिहासिक चक्रुपे वाडा • मु. पो. भोइसमुद्रगा' },
+    { src: 'wada.jpg', title: '✨ परंपरा आणि संस्कार • ५ पिढ्यांचा वारसा' },
+    { src: 'chakulagn.jpg', title: '💍 चक्रुपे परिवार विवाह सोहळा' },
+    { src: 'chakulagn1.jpg', title: '🌸 मंगलमय कौटुंबिक क्षण' },
+    { src: 'chakulagn3.jpg', title: '🎉 स्नेह व आनंदाचे क्षण' },
+    { src: 'chakulagn4.jpg', title: '🙏 परिवाराचे आशीर्वाद' },
+    { src: 'ram.jpg', title: '💻 राम मधुकर चक्रुपे • डिजिटल वंशावळ' },
+    { src: 'rushi.jpg', title: '🩺 डॉ. ऋषी राजकुमार चक्रुपे (MBBS)' },
+    { src: 'nitin.jpg', title: '📋 नितीन सुरेश चक्रुपे • जि. प. लातूर' }
+  ];
+  var curGalIdx = 0;
+
+  function openGalModal(idx) {
+    curGalIdx = (idx + CW_GALLERY_LIST.length) % CW_GALLERY_LIST.length;
+    document.getElementById('gm-img').src = CW_GALLERY_LIST[curGalIdx].src;
+    document.getElementById('gm-cap').innerText = CW_GALLERY_LIST[curGalIdx].title;
+    document.getElementById('cw-gal-modal').style.display = 'flex';
+  }
+
+  function stepGalPhoto(dir) { openGalModal(curGalIdx + dir); }
+  function closeGalModal() { document.getElementById('cw-gal-modal').style.display = 'none'; }
+
+  // गॅलरीतील कोणत्याही फोटोवर क्लिक केल्यास हा नवीन स्लायडर उघडणे
+  document.addEventListener('click', function(e) {
+    var img = e.target.closest('.mm-slide-card img, .gal-card img');
+    if (img) {
+      e.stopImmediatePropagation();
+      var srcName = img.getAttribute('src');
+      var found = CW_GALLERY_LIST.findIndex(function(item) { return item.src === srcName; });
+      openGalModal(found >= 0 ? found : 0);
+    }
+  }, true);
+</script>
 
 </body>
 </html>
