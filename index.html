@@ -2767,279 +2767,172 @@ document.addEventListener('click', function(event) {
     </div>
   </div>
 </div>
-
-
-</body>
-<!-- ====== CHAKRUPE WADA SMART AI ASSISTANT (RIGHT SIDE) ====== -->
+<!-- ====== FAMILY DIRECTORY & SECRET RAM ADMIN MANAGER ====== -->
 <style>
-  /* उजव्या बाजूला WhatsApp बटणाच्या अगदी अलीकडे (डावीकडे) */
-  #cw-ai-trigger {
-    position: fixed;
-    bottom: 20px;
-    right: 95px;
-    z-index: 9998;
-    background: linear-gradient(135deg, #2c1e16, #6b1d1d);
-    color: #ffd700;
-    border: 2px solid #d4af37;
-    border-radius: 50px;
-    padding: 11px 18px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-    transition: all 0.3s ease;
-    animation: aiGlow 2.5s infinite;
-  }
-  #cw-ai-trigger:hover {
-    transform: translateY(-3px) scale(1.04);
-  }
-  @keyframes aiGlow {
-    0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
-    50% { box-shadow: 0 0 22px rgba(212, 175, 55, 0.9); }
-  }
-
-  /* चॅट विंडो उजव्या बाजूला */
-  #cw-ai-window {
-    display: none;
-    position: fixed;
-    bottom: 78px;
-    right: 20px;
-    width: 335px;
-    max-width: calc(100vw - 30px);
-    background: rgba(255, 252, 245, 0.97);
-    backdrop-filter: blur(14px);
-    border: 2px solid #d4af37;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.38);
-    z-index: 9999;
-    overflow: hidden;
-    text-align: left;
-  }
-  @media(max-width: 650px) {
-    #cw-ai-trigger { bottom: 14px; right: 82px; padding: 9px 14px; font-size: 0.82rem; }
-    #cw-ai-window { right: 15px; bottom: 68px; }
-  }
-  .cw-ai-top {
-    background: linear-gradient(135deg, #2c1e16, #6b1d1d);
-    color: #fff;
-    padding: 13px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1.5px solid #d4af37;
-  }
-  .cw-ai-top b { color: #ffd700; font-size: 1rem; }
-  .cw-ai-body {
-    height: 250px;
-    overflow-y: auto;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 0.88rem;
-  }
-  .ai-bot-msg {
-    background: #fff;
-    border: 1px solid #e5d5b5;
-    border-left: 3px solid #6b1d1d;
-    color: #2c1e16;
-    padding: 9px 12px;
-    border-radius: 12px 12px 12px 2px;
-    align-self: flex-start;
-    max-width: 88%;
-    line-height: 1.5;
-  }
-  .ai-user-msg {
-    background: linear-gradient(135deg, #6b1d1d, #4a1212);
-    color: #fff;
-    padding: 9px 12px;
-    border-radius: 12px 12px 2px 12px;
-    align-self: flex-end;
-    max-width: 85%;
-  }
-  .cw-ai-chips {
-    display: flex;
-    gap: 6px;
-    padding: 6px 12px;
-    overflow-x: auto;
-    background: #f9f3e6;
-    border-top: 1px solid #eee0c5;
-  }
-  .cw-chip {
-    background: #fff;
-    border: 1px solid #d4af37;
-    color: #6b1d1d;
-    border-radius: 15px;
-    padding: 4px 10px;
-    font-size: 0.75rem;
-    white-space: nowrap;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  .cw-ai-foot {
-    display: flex;
-    padding: 8px;
-    background: #fff;
-    border-top: 1px solid #e5d5b5;
-  }
-  .cw-ai-foot input {
-    flex: 1;
-    border: 1.5px solid #d4af37;
-    border-radius: 20px;
-    padding: 7px 13px;
-    outline: none;
-    font-size: 0.86rem;
-  }
-  .cw-ai-foot button {
-    background: #6b1d1d;
-    color: #ffd700;
-    border: none;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    margin-left: 6px;
-    cursor: pointer;
-    font-weight: bold;
-  }
+  #dir-admin-btn { display: none; position: fixed; bottom: 20px; left: 20px; z-index: 9997; background: #1c0f0a; color: #f5b82e; border: 1.5px solid #f5b82e; border-radius: 50px; padding: 9px 15px; font-size: 0.82rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.35); }
+  #dir-modal { display: none; position: fixed; z-index: 10005; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,8,4,0.88); backdrop-filter: blur(6px); justify-content: center; align-items: center; padding: 15px; }
+  .dir-box { background: #fffdf9; border: 2.5px solid #f5b82e; border-top: 7px solid #5e0b15; border-radius: 20px; padding: 22px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; text-align: left; position: relative; box-shadow: 0 20px 45px rgba(0,0,0,0.6); }
+  .dir-box h3 { font-family: 'Rozha One', serif; color: #5e0b15; font-size: 1.55rem; margin-bottom: 4px; text-align: center; }
+  .dir-field { margin-bottom: 11px; }
+  .dir-field label { display: block; font-size: 0.82rem; font-weight: bold; color: #5e0b15; margin-bottom: 3px; }
+  .dir-field input { width: 100%; padding: 9px 12px; border: 1.5px solid #d4af37; border-radius: 10px; font-size: 0.9rem; outline: none; background: #fff; }
+  .dir-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .dir-save { background: linear-gradient(135deg, #9b111e, #5e0b15); color: #ffd54f; border: 1.5px solid #f5b82e; padding: 10px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+  .dir-copy { background: #0f4c5c; color: #fff; border: none; padding: 9px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.86rem; }
 </style>
 
-<button id="cw-ai-trigger" onclick="toggleAiBox()">✨ चक्रुपे AI मित्र</button>
+<button id="dir-admin-btn" onclick="openDirModal()">🔐 राम Admin अपडेट</button>
 
-<div id="cw-ai-window">
-  <div class="cw-ai-top">
-    <div>
-      <b>🤖 चक्रुपे परिवार AI</b>
-      <div style="font-size:0.72rem;color:#e6d5b8;">वंशावळ व माहिती सहाय्यक</div>
+<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="dir-box">
+    <span style="position:absolute;top:12px;right:16px;font-size:1.4rem;cursor:pointer;color:#5e0b15;font-weight:bold;" onclick="document.getElementById('dir-modal').style.display='none'">✕</span>
+    <h3>📋 परिवार डिरेक्टरी फॉर्म</h3>
+    <p style="font-size:0.8rem;color:#555;text-align:center;margin-bottom:12px;">फक्त राम (Admin) साठी • माहिती भरा किंवा अपडेट करा</p>
+    <div class="dir-field"><label>१. पूर्ण नाव (नाव - वडिलांचे नाव - आडनाव) *</label><input type="text" id="df-name" list="df-members-list" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="fillExistingProfile(this.value)"><datalist id="df-members-list"></datalist></div>
+    <div class="dir-field"><label>२. मोबाईल नंबर (WhatsApp / कॉल)</label><input type="tel" id="df-phone" placeholder="उदा. +9198XXXXXXXX"></div>
+    <div class="dir-field"><label>३. शिक्षण / पद / व्यवसाय</label><input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर"></div>
+    <div class="dir-field"><label>४. सध्याचा पत्ता / शहर</label><input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा"></div>
+    <div class="dir-field"><label>५. फोटो फाइलचे नाव (ऐच्छिक)</label><input type="text" id="df-img" placeholder="उदा. rushi.jpg"></div>
+    <div class="dir-actions">
+      <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
+      <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
     </div>
-    <span style="cursor:pointer;font-size:1.2rem;" onclick="toggleAiBox()">✕</span>
+    <p id="dir-status" style="font-size:0.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:8px;"></p>
   </div>
-  <div class="cw-ai-body" id="cw-ai-chat">
-    <div class="ai-bot-msg">नमस्कार! 🙏 मी <b>चक्रुपे वाडा AI</b> आहे. परिवारातील कोणत्याही व्यक्तीबद्दल विचारा (उदा. <i>"राम कोण आहे?"</i>) किंवा खालील बटण निवडा!</div>
-  </div>
+</div>
+<script>
+  (function() { try { var s = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); if (typeof PROFILES !== 'undefined') Object.assign(PROFILES, s); } catch(e) {} })();
+  function openDirModal() {
+    document.getElementById('dir-modal').style.display = 'flex';
+    var dl = document.getElementById('df-members-list'); dl.innerHTML = '';
+    if (typeof allMembers !== 'undefined') allMembers.forEach(function(m) { if (m.name) dl.innerHTML += '<option value="' + m.name + '">'; });
+  }
+  function fillExistingProfile(val) {
+    if (typeof PROFILES !== 'undefined' && PROFILES[val]) {
+      var p = PROFILES[val];
+      document.getElementById('df-phone').value = p.phone || '';
+      document.getElementById('df-job').value = p.job || '';
+      document.getElementById('df-addr').value = p.bio || '';
+      document.getElementById('df-img').value = p.img || '';
+    }
+  }
+  function saveMemberDirectory() {
+    var name = document.getElementById('df-name').value.trim();
+    if (!name) { alert('कृपया पूर्ण नाव टाका!'); return; }
+    var phone = document.getElementById('df-phone').value.trim(), job = document.getElementById('df-job').value.trim(), addr = document.getElementById('df-addr').value.trim(), img = document.getElementById('df-img').value.trim();
+    if (typeof PROFILES === 'undefined') window.PROFILES = {};
+    var old = PROFILES[name] || {};
+    PROFILES[name] = { img: img || old.img || '', job: job ? (addr ? job + ' • ' + addr : job) : (old.job || ''), bio: addr ? 'सध्याचे ठिकाण: ' + addr : (old.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.'), phone: phone || old.phone || '', wa: phone ? phone.replace(/[^0-9]/g, '') : (old.wa || ''), ig: old.ig || 'https://instagram.com', li: old.li || 'https://linkedin.com', yt: old.yt || 'https://youtube.com', fb: old.fb || 'https://facebook.com' };
+    var saved = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); saved[name] = PROFILES[name]; localStorage.setItem('cw_custom_profiles', JSON.stringify(saved));
+    document.querySelectorAll('.card[data-name="' + name + '"]').forEach(function(card) { if (img) { card.setAttribute('data-img', img); var av = card.querySelector('.av'); if (av) av.innerHTML = '<img src="' + img + '" alt="' + name + '">'; } });
+    document.getElementById('dir-status').innerText = '✅ "' + name + '" यांची माहिती वेबसाइटवर आणि AI मध्ये अपडेट झाली आहे!';
+  }
+  function copyProfilesCode() {
+    saveMemberDirectory();
+    navigator.clipboard.writeText('var PROFILES = ' + JSON.stringify(PROFILES, null, 2) + ';').then(function() { alert('📋 संपूर्ण अपडेटेड PROFILES कोड कॉपी झाला आहे! आता GitHub वर पेस्ट करा.'); });
+  }
+  var ADMIN_PIN = "2280";
+  function unlockRamAdmin() {
+    if (sessionStorage.getItem('cw_ram_unlocked') === 'yes') { document.getElementById('dir-admin-btn').style.display = 'block'; openDirModal(); return; }
+    var pass = prompt("🔐 फक्त राम (Admin) साठी प्रवेश:\nकृपया गुपित पासवर्ड (PIN) टाका:");
+    if (pass === ADMIN_PIN) { sessionStorage.setItem('cw_ram_unlocked', 'yes'); document.getElementById('dir-admin-btn').style.display = 'block'; openDirModal(); }
+    else if (pass !== null) { alert("❌ चुकीचा पासवर्ड!"); }
+  }
+  if (window.location.hash === '#admin') setTimeout(unlockRamAdmin, 500);
+  var logoClicks = 0, logoTimer, logoEl = document.querySelector('.logo');
+  if (logoEl) logoEl.addEventListener('click', function(e) { logoClicks++; clearTimeout(logoTimer); if (logoClicks >= 5) { e.preventDefault(); logoClicks = 0; unlockRamAdmin(); } else { logoTimer = setTimeout(function() { logoClicks = 0; }, 2000); } });
+</script>
+
+<style>
+  #cw-ai-trigger { position: fixed; bottom: 20px; right: 95px; z-index: 9998; background: linear-gradient(135deg, #2c1e16, #6b1d1d); color: #ffd700; border: 2px solid #d4af37; border-radius: 50px; padding: 11px 18px; font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
+  #cw-ai-window { display: none; position: fixed; bottom: 78px; right: 20px; width: 335px; max-width: calc(100vw - 30px); background: rgba(255,252,245,0.97); border: 2px solid #d4af37; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.38); z-index: 9999; overflow: hidden; text-align: left; }
+  @media(max-width: 650px) { #cw-ai-trigger { bottom: 14px; right: 82px; padding: 9px 14px; font-size: 0.82rem; } #cw-ai-window { right: 15px; bottom: 68px; } }
+  .cw-ai-top { background: linear-gradient(135deg, #2c1e16, #6b1d1d); color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #d4af37; }
+  .cw-ai-body { height: 250px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; }
+  .ai-bot-msg { background: #fff; border: 1px solid #e5d5b5; border-left: 3px solid #6b1d1d; color: #2c1e16; padding: 9px 12px; border-radius: 12px 12px 12px 2px; align-self: flex-start; max-width: 88%; }
+  .ai-user-msg { background: #6b1d1d; color: #fff; padding: 9px 12px; border-radius: 12px 12px 2px 12px; align-self: flex-end; max-width: 85%; }
+  .cw-ai-chips { display: flex; gap: 6px; padding: 6px 12px; overflow-x: auto; background: #f9f3e6; }
+  .cw-chip { background: #fff; border: 1px solid #d4af37; color: #6b1d1d; border-radius: 15px; padding: 4px 10px; font-size: 0.75rem; white-space: nowrap; cursor: pointer; font-weight: bold; }
+  .cw-ai-foot { display: flex; padding: 8px; background: #fff; border-top: 1px solid #e5d5b5; }
+  .cw-ai-foot input { flex: 1; border: 1.5px solid #d4af37; border-radius: 20px; padding: 7px 13px; outline: none; }
+  .cw-ai-foot button { background: #6b1d1d; color: #ffd700; border: none; border-radius: 50%; width: 36px; height: 36px; margin-left: 6px; cursor: pointer; }
+</style>
+<button id="cw-ai-trigger" onclick="toggleAiBox()">✨ चक्रुपे AI मित्र</button>
+<div id="cw-ai-window">
+  <div class="cw-ai-top"><div><b style="color:#ffd700;">🤖 चक्रुपे परिवार AI</b><div style="font-size:0.72rem;color:#e6d5b8;">वंशावळ व माहिती सहाय्यक</div></div><span style="cursor:pointer;font-size:1.2rem;" onclick="toggleAiBox()">✕</span></div>
+  <div class="cw-ai-body" id="cw-ai-chat"><div class="ai-bot-msg">नमस्कार! 🙏 मी <b>चक्रुपे वाडा AI</b> आहे. परिवारातील कोणत्याही व्यक्तीबद्दल विचारा (उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i>)!</div></div>
   <div class="cw-ai-chips">
     <span class="cw-chip" onclick="askQuick('वाड्याचा पत्ता')">📍 वाड्याचा पत्ता</span>
     <span class="cw-chip" onclick="askQuick('एकूण शाखा')">🌳 एकूण शाखा</span>
     <span class="cw-chip" onclick="askQuick('पुढचा कार्यक्रम')">📢 पुढचा कार्यक्रम</span>
     <span class="cw-chip" onclick="askQuick('मूळ स्थापना')">🏛 इतिहास</span>
   </div>
-  <div class="cw-ai-foot">
-    <input type="text" id="cw-ai-inp" placeholder="सदस्याचे नाव किंवा प्रश्न लिहा..." onkeypress="if(event.key==='Enter') runFamilyAi()">
-    <button onclick="runFamilyAi()">➤</button>
-  </div>
+  <div class="cw-ai-foot"><input type="text" id="cw-ai-inp" placeholder="सदस्याचे नाव किंवा प्रश्न लिहा..." onkeypress="if(event.key==='Enter') runFamilyAi()"><button onclick="runFamilyAi()">➤</button></div>
 </div>
 
 <script>
-  function toggleAiBox() {
-    var w = document.getElementById('cw-ai-window');
-    w.style.display = (w.style.display === 'block') ? 'none' : 'block';
-  }
+  function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
+  function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
+  var lastAiMember = null;
 
-  function askQuick(text) {
-    document.getElementById('cw-ai-inp').value = text;
-    runFamilyAi();
-  }
+  function runFamilyAi() {
+    var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim(); if (!q) return;
+    var chat = document.getElementById('cw-ai-chat'); chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>'; inp.value = '';
+    var ans = '', low = q.toLowerCase();
 
- var lastAiMember = null; // मागील प्रश्नातील व्यक्ती लक्षात ठेवण्यासाठी
-
-function runFamilyAi() {
-  var inp = document.getElementById('cw-ai-inp');
-  var q = inp.value.trim();
-  if (!q) return;
-
-  var chat = document.getElementById('cw-ai-chat');
-  chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>';
-  inp.value = '';
-
-  var ans = '';
-  var low = q.toLowerCase();
-
-  // १. प्रश्नात दोन नावे असल्यास त्यांचे नाते शोधणे (उदा. "राम आणि ऋषी चे नाते")
-  if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
-    var words = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(w => w.length >= 2);
-    var foundTwo = [];
-    words.forEach(function(w) {
-      var m = allMembers.find(x => x.name && x.name.toLowerCase().includes(w) && !foundTwo.includes(x));
-      if (m) foundTwo.push(m);
-    });
-
-    if (foundTwo.length >= 2) {
-      var p1 = foundTwo[0], p2 = foundTwo[1];
-      var diff = p2.gen - p1.gen;
-      var rel = '';
-      if (p1.group === p2.group && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) rel = 'पती - पत्नी (जोडपे)';
-      else if (diff === 0) rel = (p1.group === p2.group) ? 'सख्खे भावंड' : 'चुलत भावंड';
-      else if (Math.abs(diff) === 1) {
-        var older = diff > 0 ? p1 : p2, younger = diff > 0 ? p2 : p1;
-        var isParent = (older.group + '-c' === younger.group) || (older.group + '-kids' === younger.group);
-        rel = isParent ? ((older.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (younger.g === 'm' ? 'मुलगा' : 'मुलगी'))
-                       : ((older.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (younger.g === 'm' ? 'पुतण्या / भाचा' : 'पुतणी / भाची'));
-      } else if (Math.abs(diff) === 2) rel = 'आजोबा/आजी आणि नातू/नात';
-      else rel = Math.abs(diff) + ' पिढ्यांचे अंतर';
-
-      ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते:<br><span style="color:#5e0b15;font-weight:bold;font-size:0.98rem;">✨ ' + rel + '</span>';
-    }
-  }
-  // २. नवीन नाव शोधणे किंवा नाव नसल्यास मागील लक्षात ठेवलेली व्यक्ती (lastAiMember) वापरणे
-  if (!ans) {
-    var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|शिक्षण|व्यवसाय|काय करतो|करतात|चा|ची|चे|\?/g, '').trim();
-    var targetMember = null;
-
-    if (typeof allMembers !== 'undefined' && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
-      var found = allMembers.filter(m => m.name && m.name.toLowerCase().includes(cleanName));
-      if (found.length > 0) {
-        targetMember = found[0];
-        lastAiMember = targetMember; // नवीन व्यक्ती लक्षात ठेवा
+    if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
+      var words = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
+      var fTwo = [];
+      words.forEach(function(w) { var m = allMembers.find(function(x) { return x.name && x.name.toLowerCase().includes(w) && fTwo.indexOf(x) === -1; }); if (m) fTwo.push(m); });
+      if (fTwo.length >= 2) {
+        var p1 = fTwo[0], p2 = fTwo[1], diff = p2.gen - p1.gen, rel = '';
+        if (p1.group === p2.group && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) rel = 'पती - पत्नी (जोडपे)';
+        else if (diff === 0) rel = (p1.group === p2.group) ? 'सख्खे भावंड' : 'चुलत भावंड';
+        else if (Math.abs(diff) === 1) {
+          var o = diff > 0 ? p1 : p2, y = diff > 0 ? p2 : p1, isP = (o.group + '-c' === y.group) || (o.group + '-kids' === y.group);
+          rel = isP ? ((o.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (y.g === 'm' ? 'मुलगा' : 'मुलगी')) : ((o.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (y.g === 'm' ? 'पुतण्या / भाचा' : 'पुतणी / भाची'));
+        } else if (Math.abs(diff) === 2) rel = 'आजोबा/आजी आणि नातू/नात';
+        else rel = Math.abs(diff) + ' पिढ्यांचे अंतर';
+        ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते:<br><span style="color:#5e0b15;font-weight:bold;">✨ ' + rel + '</span>';
       }
-    } else if (lastAiMember && (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number') || low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location') || low.includes('शिक्षण') || low.includes('व्यवसाय') || low.includes('काय कर'))) {
-      targetMember = lastAiMember; // मागील व्यक्ती आठवा!
     }
 
-    if (targetMember) {
-      var prof = (typeof PROFILES !== 'undefined' && PROFILES[targetMember.name]) ? PROFILES[targetMember.name] : null;
+    if (!ans) {
+      var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|शिक्षण|व्यवसाय|काय करतो|करतात|चा|ची|चे|\?/g, '').trim();
+      var target = null;
+      if (typeof allMembers !== 'undefined' && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+        var found = allMembers.filter(function(m) { return m.name && m.name.toLowerCase().includes(cleanName); });
+        if (found.length > 0) { target = found[0]; lastAiMember = target; }
+      } else if (lastAiMember && (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number') || low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location') || low.includes('शिक्षण') || low.includes('व्यवसाय'))) {
+        target = lastAiMember;
+      }
 
-      if (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number')) {
-        if (prof && prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) {
-          ans = '📞 <b>' + targetMember.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>';
+      if (target) {
+        var prof = (typeof PROFILES !== 'undefined' && PROFILES[target.name]) ? PROFILES[target.name] : null;
+        if (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number')) {
+          ans = (prof && prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) ? ('📞 <b>' + target.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>') : ('ℹ️ <b>' + target.name + '</b> यांचा मोबाईल नंबर अद्याप नोंदवलेला नाही.');
+        } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location')) {
+          ans = '📍 <b>' + target.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + (prof ? (prof.job + ' • ' + prof.bio) : 'मु. पो. भोइसमुद्रगा, ता. लातूर');
         } else {
-          ans = 'ℹ️ <b>' + targetMember.name + '</b> यांचा मोबाईल नंबर अद्याप वेबसाइटवर नोंदवलेला नाही.';
-        }
-      } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location')) {
-        var locInfo = prof ? (prof.job + ' • ' + prof.bio) : 'मु. पो. भोइसमुद्रगा, ता. लातूर';
-        ans = '📍 <b>' + targetMember.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + locInfo;
-      } else {
-        ans = '👤 <b>' + targetMember.name + '</b> (' + (targetMember.gen || '') + ' वी पिढी)<br>';
-        if (prof) {
-          if (prof.job) ans += '💼 <b>पद/शिक्षण:</b> ' + prof.job + '<br>';
-          if (prof.bio) ans += '📝 ' + prof.bio + '<br>';
-          if (prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) {
-            ans += '📞 <b>संपर्क:</b> <a href="tel:' + prof.phone + '">' + prof.phone + '</a>';
-          }
-        } else {
-          ans += 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
+          ans = '👤 <b>' + target.name + '</b> (' + (target.gen || '') + ' वी पिढी)<br>';
+          if (prof) {
+            if (prof.job) ans += '💼 <b>पद/शिक्षण:</b> ' + prof.job + '<br>';
+            if (prof.bio) ans += '📝 ' + prof.bio + '<br>';
+            if (prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) ans += '📞 <b>संपर्क:</b> <a href="tel:' + prof.phone + '">' + prof.phone + '</a>';
+          } else ans += 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
         }
       }
     }
+
+    if (!ans) {
+      if (low.includes('पत्ता') || low.includes('गाव')) ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
+      else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b>, <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
+      else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
+      else if (low.includes('इतिहास') || low.includes('स्थापना')) ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
+      else ans = 'माफ करा, माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"मोबाईल नंबर"</i> विचारा.';
+    }
+    setTimeout(function() { chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>'; chat.scrollTop = chat.scrollHeight; }, 250);
   }
-
-  // ३. सामान्य प्रश्न (वाड्याचा पत्ता, शाखा, कार्यक्रम, इतिहास)
-  if (!ans) {
-    if (low.includes('पत्ता') || low.includes('गाव')) ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
-    else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b>, <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
-    else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
-    else if (low.includes('इतिहास') || low.includes('स्थापना')) ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
-    else ans = 'माफ करा, याबद्दल माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"मोबाईल नंबर"</i> असे विचारा.';
-  }
-
-  setTimeout(function() {
-    chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>';
-    chat.scrollTop = chat.scrollHeight;
-  }, 250);
-}
-
 </script>
-<!-- ====== END SMART AI ASSISTANT ====== -->
-
+</body>
 </html>
