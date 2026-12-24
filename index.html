@@ -2783,85 +2783,67 @@ document.addEventListener('click', function(event) {
 
 <button id="dir-admin-btn" onclick="openDirModal()">🔐 राम Admin अपडेट</button>
 
-<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'"><div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
+<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="dir-box">
     <span style="position:absolute;top:12px;right:16px;font-size:1.4rem;cursor:pointer;color:#5e0b15;font-weight:bold;" onclick="document.getElementById('dir-modal').style.display='none'">✕</span>
     <h3>📋 परिवार डिरेक्टरी फॉर्म</h3>
-    <div id="ram-lock-area" style="background:#fff3cd;border:1.5px solid #d4af37;padding:12px;border-radius:12px;margin-bottom:12px;text-align:center;">
+    
+    <div id="ram-lock-area" style="background:#fff3cd;border:1.5px solid #d4af37;padding:12px;border-radius:12px;margin:10px 0;text-align:center;">
       <label style="font-size:0.85rem;font-weight:bold;color:#5e0b15;display:block;margin-bottom:6px;">🔐 राम Admin PIN टाका:</label>
-      <input type="password" inputmode="numeric" id="ram-pin-inp" placeholder="••••" oninput="if(this.value==='2280'){document.getElementById('ram-lock-area').style.display='none';document.getElementById('ram-fields-area').style.display='block';}" style="width:140px;padding:8px;border:1.5px solid #5e0b15;border-radius:10px;text-align:center;font-size:1.2rem;letter-spacing:4px;">
+      <input type="password" inputmode="numeric" id="ram-pin-inp" placeholder="••••" oninput="if(this.value==='2280'){document.getElementById('ram-lock-area').style.display='none';document.getElementById('ram-fields-area').style.display='block';document.getElementById('dir-admin-btn').style.display='block';}" style="width:140px;padding:8px;border:1.5px solid #5e0b15;border-radius:10px;text-align:center;font-size:1.2rem;letter-spacing:4px;">
     </div>
+
     <div id="ram-fields-area" style="display:none;">
-
-    <p style="font-size:0.8rem;color:#555;text-align:center;margin-bottom:12px;">फक्त राम (Admin) साठी • माहिती भरा किंवा अपडेट करा</p>
-
-    <div class="dir-field" style="position:relative;">
-      <label>१. पूर्ण नाव (नाव / वडिलांचे नाव / आडनाव शोधा) *</label>
-      <input type="text" id="df-name" autocomplete="off" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="searchDirMember(this.value)">
-      <div id="df-suggest" style="display:none;background:#fff;border:1.5px solid #d4af37;border-radius:10px;max-height:150px;overflow-y:auto;margin-top:4px;box-shadow:0 6px 15px rgba(0,0,0,0.12);"></div>
+      <p style="font-size:0.8rem;color:#555;text-align:center;margin-bottom:12px;">फक्त राम (Admin) साठी • माहिती भरा किंवा अपडेट करा</p>
+      <div class="dir-field" style="position:relative;">
+        <label>१. पूर्ण नाव (नाव / वडिलांचे नाव / आडनाव शोधा) *</label>
+        <input type="text" id="df-name" autocomplete="off" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="searchDirMember(this.value)">
+        <div id="df-suggest" style="display:none;background:#fff;border:1.5px solid #d4af37;border-radius:10px;max-height:150px;overflow-y:auto;margin-top:4px;box-shadow:0 6px 15px rgba(0,0,0,0.12);"></div>
+      </div>
+      <div class="dir-field">
+        <label>२. मोबाईल नंबर (फक्त १० आकडे) *</label>
+        <input type="tel" id="df-phone" inputmode="numeric" maxlength="10" placeholder="उदा. 9823XXXXXX" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+      </div>
+      <div class="dir-field">
+        <label>३. शिक्षण / पद / व्यवसाय</label>
+        <input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर">
+      </div>
+      <div class="dir-field">
+        <label>४. सध्याचा पत्ता / शहर</label>
+        <input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा">
+      </div>
+      <div class="dir-field">
+        <label>५. फोटो फाइलचे नाव (ऐच्छिक)</label>
+        <input type="text" id="df-img" placeholder="उदा. rushi.jpg">
+      </div>
+      <div class="dir-actions">
+        <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
+        <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
+      </div>
+      <p id="dir-status" style="font-size:0.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:8px;"></p>
     </div>
-
-    <div class="dir-field">
-      <label>२. मोबाईल नंबर (फक्त १० आकडे) *</label>
-      <input type="tel" id="df-phone" inputmode="numeric" maxlength="10" placeholder="उदा. 9823XXXXXX" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
-    </div>
-
-    <div class="dir-field">
-      <label>३. शिक्षण / पद / व्यवसाय</label>
-      <input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर">
-    </div>
-
-    <div class="dir-field">
-      <label>४. सध्याचा पत्ता / शहर</label>
-      <input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा">
-    </div>
-
-    <div class="dir-field">
-      <label>५. फोटो फाइलचे नाव (ऐच्छिक)</label>
-      <input type="text" id="df-img" placeholder="उदा. rushi.jpg">
-    </div>
-
-    <div class="dir-actions">
-      <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
-      <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
-    </div>
-    <p id="dir-status" style="font-size:0.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:8px;"></p>
   </div>
 </div>
-  </div>
-  <script>
+<script>
+  (function() { try { var s = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); if (typeof PROFILES !== 'undefined') Object.assign(PROFILES, s); } catch(e) {} })();
+
   function openDirModal() {
     document.getElementById('dir-modal').style.display = 'flex';
     document.getElementById('df-suggest').style.display = 'none';
   }
 
-  // तुम्ही नाव, वडिलांचे नाव किंवा आडनाव टाकताच फक्त तीच नावे खाली दाखवणे
   function searchDirMember(val) {
     var box = document.getElementById('df-suggest');
     var q = val.trim().toLowerCase();
-    if (q.length < 2 || typeof allMembers === 'undefined') {
-      box.style.display = 'none';
-      return;
-    }
-    var matches = allMembers.filter(function(m) {
-      return m.name && m.name.toLowerCase().includes(q);
-    });
-    if (matches.length === 0) {
-      box.style.display = 'none';
-      return;
-    }
+    if (q.length < 2 || typeof allMembers === 'undefined') { box.style.display = 'none'; return; }
+    var matches = allMembers.filter(function(m) { return m.name && m.name.toLowerCase().includes(q); });
+    if (matches.length === 0) { box.style.display = 'none'; return; }
     box.innerHTML = '';
     matches.slice(0, 6).forEach(function(m) {
       var item = document.createElement('div');
       item.style.cssText = 'padding:8px 12px;border-bottom:1px solid #f0e6d2;cursor:pointer;font-size:0.88rem;color:#1c0f0a;';
       item.innerText = m.name;
-      item.onmouseover = function() { this.style.background = '#fff8e7'; };
-      item.onmouseout = function() { this.style.background = '#fff'; };
-      item.onclick = function() {
-        document.getElementById('df-name').value = m.name;
-        box.style.display = 'none';
-        fillExistingProfile(m.name);
-      };
+      item.onclick = function() { document.getElementById('df-name').value = m.name; box.style.display = 'none'; fillExistingProfile(m.name); };
       box.appendChild(item);
     });
     box.style.display = 'block';
@@ -2882,46 +2864,24 @@ document.addEventListener('click', function(event) {
   function saveMemberDirectory() {
     var name = document.getElementById('df-name').value.trim();
     if (!name) { alert('कृपया पूर्ण नाव टाका!'); return; }
-
     var rawPhone = document.getElementById('df-phone').value.replace(/[^0-9]/g, '');
-    if (rawPhone.length > 0 && rawPhone.length !== 10) {
-      alert('कृपया बरोबर १० अंकी मोबाईल नंबर टाका!');
-      return;
-    }
+    if (rawPhone.length > 0 && rawPhone.length !== 10) { alert('कृपया बरोबर १० अंकी मोबाईल नंबर टाका!'); return; }
     var fullPhone = rawPhone.length === 10 ? '+91' + rawPhone : '';
     var waPhone = rawPhone.length === 10 ? '91' + rawPhone : '';
-
-    var job = document.getElementById('df-job').value.trim();
-    var addr = document.getElementById('df-addr').value.trim();
-    var img = document.getElementById('df-img').value.trim();
+    var job = document.getElementById('df-job').value.trim(), addr = document.getElementById('df-addr').value.trim(), img = document.getElementById('df-img').value.trim();
 
     if (typeof PROFILES === 'undefined') window.PROFILES = {};
     var old = PROFILES[name] || {};
-
     PROFILES[name] = {
       img: img || old.img || '',
       job: job ? (addr ? job + ' • ' + addr : job) : (old.job || ''),
       bio: addr ? 'सध्याचे ठिकाण: ' + addr : (old.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.'),
-      phone: fullPhone || old.phone || '',
-      wa: waPhone || old.wa || '',
-      ig: old.ig || 'https://instagram.com',
-      li: old.li || 'https://linkedin.com',
-      yt: old.yt || 'https://youtube.com',
-      fb: old.fb || 'https://facebook.com'
+      phone: fullPhone || old.phone || '', wa: waPhone || old.wa || '',
+      ig: old.ig || 'https://instagram.com', li: old.li || 'https://linkedin.com', yt: old.yt || 'https://youtube.com', fb: old.fb || 'https://facebook.com'
     };
-
     var saved = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}');
     saved[name] = PROFILES[name];
     localStorage.setItem('cw_custom_profiles', JSON.stringify(saved));
-
-    document.querySelectorAll('.card[data-name="' + name + '"]').forEach(function(card) {
-      if (img) {
-        card.setAttribute('data-img', img);
-        var av = card.querySelector('.av');
-        if (av) av.innerHTML = '<img src="' + img + '" alt="' + name + '">';
-      }
-    });
-
     document.getElementById('dir-status').innerText = '✅ "' + name + '" यांची माहिती सेव्ह झाली आहे!';
   }
 
@@ -2929,58 +2889,10 @@ document.addEventListener('click', function(event) {
     saveMemberDirectory();
     navigator.clipboard.writeText('var PROFILES = ' + JSON.stringify(PROFILES, null, 2) + ';').then(function() { alert('📋 संपूर्ण अपडेटेड PROFILES कोड कॉपी झाला आहे! आता GitHub वर पेस्ट करा.'); });
   }
-    var ADMIN_PIN = "2280";
 
-  function showAdminFormDirectly() {
-    sessionStorage.setItem('cw_ram_unlocked', 'yes');
-    var btn = document.getElementById('dir-admin-btn');
-    if (btn) btn.style.display = 'block';
-    openDirModal();
-  }
-
-    function checkPinAndOpen() {
-    var val = document.getElementById('ram-pin-inp').value;
-    if (val === '2280') {
-      document.getElementById('ram-pin-box').style.display = 'none';
-      showAdminFormDirectly();
-    } else {
-      alert('चुकीचा PIN!');
-    }
-  }
-
-      var ADMIN_PIN = "2280";
-
-  function showAdminFormDirectly() {
-    sessionStorage.setItem('cw_ram_unlocked', 'yes');
-    var btn = document.getElementById('dir-admin-btn');
-    if (btn) btn.style.display = 'block';
-    openDirModal();
-  }
-
-  function openMaskedPinBox() {
-    if (sessionStorage.getItem('cw_ram_unlocked') === 'yes') { showAdminFormDirectly(); return; }
-    if (document.getElementById('ram-pin-box')) return;
-    var box = document.createElement('div');
-    box.id = 'ram-pin-box';
-    box.style.cssText = 'position:fixed;inset:0;background:rgba(15,8,4,0.88);backdrop-filter:blur(6px);z-index:10010;display:flex;justify-content:center;align-items:center;padding:20px;';
-    box.innerHTML = '<div style="background:#fffdf9;border:2.5px solid #f5b82e;border-top:7px solid #5e0b15;border-radius:20px;padding:24px;max-width:320px;width:100%;text-align:center;">' +
-      '<h3 style="color:#5e0b15;margin-bottom:8px;">🔐 राम Admin प्रवेश</h3>' +
-      '<input type="password" inputmode="numeric" maxlength="6" id="ram-pin-inp" placeholder="••••" onkeypress="if(event.key===\'Enter\')verifyRamPin()" style="width:100%;padding:10px;border:1.5px solid #d4af37;border-radius:12px;text-align:center;font-size:1.4rem;letter-spacing:6px;margin-bottom:14px;">' +
-      '<button onclick="verifyRamPin()" style="background:#5e0b15;color:#ffd54f;border:none;padding:10px 22px;border-radius:20px;font-weight:bold;cursor:pointer;margin-right:8px;">उघडा</button>' +
-      '<button onclick="document.getElementById(\'ram-pin-box\').remove()" style="background:#ddd;border:none;padding:10px 16px;border-radius:20px;cursor:pointer;">बंद</button></div>';
-    document.body.appendChild(box);
-  }
-
-  function verifyRamPin() {
-    if (document.getElementById('ram-pin-inp').value === ADMIN_PIN) {
-      document.getElementById('ram-pin-box').remove();
-      showAdminFormDirectly();
-    } else { alert('❌ चुकीचा PIN!'); }
-  }
-
-  if (window.location.search.indexOf('admin=1') !== -1) setTimeout(openMaskedPinBox, 400);
+  if (window.location.search.indexOf('admin=1') !== -1) setTimeout(openDirModal, 300);
   var fClicks = 0, fTimer, fCopy = document.querySelector('.f-copy');
-  if (fCopy) fCopy.addEventListener('click', function() { fClicks++; clearTimeout(fTimer); if (fClicks >= 3) { fClicks = 0; openMaskedPinBox(); } else { fTimer = setTimeout(function() { fClicks = 0; }, 1500); } });
+  if (fCopy) fCopy.addEventListener('click', function() { fClicks++; clearTimeout(fTimer); if (fClicks >= 3) { fClicks = 0; openDirModal(); } else { fTimer = setTimeout(function() { fClicks = 0; }, 1500); } });
 </script>
 
 <style>
@@ -2997,7 +2909,6 @@ document.addEventListener('click', function(event) {
   .cw-ai-foot input { flex: 1; border: 1.5px solid #d4af37; border-radius: 20px; padding: 7px 13px; outline: none; }
   .cw-ai-foot button { background: #6b1d1d; color: #ffd700; border: none; border-radius: 50%; width: 36px; height: 36px; margin-left: 6px; cursor: pointer; }
 </style>
-
 <button id="cw-ai-trigger" onclick="toggleAiBox()">✨ चक्रुपे AI मित्र</button>
 <div id="cw-ai-window">
   <div class="cw-ai-top"><div><b style="color:#ffd700;">🤖 चक्रुपे परिवार AI</b><div style="font-size:0.72rem;color:#e6d5b8;">वंशावळ व माहिती सहाय्यक</div></div><span style="cursor:pointer;font-size:1.2rem;" onclick="toggleAiBox()">✕</span></div>
@@ -3010,6 +2921,7 @@ document.addEventListener('click', function(event) {
   </div>
   <div class="cw-ai-foot"><input type="text" id="cw-ai-inp" placeholder="सदस्याचे नाव किंवा प्रश्न लिहा..." onkeypress="if(event.key==='Enter') runFamilyAi()"><button onclick="runFamilyAi()">➤</button></div>
 </div>
+
 <script>
   function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
   function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
@@ -3076,4 +2988,5 @@ document.addEventListener('click', function(event) {
 </script>
 </body>
 </html>
+
 
