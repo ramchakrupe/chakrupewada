@@ -3990,14 +3990,15 @@ document.addEventListener('click', function(event) {
   }
 
   /* बॅकग्राउंड लेयर ज्यावर Zoom-In आणि Left-to-Right मोशन चालेल */
-      #cw-hero-bg {
+        #cw-hero-bg {
     position: absolute;
     inset: 0;
-    background-size: cover !important;
-    background-position: center 68% !important;
-    z-index: 0;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    z-index: 1;
     opacity: 1;
-    transition: opacity 1.5s ease-in-out;
+    transition: opacity 1.2s ease-in-out;
     animation: cwKenBurns 12s ease-in-out infinite alternate;
   }
 
@@ -4006,24 +4007,24 @@ document.addEventListener('click', function(event) {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(44, 12, 16, 0.35) 0%, rgba(18, 5, 7, 0.86) 100%);
-    z-index: 1;
+    background: radial-gradient(circle at center, rgba(44, 12, 16, 0.32) 0%, rgba(18, 5, 7, 0.85) 100%);
+    z-index: 2;
     pointer-events: none;
   }
 
   /* हिरोमधील मजकूर व बटण नेहमी वर राहण्यासाठी */
   .hero > *:not(#cw-hero-bg) {
     position: relative;
-    z-index: 2;
+    z-index: 3;
   }
 
-  /* संतुलित Zoom-In आणि पॅन ॲनिमेशन (चेहरे न कापता) */
+  /* अजिबात न कापता सौम्य झूम ॲनिमेशन */
   @keyframes cwKenBurns {
     0% {
-      transform: scale(1.0) translateY(0%);
+      transform: scale(1.0);
     }
     100% {
-      transform: scale(1.05) translateY(-1%);
+      transform: scale(1.04);
     }
   }
 </style>
