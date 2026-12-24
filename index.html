@@ -4052,6 +4052,51 @@ document.addEventListener('click', function(event) {
     }, 60000);
   })();
 </script>
+<!-- ====== SMART 10-DAY EVENT POPUP CONTROLLER ====== -->
+<script>
+  (function controlEventPopup() {
+    // 👇 येथे पुढच्या कार्यक्रमाची तारीख टाका (YYYY-MM-DD या फॉरमॅटमध्ये) 👇
+    var EVENT_DATE = '2027-02-22'; 
+    var DAYS_BEFORE = 10; // कार्यक्रमाच्या किती दिवस आधीपासून दिसावे
+
+    var evPopup = document.getElementById('event-popup');
+    if (!evPopup) return;
+
+    // आजची तारीख आणि कार्यक्रमाची तारीख मोजणे
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    var parts = EVENT_DATE.split('-');
+    var evDate = new Date(parts[0], parts[1] - 1, parts[2]);
+    evDate.setHours(0, 0, 0, 0);
+
+    // किती दिवस बाकी आहेत ते काढणे
+    var diffTime = evDate.getTime() - today.getTime();
+    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    // जर कार्यक्रम ० ते १० दिवसांच्या आत असेल तरच परवानगी द्या
+    var shouldShow = (diffDays >= 0 && diffDays <= DAYS_BEFORE);
+
+    if (!shouldShow) {
+      // इतर दिवशी जुन्या कोडने किंवा वाढदिवस बॅनरने पॉप-अप उघडण्याचा प्रयत्न केल्यास तो रोखणे
+      evPopup.style.setProperty('display', 'none', 'important');
+      var observer = new MutationObserver(function() {
+        if (evPopup.style.display !== 'none') {
+          evPopup.style.setProperty('display', 'none', 'important');
+        }
+      });
+      observer.observe(evPopup, { attributes: true, attributeFilter: ['style'] });
+    } else {
+      // १० दिवसांच्या आत असल्यास पॉप-अप दाखवणे
+      setTimeout(function() {
+        var bday = document.getElementById('bday-banner');
+        if (!bday || bday.style.display === 'none' || bday.style.display === '') {
+          evPopup.style.display = 'flex';
+        }
+      }, 600);
+    }
+  })();
+</script>
 
 </body>
 </html>
