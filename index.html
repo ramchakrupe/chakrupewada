@@ -2847,7 +2847,7 @@ document.addEventListener('click', function(event) {
       box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10010;display:flex;justify-content:center;align-items:center;padding:20px;';
       box.innerHTML = '<div style="background:#fffdf9;border:2px solid #f5b82e;border-radius:18px;padding:22px;max-width:320px;width:100%;text-align:center;">' +
         '<h3 style="color:#5e0b15;margin-bottom:10px;">🔐 राम Admin प्रवेश</h3>' +
-        '<input type="password" id="ram-pin-inp" placeholder="PIN टाका (2280)" style="width:100%;padding:10px;border:1.5px solid #d4af37;border-radius:10px;text-align:center;font-size:1.1rem;margin-bottom:12px;">' +
+        '<input type="password" id="ram-pin-inp" placeholder="PIN टाका" style="width:100%;padding:10px;border:1.5px solid #d4af37;border-radius:10px;text-align:center;font-size:1.1rem;margin-bottom:12px;">' +
         '<button onclick="if(document.getElementById(\'ram-pin-inp\').value===ADMIN_PIN){document.getElementById(\'ram-pin-box\').remove();showAdminFormDirectly();}else{alert(\'चुकीचा PIN!\');}" style="background:#5e0b15;color:#ffd54f;border:none;padding:9px 22px;border-radius:20px;font-weight:bold;cursor:pointer;">उघडा</button>' +
         ' <button onclick="document.getElementById(\'ram-pin-box\').remove()" style="background:#ccc;border:none;padding:9px 15px;border-radius:20px;cursor:pointer;">बंद</button>' +
         '</div>';
