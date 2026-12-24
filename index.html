@@ -2942,7 +2942,9 @@ document.addEventListener('click', function(event) {
     runFamilyAi();
   }
 
-  function runFamilyAi() {
+ var lastAiMember = null; // मागील प्रश्नातील व्यक्ती लक्षात ठेवण्यासाठी
+
+function runFamilyAi() {
   var inp = document.getElementById('cw-ai-inp');
   var q = inp.value.trim();
   if (!q) return;
@@ -2980,30 +2982,35 @@ document.addEventListener('click', function(event) {
       ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते:<br><span style="color:#5e0b15;font-weight:bold;font-size:0.98rem;">✨ ' + rel + '</span>';
     }
   }
-  // २. एका व्यक्तीबद्दल माहिती, मोबाईल नंबर किंवा सध्याचे ठिकाण शोधणे
+  // २. नवीन नाव शोधणे किंवा नाव नसल्यास मागील लक्षात ठेवलेली व्यक्ती (lastAiMember) वापरणे
   if (!ans) {
-    var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|चा|ची|चे|\?/g, '').trim();
-    var matchedMembers = [];
+    var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|शिक्षण|व्यवसाय|काय करतो|करतात|चा|ची|चे|\?/g, '').trim();
+    var targetMember = null;
 
-    if (typeof allMembers !== 'undefined' && cleanName.length >= 2) {
-      matchedMembers = allMembers.filter(m => m.name && m.name.toLowerCase().includes(cleanName));
+    if (typeof allMembers !== 'undefined' && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+      var found = allMembers.filter(m => m.name && m.name.toLowerCase().includes(cleanName));
+      if (found.length > 0) {
+        targetMember = found[0];
+        lastAiMember = targetMember; // नवीन व्यक्ती लक्षात ठेवा
+      }
+    } else if (lastAiMember && (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number') || low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location') || low.includes('शिक्षण') || low.includes('व्यवसाय') || low.includes('काय कर'))) {
+      targetMember = lastAiMember; // मागील व्यक्ती आठवा!
     }
 
-    if (matchedMembers.length > 0 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
-      var m = matchedMembers[0];
-      var prof = (typeof PROFILES !== 'undefined' && PROFILES[m.name]) ? PROFILES[m.name] : null;
+    if (targetMember) {
+      var prof = (typeof PROFILES !== 'undefined' && PROFILES[targetMember.name]) ? PROFILES[targetMember.name] : null;
 
       if (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number')) {
         if (prof && prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) {
-          ans = '📞 <b>' + m.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>';
+          ans = '📞 <b>' + targetMember.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>';
         } else {
-          ans = 'ℹ️ <b>' + m.name + '</b> यांचा मोबाईल नंबर अद्याप वेबसाइटवर नोंदवलेला नाही.';
+          ans = 'ℹ️ <b>' + targetMember.name + '</b> यांचा मोबाईल नंबर अद्याप वेबसाइटवर नोंदवलेला नाही.';
         }
       } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location')) {
         var locInfo = prof ? (prof.job + ' • ' + prof.bio) : 'मु. पो. भोइसमुद्रगा, ता. लातूर';
-        ans = '📍 <b>' + m.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + locInfo;
+        ans = '📍 <b>' + targetMember.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + locInfo;
       } else {
-        ans = '👤 <b>' + m.name + '</b> (' + (m.gen || '') + ' वी पिढी)<br>';
+        ans = '👤 <b>' + targetMember.name + '</b> (' + (targetMember.gen || '') + ' वी पिढी)<br>';
         if (prof) {
           if (prof.job) ans += '💼 <b>पद/शिक्षण:</b> ' + prof.job + '<br>';
           if (prof.bio) ans += '📝 ' + prof.bio + '<br>';
@@ -3023,7 +3030,7 @@ document.addEventListener('click', function(event) {
     else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b>, <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
     else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
     else if (low.includes('इतिहास') || low.includes('स्थापना')) ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
-    else ans = 'माफ करा, याबद्दल माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"राम चा मोबाईल नंबर"</i> असे विचारा.';
+    else ans = 'माफ करा, याबद्दल माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"मोबाईल नंबर"</i> असे विचारा.';
   }
 
   setTimeout(function() {
