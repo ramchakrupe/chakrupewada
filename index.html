@@ -4097,6 +4097,33 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
+<!-- ====== DUPLICATE NAME REMOVER FOR ALL SEARCH BOXES ====== -->
+<script>
+  (function removeDuplicateSearchResults() {
+    var listIds = ['s-res', 'rel-p1-list', 'rel-p2-list', 'df-suggest'];
+
+    listIds.forEach(function(id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+
+      var observer = new MutationObserver(function() {
+        var seen = {};
+        Array.from(box.children).forEach(function(item) {
+          // फक्त व्यक्तीचे नाव (पहिली ओळ) काढून तपासणे
+          var rawText = (item.innerText || '').split('\n')[0].trim();
+          if (!rawText) return;
+          if (seen[rawText]) {
+            item.remove(); // जर नाव आधीच आले असेल तर डुप्लिकेट काढून टाका
+          } else {
+            seen[rawText] = true;
+          }
+        });
+      });
+
+      observer.observe(box, { childList: true });
+    });
+  })();
+</script>
 
 </body>
 </html>
