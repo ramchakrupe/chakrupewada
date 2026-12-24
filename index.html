@@ -2783,16 +2783,38 @@ document.addEventListener('click', function(event) {
 
 <button id="dir-admin-btn" onclick="openDirModal()">🔐 राम Admin अपडेट</button>
 
-<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
+<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'"><div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="dir-box">
     <span style="position:absolute;top:12px;right:16px;font-size:1.4rem;cursor:pointer;color:#5e0b15;font-weight:bold;" onclick="document.getElementById('dir-modal').style.display='none'">✕</span>
     <h3>📋 परिवार डिरेक्टरी फॉर्म</h3>
     <p style="font-size:0.8rem;color:#555;text-align:center;margin-bottom:12px;">फक्त राम (Admin) साठी • माहिती भरा किंवा अपडेट करा</p>
-    <div class="dir-field"><label>१. पूर्ण नाव (नाव - वडिलांचे नाव - आडनाव) *</label><input type="text" id="df-name" list="df-members-list" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="fillExistingProfile(this.value)"><datalist id="df-members-list"></datalist></div>
-    <div class="dir-field"><label>२. मोबाईल नंबर (WhatsApp / कॉल)</label><input type="tel" id="df-phone" placeholder="उदा. +9198XXXXXXXX"></div>
-    <div class="dir-field"><label>३. शिक्षण / पद / व्यवसाय</label><input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर"></div>
-    <div class="dir-field"><label>४. सध्याचा पत्ता / शहर</label><input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा"></div>
-    <div class="dir-field"><label>५. फोटो फाइलचे नाव (ऐच्छिक)</label><input type="text" id="df-img" placeholder="उदा. rushi.jpg"></div>
+
+    <div class="dir-field" style="position:relative;">
+      <label>१. पूर्ण नाव (नाव / वडिलांचे नाव / आडनाव शोधा) *</label>
+      <input type="text" id="df-name" autocomplete="off" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="searchDirMember(this.value)">
+      <div id="df-suggest" style="display:none;background:#fff;border:1.5px solid #d4af37;border-radius:10px;max-height:150px;overflow-y:auto;margin-top:4px;box-shadow:0 6px 15px rgba(0,0,0,0.12);"></div>
+    </div>
+
+    <div class="dir-field">
+      <label>२. मोबाईल नंबर (फक्त १० आकडे) *</label>
+      <input type="tel" id="df-phone" inputmode="numeric" maxlength="10" placeholder="उदा. 9823XXXXXX" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+    </div>
+
+    <div class="dir-field">
+      <label>३. शिक्षण / पद / व्यवसाय</label>
+      <input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर">
+    </div>
+
+    <div class="dir-field">
+      <label>४. सध्याचा पत्ता / शहर</label>
+      <input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा">
+    </div>
+
+    <div class="dir-field">
+      <label>५. फोटो फाइलचे नाव (ऐच्छिक)</label>
+      <input type="text" id="df-img" placeholder="उदा. rushi.jpg">
+    </div>
+
     <div class="dir-actions">
       <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
       <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
@@ -2800,33 +2822,101 @@ document.addEventListener('click', function(event) {
     <p id="dir-status" style="font-size:0.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:8px;"></p>
   </div>
 </div>
-<script>
-  (function() { try { var s = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); if (typeof PROFILES !== 'undefined') Object.assign(PROFILES, s); } catch(e) {} })();
   function openDirModal() {
     document.getElementById('dir-modal').style.display = 'flex';
-    var dl = document.getElementById('df-members-list'); dl.innerHTML = '';
-    if (typeof allMembers !== 'undefined') allMembers.forEach(function(m) { if (m.name) dl.innerHTML += '<option value="' + m.name + '">'; });
+    document.getElementById('df-suggest').style.display = 'none';
   }
+
+  // तुम्ही नाव, वडिलांचे नाव किंवा आडनाव टाकताच फक्त तीच नावे खाली दाखवणे
+  function searchDirMember(val) {
+    var box = document.getElementById('df-suggest');
+    var q = val.trim().toLowerCase();
+    if (q.length < 2 || typeof allMembers === 'undefined') {
+      box.style.display = 'none';
+      return;
+    }
+    var matches = allMembers.filter(function(m) {
+      return m.name && m.name.toLowerCase().includes(q);
+    });
+    if (matches.length === 0) {
+      box.style.display = 'none';
+      return;
+    }
+    box.innerHTML = '';
+    matches.slice(0, 6).forEach(function(m) {
+      var item = document.createElement('div');
+      item.style.cssText = 'padding:8px 12px;border-bottom:1px solid #f0e6d2;cursor:pointer;font-size:0.88rem;color:#1c0f0a;';
+      item.innerText = m.name;
+      item.onmouseover = function() { this.style.background = '#fff8e7'; };
+      item.onmouseout = function() { this.style.background = '#fff'; };
+      item.onclick = function() {
+        document.getElementById('df-name').value = m.name;
+        box.style.display = 'none';
+        fillExistingProfile(m.name);
+      };
+      box.appendChild(item);
+    });
+    box.style.display = 'block';
+  }
+
   function fillExistingProfile(val) {
     if (typeof PROFILES !== 'undefined' && PROFILES[val]) {
       var p = PROFILES[val];
-      document.getElementById('df-phone').value = p.phone || '';
+      var cleanPhone = (p.phone || '').replace(/[^0-9]/g, '');
+      if (cleanPhone.length === 12 && cleanPhone.startsWith('91')) cleanPhone = cleanPhone.slice(2);
+      document.getElementById('df-phone').value = cleanPhone.slice(0, 10);
       document.getElementById('df-job').value = p.job || '';
       document.getElementById('df-addr').value = p.bio || '';
       document.getElementById('df-img').value = p.img || '';
     }
   }
+
   function saveMemberDirectory() {
     var name = document.getElementById('df-name').value.trim();
     if (!name) { alert('कृपया पूर्ण नाव टाका!'); return; }
-    var phone = document.getElementById('df-phone').value.trim(), job = document.getElementById('df-job').value.trim(), addr = document.getElementById('df-addr').value.trim(), img = document.getElementById('df-img').value.trim();
+
+    var rawPhone = document.getElementById('df-phone').value.replace(/[^0-9]/g, '');
+    if (rawPhone.length > 0 && rawPhone.length !== 10) {
+      alert('कृपया बरोबर १० अंकी मोबाईल नंबर टाका!');
+      return;
+    }
+    var fullPhone = rawPhone.length === 10 ? '+91' + rawPhone : '';
+    var waPhone = rawPhone.length === 10 ? '91' + rawPhone : '';
+
+    var job = document.getElementById('df-job').value.trim();
+    var addr = document.getElementById('df-addr').value.trim();
+    var img = document.getElementById('df-img').value.trim();
+
     if (typeof PROFILES === 'undefined') window.PROFILES = {};
     var old = PROFILES[name] || {};
-    PROFILES[name] = { img: img || old.img || '', job: job ? (addr ? job + ' • ' + addr : job) : (old.job || ''), bio: addr ? 'सध्याचे ठिकाण: ' + addr : (old.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.'), phone: phone || old.phone || '', wa: phone ? phone.replace(/[^0-9]/g, '') : (old.wa || ''), ig: old.ig || 'https://instagram.com', li: old.li || 'https://linkedin.com', yt: old.yt || 'https://youtube.com', fb: old.fb || 'https://facebook.com' };
-    var saved = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); saved[name] = PROFILES[name]; localStorage.setItem('cw_custom_profiles', JSON.stringify(saved));
-    document.querySelectorAll('.card[data-name="' + name + '"]').forEach(function(card) { if (img) { card.setAttribute('data-img', img); var av = card.querySelector('.av'); if (av) av.innerHTML = '<img src="' + img + '" alt="' + name + '">'; } });
-    document.getElementById('dir-status').innerText = '✅ "' + name + '" यांची माहिती वेबसाइटवर आणि AI मध्ये अपडेट झाली आहे!';
+
+    PROFILES[name] = {
+      img: img || old.img || '',
+      job: job ? (addr ? job + ' • ' + addr : job) : (old.job || ''),
+      bio: addr ? 'सध्याचे ठिकाण: ' + addr : (old.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.'),
+      phone: fullPhone || old.phone || '',
+      wa: waPhone || old.wa || '',
+      ig: old.ig || 'https://instagram.com',
+      li: old.li || 'https://linkedin.com',
+      yt: old.yt || 'https://youtube.com',
+      fb: old.fb || 'https://facebook.com'
+    };
+
+    var saved = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}');
+    saved[name] = PROFILES[name];
+    localStorage.setItem('cw_custom_profiles', JSON.stringify(saved));
+
+    document.querySelectorAll('.card[data-name="' + name + '"]').forEach(function(card) {
+      if (img) {
+        card.setAttribute('data-img', img);
+        var av = card.querySelector('.av');
+        if (av) av.innerHTML = '<img src="' + img + '" alt="' + name + '">';
+      }
+    });
+
+    document.getElementById('dir-status').innerText = '✅ "' + name + '" यांची माहिती सेव्ह झाली आहे!';
   }
+
   function copyProfilesCode() {
     saveMemberDirectory();
     navigator.clipboard.writeText('var PROFILES = ' + JSON.stringify(PROFILES, null, 2) + ';').then(function() { alert('📋 संपूर्ण अपडेटेड PROFILES कोड कॉपी झाला आहे! आता GitHub वर पेस्ट करा.'); });
