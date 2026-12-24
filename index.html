@@ -3027,25 +3027,29 @@ document.addEventListener('click', function(event) {
     }
   }
 
-  // मार्ग १: लिंकमध्ये ?admin=1 असल्यास (chakrupewada.in/?admin=1)
-  if (window.location.search.indexOf('admin=1') !== -1) {
+    if (window.location.search.indexOf('admin=1') !== -1) {
     setTimeout(openMaskedPinBox, 400);
   }
 
-  // मार्ग २: फूटरमधील कॉपीराईट ओळीवर (© २०२६...) ३ वेळा टॅप केल्यास
   var fClicks = 0, fTimer, fCopy = document.querySelector('.f-copy');
   if (fCopy) {
     fCopy.addEventListener('click', function() {
       fClicks++;
       clearTimeout(fTimer);
-      if (fClicks >= 3) {
-        fClicks = 0;
-        openMaskedPinBox();
-      } else {
-        fTimer = setTimeout(function() { fClicks = 0; }, 1500);
-      }
+      if (fClicks >= 3) { fClicks = 0; openMaskedPinBox(); }
+      else { fTimer = setTimeout(function() { fClicks = 0; }, 1500); }
     });
   }
+</script>
+<script>
+  function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
+  function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
+  var lastAiMember = null;
+
+  function runFamilyAi() {
+    var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim(); if (!q) return;
+    var chat = document.getElementById('cw-ai-chat'); chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>'; inp.value = '';
+    var ans = '', low = q.toLowerCase();
 
 
 
