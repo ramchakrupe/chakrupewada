@@ -4,249 +4,2989 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <title>चक्रुपे वाडा</title> 
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <!-- Favicon (ब्राउझर टॅब लोगो) -->
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
+  <!-- WhatsApp & Social Media Sharing Preview -->
 <meta property="og:title" content="॥ श्री ॥ चक्रुपे वाडा परिवार | परंपरा • संस्कार • एकत्रित परिवार">
 <meta property="og:description" content="मु. पो. भोइसमुद्रगा (ता. लातूर) येथील चक्रुपे परिवाराची ६ शाखा आणि ५ पिढ्यांची डिजिटल वंशावळ, इतिहास आणि कौटुंबिक कार्यक्रम.">
 <meta property="og:image" content="https://chakrupewada.in">
 <meta property="og:url" content="https://chakrupewada.in">
 <meta property="og:type" content="website">
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-  :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Devanagari',sans-serif;scroll-behavior:smooth}
-  html,body{overflow-x:hidden;width:100%;background-color:#fbf6ed;background-image:radial-gradient(rgba(212,175,55,0.14) 1px,transparent 1px),radial-gradient(rgba(107,29,29,0.06) 1px,#fbf6ed 1px);background-size:28px 28px;background-position:0 0,14px 14px;color:var(--d);line-height:1.5;text-align:center;-webkit-font-smoothing:antialiased}
-  .logo,.hero h1,.title{font-family:'Rozha One',serif;letter-spacing:0.5px}
-  header{background:linear-gradient(90deg,#1f120b,#3a1612,#1f120b);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);box-shadow:0 4px 18px rgba(0,0,0,0.45);padding:12px 4%;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:1.7rem;background:linear-gradient(to bottom,#fff6d6,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.6))}
-  nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-  nav a{color:#f8f1e5;text-decoration:none;font-weight:600;font-size:0.92rem;padding:6px 14px;border-radius:20px;border:1px solid transparent;transition:all 0.25s ease}
-  nav a:hover{color:var(--g);background:rgba(212,175,55,0.14);border-color:rgba(212,175,55,0.5);transform:translateY(-2px)}
-  .sep{color:rgba(212,175,55,0.45);font-size:0.9rem;user-select:none}
-  .drop{position:relative;display:inline-block}
-  .drop-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#2c1e16;border:1.5px solid var(--g);border-radius:12px;min-width:170px;padding:6px;z-index:999;box-shadow:0 8px 20px rgba(0,0,0,0.55);margin-top:6px}
-  .drop:hover .drop-menu,.drop:focus-within .drop-menu{display:block}
-  .drop-menu a{display:block;padding:8px 12px;margin:2px 0;font-size:0.86rem;border-radius:8px;text-align:center;border:none!important;background:transparent!important}
-  .drop-menu a:hover{background:rgba(212,175,55,0.2)!important;color:var(--g);transform:none}
-  .notif-btn{position:relative;background:rgba(212,175,55,0.18);border:1.5px solid var(--g);color:var(--g);width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;margin-left:8px;transition:0.25s}
-  .notif-btn:hover{background:var(--g);color:var(--d);transform:scale(1.08)}
-  .notif-dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;background:#ff2a2a;border:2px solid #1f120b;border-radius:50%;animation:pulseDot 1.5s infinite}
-  @keyframes pulseDot{0%,100%{transform:scale(0.9)}50%{transform:scale(1.25)}}
-  #notif-panel{display:none;position:fixed;top:68px;right:4%;width:320px;max-width:92vw;background:linear-gradient(145deg,#2c130e,#4a1515);color:#fff;border:2px solid var(--g);border-radius:16px;padding:16px;z-index:9998;box-shadow:0 15px 35px rgba(0,0,0,0.6);text-align:left}
-  #notif-panel h4{color:var(--g);border-bottom:1px solid rgba(212,175,55,0.3);padding-bottom:8px;margin-bottom:10px;font-size:1rem}
-  .n-item{background:rgba(255,255,255,0.07);padding:10px;border-radius:10px;margin-bottom:8px;font-size:0.85rem;border-left:3px solid var(--g)}
-  .n-item small{color:var(--g);display:block;font-size:0.72rem;margin-bottom:3px}
-  .hero{height:78vh;background:linear-gradient(180deg,rgba(20,10,5,0.55) 0%,rgba(44,18,12,0.88) 100%),url('wada.jpg') center/cover fixed;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px;border-bottom:4px solid var(--g);position:relative}
-  .hero-badge{background:rgba(212,175,55,0.18);border:1px solid var(--g);color:var(--g);padding:5px 18px;border-radius:30px;font-size:0.88rem;font-weight:600;letter-spacing:1px;margin-bottom:14px;backdrop-filter:blur(4px)}
-  .hero h1{font-size:clamp(2.8rem,6vw,4.5rem);background:linear-gradient(to bottom,#fff6d6,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.8));margin-bottom:8px}
-  .hero h2{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:400;color:#f3ece1;max-width:650px;margin-bottom:18px}
-  .btn{display:inline-block;background:linear-gradient(135deg,#8b1e1e,#5a1212);color:#fff;text-decoration:none;padding:9px 22px;border:1.5px solid var(--g);border-radius:25px;font-weight:bold;margin:8px;box-shadow:0 6px 20px rgba(212,175,55,0.35);transition:all 0.3s ease;cursor:pointer}
-  .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 25px rgba(212,175,55,0.55)}
-  .stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;position:relative;z-index:10;margin:-42px auto 10px;max-width:700px}
-  .stat-box{background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);border:1.5px solid var(--g);border-bottom:4px solid var(--m);border-radius:16px;padding:16px 26px;min-width:165px;box-shadow:0 10px 25px rgba(44,30,22,0.12);transition:transform 0.25s}
-  .stat-box:hover{transform:translateY(-5px)}
-  .stat-box b{display:block;font-size:1.8rem;color:var(--m)}
-  .stat-box span{font-size:0.85rem;color:#555;font-weight:600}
-  section{max-width:1250px;margin:28px auto;background:rgba(255,253,249,0.92);border:1px solid rgba(212,175,55,0.35);border-radius:24px;box-shadow:0 10px 30px rgba(74,14,14,0.06);padding:40px 3%}
-  .title{font-size:clamp(1.7rem,4vw,2.3rem);background:linear-gradient(to right,#5a1212,#9b2226,#5a1212);-webkit-background-clip:text;-webkit-text-fill-color:transparent;border-bottom:3px solid var(--g);display:inline-block;padding:0 15px 6px;margin-bottom:20px}
-  .card{display:inline-block;background:#fff;padding:8px 6px;margin:3px;border-radius:10px;border:1px solid #efe4d2;box-shadow:0 4px 10px rgba(44,30,22,0.06);min-width:105px;max-width:46%;vertical-align:top;text-decoration:none;color:inherit;transition:all 0.25s ease}
-  .card:hover{box-shadow:0 8px 18px rgba(107,29,29,0.14);border-color:var(--g)}
-  .card.click{position:relative;background:linear-gradient(180deg,#ffffff 0%,#fff8eb 100%);border:1.5px solid #d4b886;border-bottom:4px solid var(--m);padding:12px 8px 22px;cursor:pointer}
-  .card.click::after{content:"▾";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:20px;height:14px;line-height:14px;font-size:0.85rem;color:var(--m);background:rgba(212,175,55,0.25);border-radius:10px}
-  .card.click:hover{background:linear-gradient(180deg,#fffdf8 0%,#ffefc7 100%);border-color:var(--g);transform:translateY(-4px)}
-  .av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:linear-gradient(135deg,#fff,#f5efe6);overflow:hidden}
-  .av img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform 0.2s}
-  .av img:hover{transform:scale(1.1)}
-  .m .av{border:3px solid var(--b);color:var(--b)}
-  .f .av{border:3px solid var(--p);color:var(--p)}
-  .name{font-weight:bold;font-size:.85rem}
-  .role{font-size:.72rem;color:#666}
-  .detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
-  .detail:target{display:block}
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;align-items:start}
-  .grid2-asym{display:grid;grid-template-columns:2.1fr 1fr;gap:15px;margin-top:15px;align-items:start}
-  .grid-baburao,#baburao .grid-baburao{display:grid;grid-template-columns:0.65fr 1.65fr 1.65fr;gap:10px;margin-top:15px;align-items:start}
-  .sub{border:2px solid #e2d5c1;border-radius:12px;padding:14px;background:#fffaf2}
-  .flex{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-  #baburao .row.flex{flex-wrap:nowrap;gap:10px;align-items:flex-start}
-  #baburao .row.flex>div{flex:1}
-  #baburao .card{min-width:85px;max-width:47%;padding:8px 4px;margin:2px}
-  #baburao .name{font-size:.78rem}
-  #b-rangnath .card{max-width:100%}
-  @media(min-width:768px){#dagduji .row.flex{flex-wrap:nowrap;gap:8px}#dagduji .row.flex .card{min-width:82px;padding:7px 4px;margin:2px}#dagduji .row.flex .name{font-size:0.78rem}#dagduji .row.flex::after{left:8%;right:8%}}
-  .detail .row{position:relative;border-top:none!important;padding-top:22px!important;margin-top:12px!important}
-  .detail .row:empty{display:none!important}
-  .detail .row::before{content:"";position:absolute;top:0;left:50%;width:2px;height:22px;background:var(--g)}
-  .detail .row.flex::after{content:"";position:absolute;top:11px;left:25%;right:25%;height:2px;background:var(--g)}
-  .detail .row.flex::before{height:11px}
-  .detail .row.flex>div{position:relative;padding-top:6px}
-  .detail .row.flex>div::before{content:"";position:absolute;top:-11px;left:50%;width:2px;height:17px;background:var(--g)}
-  .detail .card+.card{position:relative}
-  .detail .card+.card::before{content:"♥";position:absolute;left:-11px;top:24px;font-size:11px;color:var(--m);background:#fff;border:1px solid var(--g);border-radius:50%;width:18px;height:18px;line-height:16px;z-index:2}
-  .no-heart .card+.card::before{display:none!important}
-  .detail .row .card{border-top:3px solid var(--m)}
-  .tree-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:960px;margin:0 auto 18px;padding:10px 18px;background:linear-gradient(135deg,#fff,#fdf6e7);border:2px solid var(--g);border-radius:50px}
-  .tb-search{position:relative;flex:1 1 240px;max-width:300px}
-  #s-box{width:100%;padding:9px 16px;border:1.5px solid #d4af37;border-radius:25px;font-size:0.9rem;outline:none}
-  #s-res{position:absolute;top:100%;left:0;right:0;z-index:60;background:#fff;border:1.5px solid var(--g);border-radius:14px;margin-top:6px;max-height:230px;overflow-y:auto;text-align:left;display:none}
-  .s-item{display:block;padding:9px 14px;border-bottom:1px solid #f3eee6;text-decoration:none;color:var(--d);font-size:0.88rem}
-  .hl{background:#fef08a!important;border:2px solid #ca8a04!important;transform:scale(1.06)}
-  .tb-rel{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;flex:2 1 400px}
-  .tb-rel input[type="text"]{padding:9px 14px;border:1.5px solid #d4af37;border-radius:25px;font-size:0.88rem;width:165px;outline:none}
-  .rel-wrap{position:relative;display:inline-block}
-  .rel-drop{position:absolute;top:100%;left:0;width:245px;z-index:60;background:#fff;border:1.5px solid var(--g);border-radius:14px;margin-top:6px;max-height:220px;overflow-y:auto;text-align:left;display:none}
-  .rel-opt{padding:8px 13px;border-bottom:1px solid #f3eee6;cursor:pointer;font-size:0.86rem}
-  .rel-btn{background:linear-gradient(135deg,#6b1d1d,#992929)!important;color:#fff!important;border:1.5px solid var(--g)!important;padding:9px 20px!important;border-radius:25px!important;font-weight:bold!important;cursor:pointer}
-  #rel-ans{display:none;max-width:680px;margin:-6px auto 16px;padding:10px 18px;background:#fffdf7;border:1.5px solid var(--g);border-radius:30px}
-  .timeline{position:relative;max-width:820px;margin:15px auto 0;padding-left:32px;text-align:left}
-  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--g)}
-  .tl-item{position:relative;background:#fffdf9;border:1.5px solid #e5cfa3;border-left:4px solid var(--m);border-radius:14px;padding:18px 22px;margin-bottom:18px}
-  .tl-badge{display:inline-block;background:var(--m);color:var(--g);font-size:0.78rem;font-weight:bold;padding:3px 12px;border-radius:15px;margin-bottom:6px}
-  .dig-banner-grid,.ach-grid,.bless-grid,.gal-grid,.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:1140px;margin:15px auto 0}
-  .dig-banner{background:linear-gradient(135deg,#3b0d0d,#6b1d1d,#2c0b0b);color:#fff;border:2px solid var(--g);border-radius:20px;padding:24px 20px}
-  .dig-badge{display:inline-block;background:var(--g);color:#2c0b0b;font-weight:bold;font-size:0.78rem;padding:4px 14px;border-radius:20px;margin-bottom:10px}
-  .ach-card,.bless-card{background:linear-gradient(145deg,#fff,#fdf2dc);border:1.5px solid #d4af37;border-radius:18px;padding:22px 18px;position:relative}
-  .ach-trophy{position:absolute;top:-14px;right:16px;background:#5a1212;color:var(--g);border:1.5px solid var(--g);padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:bold}
-  .ach-pic{width:82px;height:82px;margin:4px auto 12px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--g),var(--m));overflow:hidden}
-  .ach-pic img,.ach-pic span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--m);font-size:2rem}
-  .gal-card{background:#fff;padding:8px;border-radius:12px;border:1.5px solid #e5d5b5}
-  .gal-card img{width:100%;height:190px;object-fit:cover;border-radius:8px;cursor:zoom-in}
-  .vid-card{background:#2c1e16;border:2px solid var(--g);border-radius:16px;overflow:hidden}
-  .vid-wrap{position:relative;padding-bottom:56.25%;height:0}
-  .vid-wrap iframe,.vid-wrap video{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-  .vid-title{padding:12px;color:var(--g);font-weight:bold}
-  footer{width:100vw;margin-left:calc(50% - 50vw);background:#2c1e16;color:#f5efe6;padding:45px 5% 20px;margin-top:50px;border-top:4px solid var(--g)}
-  .f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1200px;margin:0 auto 25px}
-  .f-box{background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.35);border-radius:18px;padding:22px}
-  .f-map-box iframe{width:100%;height:220px;border:2px solid var(--g);border-radius:14px}
-  .f-links a{color:var(--g);text-decoration:none;margin:0 6px}
-  .f-copy{border-top:1px solid rgba(212,175,55,0.2);padding-top:14px;font-size:0.84rem;color:#cbbba8;cursor:pointer}
-  #profile-modal,#img-modal,#contact-modal,#event-popup,#bday-banner{display:none;position:fixed;z-index:10002;inset:0;background:rgba(15,8,4,0.85);justify-content:center;align-items:center;padding:18px}
-  .prof-card,.c-card,.ev-card,.bday-card{background:#fffdf9;border:2.5px solid var(--g);border-top:7px solid var(--m);border-radius:22px;padding:24px;max-width:420px;width:100%;position:relative;text-align:center}
-  .prof-close,.c-close,.ev-close,.bday-close{position:absolute;top:12px;right:15px;font-size:1.3rem;color:var(--m);cursor:pointer;font-weight:bold}
-  .prof-pic{width:100px;height:100px;margin:0 auto 12px;border-radius:50%;padding:3px;background:var(--g)}
-  .prof-pic img,.prof-letter{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;color:var(--m);font-size:2.4rem;display:flex;align-items:center;justify-content:center}
-  .soc-btn{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;margin:4px}
-  .s-wa{background:#25D366}.s-ig{background:#dc2743}.s-li{background:#0077b5}.s-yt{background:#FF0000}.s-fb{background:#1877F2}
-  .wa-share{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;text-decoration:none;padding:11px 15px;border-radius:30px;display:flex;align-items:center;gap:8px;border:2px solid #fff}
-  #top-btn{display:none;position:fixed;bottom:76px;right:24px;z-index:999;width:44px;height:44px;border-radius:50%;background:var(--m);color:var(--g);border:2px solid var(--g);font-weight:bold;cursor:pointer}
-  @media(max-width:950px){.grid2,.grid2-asym,.grid-baburao,#baburao .grid-baburao{grid-template-columns:1fr}#baburao .row.flex{flex-wrap:wrap}}
-  @media(max-width:750px){header{flex-direction:column;gap:8px}nav{justify-content:center}.sep{display:none}}
-</style>
-<script>if(window.location.hash){history.replaceState(null,null,window.location.pathname);}</script>
-</head>
-<!-- ====== SECRET ADMIN & SMART AI (FINAL CLEAN VERSION) ====== -->
-<style>
-  #dir-admin-btn{display:none;position:fixed;bottom:20px;left:20px;z-index:9997;background:#1c0f0a;color:#f5b82e;border:1.5px solid #f5b82e;border-radius:50px;padding:9px 15px;font-size:.82rem;font-weight:bold;cursor:pointer}
-  #dir-modal{display:none;position:fixed;z-index:10005;inset:0;background:rgba(15,8,4,0.88);justify-content:center;align-items:center;padding:15px}
-  .dir-box{background:#fffdf9;border:2.5px solid #f5b82e;border-top:7px solid #5e0b15;border-radius:20px;padding:22px;max-width:430px;width:100%;max-height:90vh;overflow-y:auto;text-align:left;position:relative}
-  .dir-field{margin-bottom:10px}
-  .dir-field label{display:block;font-size:.82rem;font-weight:bold;color:#5e0b15;margin-bottom:3px}
-  .dir-field input{width:100%;padding:9px;border:1.5px solid #d4af37;border-radius:10px;outline:none}
-  .dir-save{width:100%;background:#5e0b15;color:#ffd54f;border:1.5px solid #f5b82e;padding:10px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:8px}
-  .dir-copy{width:100%;background:#0f4c5c;color:#fff;border:none;padding:9px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:6px}
-  #cw-ai-trigger{position:fixed;bottom:20px;right:95px;z-index:9998;background:linear-gradient(135deg,#2c1e16,#6b1d1d);color:#ffd700;border:2px solid #d4af37;border-radius:50px;padding:11px 18px;font-size:.9rem;font-weight:bold;cursor:pointer}
-  #cw-ai-window{display:none;position:fixed;bottom:78px;right:20px;width:330px;max-width:calc(100vw - 30px);background:#fffcf5;border:2px solid #d4af37;border-radius:20px;z-index:9999;overflow:hidden;text-align:left;box-shadow:0 15px 40px rgba(0,0,0,0.4)}
-  .cw-ai-top{background:#4a1016;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
-  .cw-ai-body{height:240px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.88rem}
-  .ai-bot-msg{background:#fff;border:1px solid #e5d5b5;border-left:3px solid #6b1d1d;padding:8px 11px;border-radius:10px;align-self:flex-start;max-width:88%}
-  .ai-user-msg{background:#6b1d1d;color:#fff;padding:8px 11px;border-radius:10px;align-self:flex-end;max-width:85%}
-  .cw-ai-foot{display:flex;padding:8px;background:#fff;border-top:1px solid #e5d5b5}
-  .cw-ai-foot input{flex:1;border:1.5px solid #d4af37;border-radius:20px;padding:7px 12px;outline:none}
-  .cw-ai-foot button{background:#6b1d1d;color:#ffd700;border:none;border-radius:50%;width:35px;height:35px;margin-left:6px;cursor:pointer}
-</style>
+ <link rel="stylesheet" href="https://cloudflare.com">
 
-<button id="dir-admin-btn" onclick="openDirModal()">🔐 राम Admin अपडेट</button>
-<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="dir-box">
-    <span style="position:absolute;top:12px;right:16px;font-size:1.3rem;cursor:pointer;color:#5e0b15;font-weight:bold" onclick="document.getElementById('dir-modal').style.display='none'">✕</span>
-    <h3 style="color:#5e0b15;text-align:center;margin-bottom:8px">📋 परिवार डिरेक्टरी फॉर्म</h3>
-    <div id="ram-lock-area" style="background:#fff3cd;border:1.5px solid #d4af37;padding:10px;border-radius:12px;margin-bottom:10px;text-align:center">
-      <label style="font-size:.85rem;font-weight:bold;color:#5e0b15;display:block;margin-bottom:5px">🔐 राम Admin PIN टाका:</label>
-      <input type="password" inputmode="numeric" placeholder="••••" oninput="if(this.value==='2280'){document.getElementById('ram-lock-area').style.display='none';document.getElementById('ram-fields-area').style.display='block';document.getElementById('dir-admin-btn').style.display='block';}" style="width:130px;padding:7px;border:1.5px solid #5e0b15;border-radius:10px;text-align:center;font-size:1.2rem;letter-spacing:4px">
+  <style>
+  :root{--m:#6b1d1d;--g:#d4af37;--c:#fdfbf7;--d:#2c1e16;--b:#1e40af;--p:#be185d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;scroll-behavior:smooth}
+body{background:var(--c);color:var(--d);line-height:1.5;text-align:center}
+header{background:var(--d);position:sticky;top:0;z-index:99;border-bottom:2px solid var(--g);padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;color:var(--g);font-weight:bold;text-decoration:none}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-weight:bold}
+.hero{height:65vh;background:linear-gradient(#0008,#0009),url('wada.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px}
+.hero h1{font-size:3rem;color:var(--g)}
+section{padding:40px 3%;max-width:1250px;margin:auto}
+.title{font-size:1.9rem;color:var(--m);margin-bottom:20px;border-bottom:2px solid var(--g);display:inline-block;padding-bottom:4px}
+.card{display:inline-block;background:#fff;padding:8px 6px;margin:3px;border-radius:10px;box-shadow:0 2px 6px #0002;min-width:105px;max-width:46%;vertical-align:top;text-decoration:none;color:inherit}
+.click{cursor:pointer;border:2px solid #e5d5b5;transition:.2s}
+.click:hover{background:#fff8e7;border-color:var(--g);transform:translateY(-3px)}
+.av{width:48px;height:48px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#f3f3f3}
+.m .av{border:3px solid var(--b);color:var(--b)}
+.f .av{border:3px solid var(--p);color:var(--p)}
+.name{font-weight:bold;font-size:.85rem}
+.role{font-size:.72rem;color:#666}
+.detail{display:none;background:#fff;padding:18px;border-radius:12px;border:2px solid var(--g);margin-top:20px}
+.detail:target{display:block}
+.btn{display:inline-block;background:var(--m);color:#fff;text-decoration:none;padding:7px 16px;border-radius:20px;font-weight:bold;margin:8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px;align-items:start}
+.grid2-asym{display:grid;grid-template-columns:1.7fr 1fr;gap:15px;margin-top:15px;align-items:start}
+.grid-baburao{display:grid;grid-template-columns:0.8fr 1.6fr 1.6fr;gap:15px;margin-top:15px;align-items:start}
+@media(max-width:950px){.grid2,.grid2-asym,.grid-baburao{grid-template-columns:1fr}}
+.sub{border:2px solid #e2d5c1;border-radius:12px;padding:14px;background:#fffaf2;margin-top:12px}
+.grid3 .sub,.grid2 .sub,.grid2-asym .sub,.grid-baburao .sub{margin-top:0}
+.row{border-top:1px dashed #ccc;padding-top:10px;margin-top:10px}
+.flex{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+footer{background:var(--d);color:#fff;padding:15px;margin-top:35px}
+/* बाबुराव शाखेची स्वच्छ आणि बाजूबाजूला दिसणारी मांडणी (रेषांशिवाय) */
+#baburao .grid-baburao { grid-template-columns: 0.65fr 1.65fr 1.65fr; gap: 10px; }
+#baburao .row.flex { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
+#baburao .row.flex > div { flex: 1; }
+#baburao .card { min-width: 85px; max-width: 47%; padding: 8px 4px; margin: 2px; }
+#baburao .name { font-size: .78rem; }
+#b-rangnath .card { max-width: 100%; }
+
+@media(max-width: 950px) {
+  #baburao .grid-baburao { grid-template-columns: 1fr; }
+  #baburao .row.flex { flex-wrap: wrap; }
+}
+
+  /* सर्च बॉक्स आणि हायलाइट डिझाईन */
+.s-wrap { max-width: 450px; margin: 0 auto 20px; position: relative; }
+#s-box { width: 100%; padding: 12px 18px; border: 2px solid var(--g); border-radius: 25px; font-size: 1rem; outline: none; background: #fff; box-shadow: 0 3px 8px #0001; }
+#s-res { background: #fff; border: 1px solid #ddd; border-radius: 12px; margin-top: 5px; max-height: 240px; overflow-y: auto; text-align: left; box-shadow: 0 5px 15px #0002; display: none; }
+.s-item { display: block; padding: 10px 15px; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: var(--d); font-size: .9rem; }
+.s-item:hover { background: #fff8e7; }
+.s-item small { color: var(--m); display: block; font-size: .75rem; font-weight: bold; }
+.hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: .3s; }
+/* आधुनिक फॅमिली ट्री कनेक्टर रेषा आणि पती-पत्नी जोडी डिझाईन */
+.detail .row {
+  position: relative;
+  border-top: none !important;
+  padding-top: 22px !important;
+  margin-top: 12px !important;
+}
+
+/* आई-वडिलांपासून खाली येणारी मुख्य उभी रेषा */
+.detail .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  background: var(--g);
+}
+
+/* एकापेक्षा जास्त मुले असल्यास आडवी जोडणारी रेषा (Flex बॉक्ससाठी) */
+.detail .row.flex::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--g);
+}
+.detail .row.flex::before {
+  height: 11px;
+}
+.detail .row.flex > div {
+  position: relative;
+  padding-top: 6px;
+}
+.detail .row.flex > div::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 2px;
+  height: 17px;
+  background: var(--g);
+}
+
+/* पती-पत्नीच्या कार्डमधील जोडणारा दुवा */
+.detail .card + .card {
+  position: relative;
+}
+.detail .card + .card::before {
+  content: "♥";
+  position: absolute;
+  left: -11px;
+  top: 24px;
+  font-size: 11px;
+  color: var(--m);
+  background: #fff;
+  border: 1px solid var(--g);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  z-index: 2;
+}
+
+/* मुलांच्या कार्डवर लहान ठिपका (Node) जो रेषेला जोडतो */
+.detail .row .card {
+  border-top: 3px solid var(--m);
+}
+
+    /* शाही मराठी फॉन्ट आणि प्रीमियम लूक */
+body { font-family: 'Noto Sans Devanagari', sans-serif; }
+.logo, .hero h1, .title { font-family: 'Rozha One', serif; letter-spacing: 0.5px; }
+header { background: rgba(44, 30, 22, 0.94); backdrop-filter: blur(8px); }
+.hero { background: radial-gradient(circle, rgba(0,0,0,0.45), rgba(20,10,5,0.88)), url('wada.jpg') center/cover; border-bottom: 3px solid var(--g); }
+.hero h1 { font-size: 3.6rem; text-shadow: 0 4px 12px rgba(0,0,0,0.7); }
+
+/* कार्ड्स आणि अवतार सुधारणा */
+.card { border: 1px solid #efe4d2; box-shadow: 0 4px 10px rgba(44,30,22,0.06); transition: all 0.25s ease; }
+.card:hover { box-shadow: 0 8px 18px rgba(107,29,29,0.14); border-color: var(--g); }
+.av { background: linear-gradient(135deg, #fff, #f5efe6); box-shadow: inset 0 2px 4px rgba(0,0,0,0.06); }
+
+/* आकडेवारी पट्टी (Stats Bar) */
+.stats { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 22px auto 0; max-width: 700px; }
+.stat-box { background: #fff; border: 1.5px solid var(--g); border-radius: 12px; padding: 12px 22px; min-width: 150px; box-shadow: 0 3px 10px rgba(0,0,0,0.04); }
+.stat-box b { display: block; font-size: 1.5rem; color: var(--m); }
+.stat-box span { font-size: 0.85rem; color: #555; font-weight: 600; }
+
+    .av { overflow: hidden; }
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* फोटोवर क्लिक केल्यावर मोठा दिसण्यासाठी (Lightbox Modal) */
+.av img { cursor: zoom-in; transition: transform 0.2s; }
+.av img:hover { transform: scale(1.1); }
+#img-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
+#img-modal img { max-width: 90%; max-height: 75vh; border: 4px solid var(--g); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+#img-modal p { color: #fff; font-size: 1.2rem; font-weight: bold; margin-top: 14px; }
+#img-modal span { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.2rem; font-weight: bold; cursor: pointer; }
+/* ३-कॉलम आधुनिक फुटर डिझाईन */
+footer {
+  background: linear-gradient(135deg, #2c1e16, #4a1515);
+  color: #f5efe6;
+  padding: 40px 5% 15px;
+  margin-top: 40px;
+  border-top: 3px solid var(--g);
+  text-align: center;
+}
+.f-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  align-items: center;
+}
+.f-col h4 {
+  color: var(--g);
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.f-col p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #e6dfd5;
+  margin-bottom: 8px;
+}
+.f-map iframe {
+  width: 100%;
+  height: 210px;
+  border: 2px solid var(--g);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.f-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 15px;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+    /* फोटो गॅलरी ग्रिड आणि क्लिक इफेक्ट */
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 1100px; margin: 15px auto 0; }
+.gal-card { background: #fff; padding: 8px; border-radius: 12px; border: 1.5px solid #e5d5b5; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: 0.25s; }
+.gal-card:hover { transform: translateY(-4px); border-color: var(--g); }
+.gal-card img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; cursor: zoom-in; display: block; }
+.gal-card p { font-size: 0.85rem; font-weight: bold; color: var(--m); margin-top: 8px; }
+
+    /* लेटेस्ट स्टायलिश फ्रंट लूक (Hero, Floating Stats & Royal History Card) */
+.hero {
+  height: 78vh;
+  background: linear-gradient(180deg, rgba(20,10,5,0.55) 0%, rgba(44,18,12,0.88) 100%), url('wada.jpg') center/cover fixed;
+  border-bottom: 4px solid var(--g);
+  position: relative;
+}
+.hero-badge {
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid var(--g);
+  color: var(--g);
+  padding: 5px 18px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(4px);
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  background: linear-gradient(to bottom, #fff6d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.8));
+  margin-bottom: 8px;
+}
+.hero h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  color: #f3ece1;
+  max-width: 650px;
+  margin-bottom: 18px;
+}
+.hero .btn {
+  background: linear-gradient(135deg, #8b1e1e, #5a1212);
+  border: 1.5px solid var(--g);
+  padding: 11px 28px;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s ease;
+}
+.hero .btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.55);
+}
+
+/* तरंगणारे स्टॅट्स कार्ड्स (Floating Stats) */
+.stats {
+  position: relative;
+  z-index: 10;
+  margin: -42px auto 10px;
+  gap: 18px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--g);
+  border-bottom: 4px solid var(--m);
+  border-radius: 16px;
+  padding: 16px 26px;
+  min-width: 165px;
+  box-shadow: 0 10px 25px rgba(44, 30, 22, 0.12);
+  transition: transform 0.25s;
+}
+.stat-box:hover { transform: translateY(-5px); }
+.stat-box b { font-size: 1.8rem; }
+
+/* रॉयल इतिहास कार्ड */
+.hist-card {
+  background: linear-gradient(135deg, #fffdf9, #fff6e5);
+  border: 1.5px solid #e5cfa3;
+  border-left: 5px solid var(--m);
+  border-right: 5px solid var(--m);
+  border-radius: 18px;
+  padding: 28px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(107, 29, 29, 0.07);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.hist-card p + p { margin-top: 12px; }
+
+    /* मोबाईलवर लहान स्क्रीनसाठी सुटसुटीत हेडर मेनू */
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    padding: 10px 3% 8px;
+    gap: 8px;
+  }
+  .logo {
+    font-size: 1.45rem;
+  }
+  nav {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    margin: 0;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 20px;
+  }
+  nav a:active {
+    background: var(--g);
+    color: var(--d);
+  }
+}
+/* तरंगणारे व्हॉट्सॲप शेअर बटण */
+.wa-share {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.45);
+  border: 2px solid #fff;
+  transition: transform 0.25s ease;
+}
+.wa-share:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #1ebe5d;
+}
+@media(max-width: 650px) {
+  .wa-share { bottom: 14px; right: 14px; padding: 9px 14px; font-size: 0.82rem; }
+}
+/* वर जाण्यासाठी छोटे सोनेरी बटण (Back to Top) */
+#top-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--m);
+  color: var(--g);
+  border: 2px solid var(--g);
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+#top-btn:hover {
+  background: var(--d);
+  transform: translateY(-3px);
+}
+@media(max-width: 650px) {
+  #top-btn { bottom: 14px; left: 14px; width: 40px; height: 40px; font-size: 1.1rem; }
+}
+/* स्टायलिश रॉयल हेडर आणि मेन्यू डिझाईन */
+header {
+  background: linear-gradient(90deg, #1f120b, #3a1612, #1f120b);
+  border-bottom: 2px solid var(--g);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  padding: 12px 4%;
+}
+.logo {
+  font-size: 1.7rem;
+  background: linear-gradient(to bottom, #fff6d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+nav a {
+  color: #f8f1e5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  position: relative;
+}
+nav a:hover {
+  color: var(--g);
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+.sep {
+  color: rgba(212, 175, 55, 0.45);
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+@media(max-width: 750px) {
+  header { flex-direction: column; gap: 8px; padding: 10px 3%; }
+  nav { justify-content: center; gap: 4px; }
+  nav a { font-size: 0.8rem; padding: 5px 10px; background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.35); }
+  .sep { display: none; }
+}
+/* आधुनिक संपर्क पॉप-अप कार्ड (Contact Modal) */
+#contact-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(20, 10, 5, 0.8);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.c-card {
+  background: linear-gradient(135deg, #fffdf9, #fff5e4);
+  border: 2px solid var(--g);
+  border-top: 6px solid var(--m);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.25s ease;
+}
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.c-close {
+  position: absolute;
+  top: 12px; right: 16px;
+  font-size: 1.5rem;
+  color: var(--m);
+  cursor: pointer;
+  font-weight: bold;
+}
+.c-card h3 {
+  font-family: 'Rozha One', serif;
+  font-size: 1.7rem;
+  color: var(--m);
+  margin-bottom: 6px;
+}
+.c-sub { font-size: 0.88rem; color: #555; margin-bottom: 18px; }
+.c-info {
+  background: #fff;
+  border: 1px solid #e5d5b5;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.c-btns { display: flex; flex-direction: column; gap: 10px; }
+.c-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: 0.2s;
+}
+.c-btn:hover { transform: translateY(-2px); }
+.c-call { background: var(--m); border: 1.5px solid var(--g); }
+.c-wa { background: #25D366; }
+.c-mail { background: var(--d); }
+/* कार्यक्रम सब-मेन्यू (Dropdown) डिझाईन */
+.drop {
+  position: relative;
+  display: inline-block;
+}
+.drop-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c1e16;
+  border: 1.5px solid var(--g);
+  border-radius: 12px;
+  min-width: 170px;
+  padding: 6px;
+  z-index: 999;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  margin-top: 6px;
+}
+.drop:hover .drop-menu,
+.drop:focus-within .drop-menu {
+  display: block;
+}
+.drop-menu a {
+  display: block;
+  padding: 8px 12px;
+  margin: 2px 0;
+  font-size: 0.86rem;
+  border-radius: 8px;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+}
+.drop-menu a:hover {
+  background: rgba(212, 175, 55, 0.2) !important;
+  color: var(--g);
+  transform: none;
+}
+/* कार्यक्रम कार्ड्स ग्रिड डिझाईन */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+.info-box { background: #fff; border: 1.5px solid #e5d5b5; border-top: 4px solid var(--m); border-radius: 14px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+.info-box h3 { color: var(--m); font-size: 1.15rem; margin-bottom: 8px; }
+.info-box p { font-size: .92rem; color: #444; line-height: 1.65; }
+.tag-date { display: inline-block; background: #fff8e7; border: 1px solid var(--g); color: var(--m); font-size: .78rem; font-weight: bold; padding: 3px 12px; border-radius: 15px; margin-bottom: 8px; }
+/* अत्याधुनिक शाही फुटर डिझाईन (Modern Royal Footer) */
+footer {
+  width: 100%;
+  background: radial-gradient(circle at top, #4a1818 0%, #1c0f0a 100%);
+  color: #f5efe6;
+  padding: 50px 5% 20px;
+  margin-top: 55px;
+  border-top: 4px solid var(--g);
+  box-shadow: 0 -10px 30px rgba(44, 30, 22, 0.25);
+  position: relative;
+}
+.f-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  align-items: stretch;
+}
+.f-box {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.f-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--g);
+  background: rgba(255, 255, 255, 0.08);
+}
+.f-box h4 {
+  font-family: 'Rozha One', serif;
+  color: var(--g);
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.f-box p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #e8dfd5;
+}
+.f-map-box {
+  padding: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1.5px solid var(--g);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f-map-box iframe {
+  width: 100%;
+  height: 205px;
+  border: none;
+  border-radius: 12px;
+}
+.dir-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #d4af37, #b58e22);
+  color: #1c0f0a;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: 0.2s;
+}
+.dir-btn:hover {
+  background: #fff3c4;
+}
+.f-phone {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 16px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--g);
+  border-radius: 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.f-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+}
+.f-links a {
+  color: var(--g);
+  text-decoration: none;
+}
+.f-links a:hover {
+  text-decoration: underline;
+}
+.f-copy {
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  padding-top: 16px;
+  font-size: 0.84rem;
+  color: #cbbba8;
+}
+/* फुटर पूर्ण स्क्रीन रुंदीचा (Edge-to-Edge) करण्यासाठी */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+footer {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  box-sizing: border-box;
+}
+/* नकाशा मधल्या संपूर्ण कार्डमध्ये पूर्ण आकारात फिट बसण्यासाठी */
+.f-map-box {
+  padding: 6px !important;
+  height: 100%;
+  min-height: 240px;
+}
+.f-map-box iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 230px;
+  border-radius: 13px;
+  display: block;
+}
+/* उजव्या कोपऱ्यातील सुटसुटीत WhatsApp + Share आयकॉन बटण */
+.wa-share {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.45);
+  border: 2px solid #fff;
+  transition: transform 0.25s ease;
+}
+.wa-share:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+/* उजव्या बाजूला WhatsApp बटणाच्या वर सुस्पष्ट 'वर जा' (Back to Top) बटण */
+#top-btn {
+  display: none;
+  position: fixed;
+  bottom: 76px;
+  right: 24px;
+  left: auto !important;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b1e1e, #3a1612);
+  color: var(--g);
+  border: 2px solid var(--g);
+  font-size: 1.35rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+#top-btn:hover {
+  background: var(--g);
+  color: var(--d);
+  transform: translateY(-3px);
+}
+
+@media(max-width: 650px) {
+  .wa-share { bottom: 14px; right: 14px; padding: 10px 13px; }
+  #top-btn { bottom: 68px; right: 17px; width: 40px; height: 40px; font-size: 1.2rem; }
+}
+/* आगामी कार्यक्रम घोषणा पॉप-अप (Event Announcement Popup) */
+#event-popup {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 8, 4, 0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+.ev-card {
+  background: linear-gradient(145deg, #fffdf8, #fff3dc);
+  border: 2.5px solid var(--g);
+  border-top: 8px solid var(--m);
+  border-bottom: 6px solid var(--m);
+  border-radius: 22px;
+  padding: 28px 24px;
+  max-width: 460px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  animation: evPop 0.35s ease;
+}
+@keyframes evPop { from { transform: translateY(25px) scale(0.92); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.ev-close {
+  position: absolute;
+  top: 12px; right: 16px;
+  width: 32px; height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: rgba(107, 29, 29, 0.1);
+  color: var(--m);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.ev-close:hover { background: var(--m); color: #fff; }
+.ev-tag {
+  display: inline-block;
+  background: var(--m);
+  color: var(--g);
+  border: 1px solid var(--g);
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.ev-card h3 {
+  font-family: 'Rozha One', serif;
+  font-size: 1.85rem;
+  color: var(--m);
+  margin-bottom: 10px;
+}
+.ev-details {
+  background: #fff;
+  border: 1.5px dashed var(--g);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 14px 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--d);
+}
+/* वाढदिवस शुभेच्छा समोर दिसणारा पॉप-अप कार्ड (Birthday Modal) */
+#bday-banner {
+  display: none;
+  position: fixed;
+  z-index: 10001;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 8, 4, 0.82);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+/* लेटेस्ट स्टायलिश वाढदिवस पॉप-अप कार्ड (Ultra-Stylish Birthday Card) */
+.bday-card {
+  background: radial-gradient(circle at top, #7a1c1c 0%, #2c0b0b 100%);
+  color: #fff;
+  border: 2.5px solid var(--g);
+  border-radius: 26px;
+  padding: 32px 24px 26px;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.45);
+  animation: evPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+    .bday-card {
+  position: relative !important;
+}
+
+.bday-card > span:first-child,
+.bday-card > button:first-child,
+.bday-close {
+  position: absolute !important;
+  top: 14px !important;
+  right: 16px !important;
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--g);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  z-index: 10;
+}
+
+.bday-card::before {
+  content: "✦  ॥ अभिष्टचिंतन ॥  ✦";
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  color: var(--g);
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+.bday-pic-wrap {
+  width: 105px;
+  height: 105px;
+  margin: 6px auto 14px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #fff3b0, #d4af37, #996515);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bday-pic-wrap img, .bday-letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2c1e16;
+  color: var(--g);
+  font-family: 'Rozha One', serif;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bday-card h3 {
+  font-family: 'Rozha One', serif;
+  background: linear-gradient(to bottom, #fff8d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+}
+.bday-card span.b-name {
+  display: inline-block;
+  font-size: 1.3rem;
+  color: #2c0b0b;
+  background: linear-gradient(135deg, #fff3b0, #d4af37);
+  padding: 5px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin: 8px 0 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-decoration: none;
+}
+.bday-msg {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #f5ebe0;
+  margin-bottom: 18px;
+}
+.bday-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bday-wa {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border: 1.5px solid #fff;
+  box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+}
+
+
+/* एकत्रित आटोपशीर सर्च आणि नाते शोधा टूलबार (प्रीमियम मरून-गोल्डन लूक) */
+.tree-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #fdf6e7 100%);
+  border: 2px solid var(--g);
+  border-radius: 50px;
+  box-shadow: 0 6px 18px rgba(107, 29, 29, 0.12);
+}
+
+.tb-search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 300px;
+}
+
+#s-box {
+  width: 100%;
+  padding: 9px 16px;
+  border: 1.5px solid #d4af37;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: var(--d);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
+}
+#s-box:focus {
+  border-color: var(--m);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+#s-res {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: #fff;
+  border: 1.5px solid var(--g);
+  border-radius: 14px;
+  margin-top: 6px;
+  max-height: 230px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+  display: none;
+}
+.s-item { display: block; padding: 9px 14px; border-bottom: 1px solid #f3eee6; text-decoration: none; color: var(--d); font-size: 0.88rem; }
+.s-item:hover { background: #fff8e7; color: var(--m); font-weight: bold; }
+.s-item small { color: var(--m); display: block; font-size: 0.72rem; font-weight: bold; }
+.hl { background: #fef08a !important; border: 2px solid #ca8a04 !important; transform: scale(1.06); transition: 0.3s; }
+
+.tb-divider {
+  width: 1.5px;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, #d4af37, transparent);
+}
+
+.tb-rel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 2 1 400px;
+}
+
+.tb-label {
+  font-weight: bold;
+  color: var(--m);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.rel-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tb-rel input[type="text"] {
+  padding: 9px 14px;
+  border: 1.5px solid #d4af37;
+  border-radius: 25px;
+  font-size: 0.88rem;
+  background: #fff;
+  color: var(--d);
+  width: 165px;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
+}
+
+.tb-rel input[type="text"]:focus {
+  border-color: var(--m);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+.rel-drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 245px;
+  z-index: 60;
+  background: #fff;
+  border: 1.5px solid var(--g);
+  border-radius: 14px;
+  margin-top: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+  display: none;
+}
+
+.rel-opt {
+  padding: 8px 13px;
+  border-bottom: 1px solid #f3eee6;
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: var(--d);
+}
+
+.rel-opt:hover {
+  background: #fff8e7;
+  color: var(--m);
+  font-weight: bold;
+}
+
+/* मरून आणि गोल्डन रंगाचे आकर्षक 'पहा' बटण */
+.tb-rel .rel-btn {
+  background: linear-gradient(135deg, #6b1d1d 0%, #992929 100%) !important;
+  color: #fff !important;
+  border: 1.5px solid var(--g) !important;
+  padding: 9px 20px !important;
+  border-radius: 25px !important;
+  font-size: 0.9rem !important;
+  font-weight: bold !important;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(107, 29, 29, 0.25);
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.tb-rel .rel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(107, 29, 29, 0.35);
+}
+
+/* नाते उत्तराचा आकर्षक बॅनर */
+#rel-ans {
+  display: none;
+  max-width: 680px;
+  margin: -6px auto 16px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #fffdf7 0%, #fff3d6 100%);
+  border: 1.5px solid var(--g);
+  border-radius: 30px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.18);
+}
+
+/* मोबाईल स्क्रीनसाठी आटोपशीर मांडणी */
+@media (max-width: 768px) {
+  .tree-toolbar {
+    border-radius: 20px;
+    padding: 12px;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tb-divider { display: none; }
+  .tb-search { max-width: 100%; }
+  .tb-rel { justify-content: center; }
+  .tb-rel input[type="text"] { width: 135px; font-size: 0.82rem; padding: 8px 10px; }
+  .rel-drop { width: 215px; }
+}
+
+/* मोबाईल स्क्रीनसाठी आटोपशीर मांडणी */
+@media (max-width: 768px) {
+  .tree-toolbar {
+    border-radius: 18px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .tb-divider { display: none; }
+  .tb-search { max-width: 100%; }
+  .tb-rel select { max-width: 125px; font-size: 0.8rem; }
+}
+
+/* टप्पा ३: वाड्याचा इतिहास सोनेरी टाईमलाईन (Heritage Timeline) */
+.timeline {
+  position: relative;
+  max-width: 820px;
+  margin: 15px auto 0;
+  padding-left: 32px;
+  text-align: left;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--g), var(--m), var(--g));
+  border-radius: 3px;
+}
+.tl-item {
+  position: relative;
+  background: linear-gradient(135deg, #fffdf9, #fff6e5);
+  border: 1.5px solid #e5cfa3;
+  border-left: 4px solid var(--m);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 15px rgba(107, 29, 29, 0.06);
+  transition: transform 0.25s ease;
+}
+.tl-item:hover {
+  transform: translateX(5px);
+  border-color: var(--g);
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  background: var(--g);
+  border: 3px solid var(--m);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff;
+}
+.tl-badge {
+  display: inline-block;
+  background: var(--m);
+  color: var(--g);
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 3px 12px;
+  border-radius: 15px;
+  margin-bottom: 6px;
+}
+.tl-item h3 {
+  font-family: 'Rozha One', serif;
+  color: var(--m);
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+.tl-item p {
+  font-size: 0.94rem;
+  color: #3a2a20;
+  line-height: 1.7;
+}
+/* टप्पा ४: परिवार अभिमान व यशोगाथा कार्ड्स (Family Achievements) */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1150px;
+  margin: 10px auto 0;
+}
+.ach-card {
+  background: linear-gradient(145deg, #fffdf9, #fff5e1);
+  border: 1.5px solid #e2c896;
+  border-bottom: 4px solid var(--m);
+  border-radius: 18px;
+  padding: 24px 18px 20px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(107, 29, 29, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ach-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--g);
+  box-shadow: 0 12px 26px rgba(107, 29, 29, 0.16);
+}
+.ach-trophy {
+  position: absolute;
+  top: -14px;
+  right: 16px;
+  background: linear-gradient(135deg, #8b1e1e, #4a1212);
+  color: var(--g);
+  border: 1.5px solid var(--g);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.ach-pic {
+  width: 82px;
+  height: 82px;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--g), var(--m));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ach-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.ach-pic span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--m);
+  font-family: 'Rozha One', serif;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ach-card h3 {
+  color: var(--m);
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+.ach-role {
+  display: inline-block;
+  color: #1e40af;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.ach-card p {
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+}
+/* टप्पा ५: वाडा आठवणी व आशीर्वाद भिंत (Blessings & Memories Wall) */
+.bless-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1150px;
+  margin: 10px auto 24px;
+}
+.bless-card {
+  background: linear-gradient(135deg, #fffdf9, #fff7e6);
+  border: 1.5px solid #e5cfa3;
+  border-top: 4px solid var(--g);
+  border-radius: 18px;
+  padding: 24px 20px 18px;
+  position: relative;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(44, 30, 22, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.bless-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--m);
+}
+.bless-quote {
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--g);
+  opacity: 0.45;
+  position: absolute;
+  top: 10px;
+  right: 18px;
+}
+.bless-text {
+  font-size: 0.94rem;
+  color: #3a2a20;
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.bless-author {
+  border-top: 1px dashed #d4b886;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bless-author b {
+  color: var(--m);
+  font-size: 0.95rem;
+}
+.bless-author span {
+  font-size: 0.78rem;
+  color: #666;
+  background: #fff;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #e5d5b5;
+}
+/* शाखा कार्ड्स मजकुराशिवाय क्लिक करण्यायोग्य (Interactive) दिसण्यासाठी */
+.card.click {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%);
+  border: 1.5px solid #d4b886;
+  border-bottom: 4px solid var(--m);
+  padding: 12px 8px 22px;
+  box-shadow: 0 5px 14px rgba(107, 29, 29, 0.1);
+  transition: all 0.25s ease;
+}
+.card.click::after {
+  content: "▾";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 0.85rem;
+  color: var(--m);
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  transition: 0.25s;
+}
+.card.click:hover {
+  background: linear-gradient(180deg, #fffdf8 0%, #ffefc7 100%);
+  border-color: var(--g);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(107, 29, 29, 0.18);
+}
+.card.click:hover::after {
+  background: var(--m);
+  color: var(--g);
+}
+/* ================= भाग १: भारदस्त शाही रंगसंगती व आधुनिक UI ================= */
+body {
+  background-color: #fbf6ed;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px), radial-gradient(rgba(107, 29, 29, 0.06) 1px, #fbf6ed 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* नोटिफिकेशन बेल व पॉप-अप (Notification System) */
+.notif-btn {
+  position: relative;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1.5px solid var(--g);
+  color: var(--g);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin-left: 8px;
+  transition: 0.25s;
+}
+.notif-btn:hover { background: var(--g); color: var(--d); transform: scale(1.08); }
+.notif-dot {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 11px; height: 11px;
+  background: #ff2a2a;
+  border: 2px solid #1f120b;
+  border-radius: 50%;
+  animation: pulseDot 1.5s infinite;
+}
+@keyframes pulseDot { 0% { transform: scale(0.9); } 50% { transform: scale(1.25); } 100% { transform: scale(0.9); } }
+
+#notif-panel {
+  display: none;
+  position: fixed;
+  top: 68px; right: 4%;
+  width: 320px; max-width: 92vw;
+  background: linear-gradient(145deg, #2c130e, #4a1515);
+  color: #fff;
+  border: 2px solid var(--g);
+  border-radius: 16px;
+  padding: 16px;
+  z-index: 9998;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  text-align: left;
+}
+#notif-panel h4 { color: var(--g); border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 8px; margin-bottom: 10px; font-size: 1rem; }
+.n-item { background: rgba(255,255,255,0.07); padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.85rem; border-left: 3px solid var(--g); }
+.n-item small { color: var(--g); display: block; font-size: 0.72rem; margin-bottom: 3px; }
+
+/* प्रत्येक सेक्शनला भारदस्त रॉयल लूक */
+section {
+  margin: 28px auto;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(74, 14, 14, 0.06);
+  padding: 40px 3%;
+}
+.title {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  background: linear-gradient(to right, #5a1212, #9b2226, #5a1212);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-bottom: 3px solid var(--g);
+  padding: 0 15px 6px;
+}
+
+/* डिजिटल थीम असलेले 'कौटुंबिक कार्यक्रम' बॅनर्स (Digital Event Banners) */
+.dig-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.dig-banner {
+  background: linear-gradient(135deg, #3b0d0d 0%, #6b1d1d 50%, #2c0b0b 100%);
+  color: #fff;
+  border: 2px solid var(--g);
+  border-radius: 20px;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(74, 14, 14, 0.28);
+  transition: transform 0.3s ease;
+}
+.dig-banner::after {
+  content: "✦";
+  position: absolute;
+  bottom: -15px; right: 10px;
+  font-size: 5rem;
+  color: rgba(212, 175, 55, 0.08);
+  pointer-events: none;
+}
+.dig-banner:hover { transform: translateY(-6px); box-shadow: 0 16px 35px rgba(212, 175, 55, 0.35); }
+.dig-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff3b0, #d4af37);
+  color: #2c0b0b;
+  font-weight: bold;
+  font-size: 0.78rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.dig-banner h3 { font-family: 'Rozha One', serif; color: var(--g); font-size: 1.55rem; margin-bottom: 8px; }
+.dig-banner p { font-size: 0.92rem; color: #f5ebe0; line-height: 1.65; }
+
+/* कार्यक्रमांचे व्हिडिओ गॅलरी (Video Gallery) */
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 15px auto 0;
+}
+.vid-card {
+  background: #2c1e16;
+  border: 2px solid var(--g);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+}
+.vid-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
+.vid-wrap iframe, .vid-wrap video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.vid-title { padding: 12px 15px; color: var(--g); font-weight: bold; font-size: 0.95rem; background: linear-gradient(90deg, #2c1e16, #4a1515); }
+
+/* यशोगाथा व आशीर्वाद भिंतीला गडद शाही उजाळा */
+.ach-card, .bless-card {
+  background: linear-gradient(145deg, #ffffff, #fdf2dc);
+  border: 1.5px solid #d4af37;
+  box-shadow: 0 10px 25px rgba(107, 29, 29, 0.1);
+}
+.no-heart .card + .card::before { display: none !important; }
+/* सुरेश परिवार व इतर शाखांमध्ये बहिणींची कार्ड्स एकाच ओळीत राहण्यासाठी */
+@media(min-width: 768px) {
+  .grid2-asym {
+    grid-template-columns: 2.1fr 1fr;
+  }
+  #dagduji .row.flex {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  #dagduji .row.flex .card {
+    min-width: 82px;
+    padding: 7px 4px;
+    margin: 2px;
+  }
+  #dagduji .row.flex .name {
+    font-size: 0.78rem;
+  }
+  /* वरची आडवी सोनेरी रेषा सर्व भावंडांपर्यंत पूर्ण पसरण्यासाठी */
+  #dagduji .row.flex::after {
+    left: 8%;
+    right: 8%;
+  }
+}
+/* रिकामा असलेला कोणताही परिवार बॉक्स आपोआप लपवण्यासाठी */
+.detail .row:empty {
+  display: none !important;
+}
+// वेबसाइट उघडल्याबरोबर कोणतीही शाखा आपोआप उघडू नये म्हणून
+if (window.location.hash) {
+  history.replaceState(null, null, window.location.pathname);
+}
+    /* सदस्य प्रोफाईल पॉप-अप कार्ड (Member Profile Modal) */
+#profile-modal {
+  display: none;
+  position: fixed;
+  z-index: 10002;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(15, 8, 4, 0.85);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+.prof-card {
+  background: linear-gradient(145deg, #fffdf9, #fff5e4);
+  border: 2.5px solid var(--g);
+  border-top: 8px solid var(--m);
+  border-radius: 22px;
+  padding: 26px 22px;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  animation: popIn 0.25s ease;
+}
+.prof-close {
+  position: absolute;
+  top: 12px; right: 15px;
+  width: 32px; height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: rgba(107, 29, 29, 0.12);
+  color: var(--m);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.prof-close:hover { background: var(--m); color: #fff; }
+.prof-pic {
+  width: 105px; height: 105px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--g), var(--m));
+  box-shadow: 0 6px 18px rgba(107, 29, 29, 0.25);
+}
+.prof-pic img, .prof-letter {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  color: var(--m);
+  font-family: 'Rozha One', serif;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prof-card h3 {
+  font-family: 'Rozha One', serif;
+  font-size: 1.65rem;
+  color: var(--m);
+  margin-bottom: 4px;
+}
+.prof-job {
+  display: inline-block;
+  background: #fff8e7;
+  border: 1px solid var(--g);
+  color: var(--d);
+  font-size: 0.86rem;
+  font-weight: bold;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.prof-bio {
+  font-size: 0.92rem;
+  color: #444;
+  line-height: 1.65;
+  background: #fff;
+  border: 1px solid #eadbc2;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.prof-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--m);
+  color: #fff;
+  border: 1.5px solid var(--g);
+  padding: 9px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+  transition: 0.2s;
+}
+.prof-call:hover { background: var(--d); transform: translateY(-2px); }
+.prof-socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.soc-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  margin: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.soc-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.s-wa { background: #25D366; }
+.s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.s-li { background: #0077b5; }
+.s-yt { background: #FF0000; }
+.s-fb { background: #1877F2; }
+
+</style>
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+<header>
+    <a href="#home" class="logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
+        <img src="logo.jpg" alt="चक्रुपे वाडा लोगो" style="width: 45px; height: 45px; max-width: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; flex-shrink: 0;">
+        <span>चक्रुपे वाडा</span>
+    </a>
+
+   <nav>
+    <a href="#home">मुख्य पान</a><span class="sep">|</span>
+    <a href="#tree">वंशावळ</a><span class="sep">|</span>
+    <a href="#history">इतिहास</a><span class="sep">|</span>
+        <div class="drop">
+      <a href="#events">कार्यक्रम ▾</a>
+      <div class="drop-menu">
+        <a href="#bday">🎂 वाढदिवस</a>
+        <a href="#wedding">💍 विवाह सोहळा</a>
+        <a href="#dharmik">🪔 धार्मिक कार्यक्रम</a>
+      </div>
     </div>
-    <div id="ram-fields-area" style="display:none">
-      <div class="dir-field"><label>१. पूर्ण नाव *</label><input id="df-name" autocomplete="off" placeholder="नाव शोधा..." oninput="searchDirMember(this.value)"><div id="df-suggest" style="display:none;background:#fff;border:1px solid #d4af37;border-radius:8px;max-height:130px;overflow-y:auto;margin-top:3px"></div></div>
-      <div class="dir-field"><label>२. मोबाईल नंबर (१० आकडे) *</label><input id="df-phone" type="tel" inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"></div>
-      <div class="dir-field"><label>३. शिक्षण / व्यवसाय</label><input id="df-job"></div>
-      <div class="dir-field"><label>४. सध्याचे शहर / पत्ता</label><input id="df-addr"></div>
-      <div class="dir-field"><label>५. फोटो फाईल (उदा. rushi.jpg)</label><input id="df-img"></div>
-      <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा</button>
-      <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub कोड कॉपी करा</button>
-      <p id="dir-status" style="font-size:.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:6px"></p>
+    <a href="#gallery">गॅलरी</a><span class="sep">|</span>
+    <a href="javascript:void(0)" onclick="document.getElementById('contact-modal').style.display='flex'">संपर्क</a>
+    <button class="notif-btn" onclick="toggleNotif()" title="नवीन अपडेट्स">🔔<span id="n-dot" class="notif-dot"></span></button>
+
+  </nav>
+
+</header>
+
+<div id="home" class="hero">
+  <div class="hero-badge">॥ श्री ॥ परंपरा • संस्कार • एकत्रित परिवार</div>
+  <h1>चक्रुपे वाडा</h1>
+  <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2>
+  <a href="#tree" class="btn">आमची वंशावळ पहा →</a>
+</div>
+<div class="stats">
+  <div class="stat-box"><b>६</b><span>मुख्य शाखा</span></div>
+  <div class="stat-box"><b>५</b><span>पिढ्यांचा वारसा</span></div>
+  <div class="stat-box"><b>७०+</b><span>परिवार सदस्य</span></div>
+</div>
+
+<div id="notif-panel">
+  <h4>🔔 ताज्या घडामोडी व अपडेट्स</h4>
+  <div class="n-item"><small>नवीन सुविधा • २०२६</small>परिवारातील 'नाते शोधा' टूल आणि वाढदिवस शुभेच्छा कार्ड सुरू झाले आहे!</div>
+  <div class="n-item"><small>स्नेहसंमेलन अपडेट</small>चक्रुपे परिवार स्नेहसंमेलन २०२६ चे नियोजन सुरू आहे.</div>
+</div>
+
+<section id="tree">
+  <h2 class="title" style="margin-bottom: 14px;">चक्रुपे परिवार वंशावळ</h2>
+
+  <!-- एकत्रित व आकर्षक सर्च आणि नाते शोधा पट्टी -->
+  <div class="tree-toolbar">
+    <!-- डावा भाग: नाव शोधा -->
+    <div class="tb-search">
+      <input type="text" id="s-box" placeholder="🔍 नाव शोधा (उदा. सुशील, मयंक)...">
+      <div id="s-res"></div>
     </div>
+
+    <div class="tb-divider"></div>
+
+   <!-- उजवा भाग: स्मार्ट सर्च होणारे नाते शोधा टूल -->
+    <div class="tb-rel">
+      <span class="tb-label">🤝 नाते:</span>
+      
+      <div class="rel-wrap">
+        <input type="text" id="rel-p1-txt" placeholder="व्यक्ती १ टाइप करा..." autocomplete="off">
+        <input type="hidden" id="rel-p1">
+        <div id="rel-p1-list" class="rel-drop"></div>
+      </div>
+
+      <div class="rel-wrap">
+        <input type="text" id="rel-p2-txt" placeholder="व्यक्ती २ टाइप करा..." autocomplete="off">
+        <input type="hidden" id="rel-p2">
+        <div id="rel-p2-list" class="rel-drop"></div>
+      </div>
+
+      <button class="rel-btn" onclick="findRelation()">पहा</button>
+    </div>
+  </div>
+  <div id="rel-ans"></div>
+
+
+  <div id="root"></div>
+
+    <div id="dagduji" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">स्व.दगडूजी गोविंदराव चक्रुपे परिवार</h3>
+    <div id="d-head"></div>
+    <div id="d-kids" class="row no-heart"></div>
+
+    <div class="grid2-asym">
+      <!-- १. सुरेश परिवार (शाही मरून थीम) -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. सुरेश दगडूजी चक्रुपे परिवार</h4>
+        <div id="d-suresh"></div>
+        <!-- सुरेश व सुरेखा यांची ४ मुले एकाच ओळीत -->
+        <div id="d-suresh-kids" class="row no-heart"></div>
+        <!-- त्यानंतर खाली नितीन आणि गणेश यांचे स्वतंत्र परिवार -->
+        <div class="row flex">
+          <div><div id="d-nitin"></div><div class="row no-heart" id="d-nitin-c"></div></div>
+          <div><div id="d-ganesh"></div><div class="row no-heart" id="d-ganesh-c"></div></div>
+        </div>
+      </div>
+
+      <!-- २. अरुण दगडूजी चक्रुपे परिवार (शाही निळी थीम) -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. अरुण दगडूजी चक्रुपे परिवार</h4>
+        <div id="d-arun"></div>
+        <!-- अमित आणि बहीण ऐश्वर्या एकाच ओळीत -->
+        <div id="d-arun-c" class="row no-heart"></div>
+      </div>
+    </div>
+  </div>
+
+     <div id="nagorao" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">स्व.नागोराव गोविंदराव चक्रुपे परिवार</h3>
+    <div id="n-head"></div>
+    <div id="n-kids" class="row no-heart"></div>
+
+    <div class="grid3">
+      <!-- १. ओमप्रकाश परिवार -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. स्व.ओमप्रकाश नागोराव चक्रुपे परिवार</h4>
+        <div id="n-om"></div>
+        <div id="n-om-kids" class="row no-heart"></div>
+        <div class="row"><div id="n-shyam"></div><div class="row" id="n-shyam-c"></div></div>
+      </div>
+
+            <!-- २. भारत परिवार -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. भारत नागोराव चक्रुपे परिवार</h4>
+        <div id="n-bharat"></div>
+        <div id="n-bharat-kids" class="row no-heart"></div>
+        <div class="row flex">
+          <div><div id="n-balaji"></div><div class="row no-heart" id="n-balaji-c"></div></div>
+          <div><div id="n-ajay"></div><div class="row no-heart" id="n-ajay-c"></div></div>
+        </div>
+      </div>
+
+
+      <!-- ३. रमेश परिवार -->
+      <div class="sub" style="background:#f0fdf4; border:2px solid #15803d; border-top:6px solid #15803d;">
+        <h4 style="color:#15803d; background:#dcfce7; padding:6px; border-radius:8px; margin-bottom:10px;">३. स्व.रमेश नागोराव चक्रुपे परिवार</h4>
+        <div id="n-ramesh"></div>
+        <div id="n-ramesh-kids" class="row no-heart"></div>
+        <div class="row"><div id="n-deepak"></div><div class="row no-heart" id="n-deepak-c"></div></div>
+      </div>
+    </div>
+  </div>
+
+       <div id="baburao" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">स्व.बाबुराव गोविंदराव चक्रुपे परिवार</h3>
+    <div id="b-head"></div>
+    <div id="b-kids" class="row no-heart"></div>
+
+    <div class="grid-baburao">
+      <!-- १. रंगनाथ -->
+      <div class="sub" style="background:#fffbeb; border:2px solid #b45309; border-top:6px solid #b45309;">
+        <h4 style="color:#b45309; background:#fef3c7; padding:6px; border-radius:8px; margin-bottom:10px;">१. रंगनाथ बाबुराव चक्रुपे</h4>
+        <div id="b-rangnath"></div>
+      </div>
+
+      <!-- २. सुभाष परिवार -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">२. सुभाष बाबुराव चक्रुपे परिवार</h4>
+        <div id="b-subhash"></div>
+        <div id="b-subhash-kids" class="row no-heart"></div>
+        <div class="row flex">
+          <div><div id="b-sushil"></div><div class="row no-heart" id="b-sushil-c"></div></div>
+          <div><div id="b-suraj"></div><div class="row no-heart" id="b-suraj-c"></div></div>
+        </div>
+      </div>
+
+      <!-- ३. विठ्ठल परिवार -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">३. विठ्ठल बाबुराव चक्रुपे परिवार</h4>
+        <div id="b-vitthal"></div>
+        <div id="b-vitthal-kids" class="row no-heart"></div>
+        <div class="row flex">
+          <div><div id="b-rukesh"></div><div class="row no-heart" id="b-rukesh-c"></div></div>
+          <div><div id="b-abhijeet"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vyankatrao" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">व्यंकटराव गोविंदराव चक्रुपे परिवार</h3>
+    <div id="v-head"></div>
+    <div id="v-kids" class="row no-heart"></div>
+    <div class="grid2">
+      <!-- १. राजकुमार परिवार (शाही मरून थीम) -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. राजकुमार व्यंकटराव चक्रुपे परिवार</h4>
+        <div id="v-rajkumar"></div>
+        <div class="row no-heart" id="v-rajkumar-c"></div>
+      </div>
+
+      <!-- २. उद्धव परिवार (शाही निळी थीम) -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. स्व.उद्धव व्यंकटराव चक्रुपे परिवार</h4>
+        <div id="v-uddhav"></div>
+        <div class="row no-heart" id="v-uddhav-c"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="shivram" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">शिवराम गोविंदराव चक्रुपे परिवार</h3>
+    <div id="s-head"></div>
+    <div id="s-kids" class="row no-heart"></div>
+        <div class="grid2">
+      <!-- १. श्रीनिवास परिवार (शाही मरून थीम) -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. श्रीनिवास शिवराम चक्रुपे परिवार</h4>
+        <div id="s-shrinivas"></div>
+        <div class="row no-heart" id="s-shrinivas-c"></div>
+      </div>
+
+      <!-- २. सुहास परिवार (शाही निळी थीम) -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. सुहास शिवराम चक्रुपे परिवार</h4>
+        <div id="s-suhas"></div>
+        <div class="row no-heart" id="s-suhas-c"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="madhukar" class="detail">
+    <a href="#tree" class="btn">✕ बंद करा</a>
+    <h3 style="color:var(--m)">स्व.मधुकर गोविंदराव चक्रुपे परिवार</h3>
+    <div id="m-head"></div>
+    <div id="m-kids" class="row no-heart"></div>
+        <div class="grid3">
+      <!-- १. प्रवीण परिवार (शाही मरून थीम) -->
+      <div class="sub" style="background:#fff6f6; border:2px solid #991b1b; border-top:6px solid #991b1b;">
+        <h4 style="color:#991b1b; background:#fee2e2; padding:6px; border-radius:8px; margin-bottom:10px;">१. प्रवीण मधुकर चक्रुपे परिवार</h4>
+        <div id="m-pravin"></div>
+        <div class="row no-heart" id="m-pravin-c"></div>
+      </div>
+
+      <!-- २. राम परिवार (शाही निळी थीम) -->
+      <div class="sub" style="background:#f0f7ff; border:2px solid #1e40af; border-top:6px solid #1e40af;">
+        <h4 style="color:#1e40af; background:#dbeafe; padding:6px; border-radius:8px; margin-bottom:10px;">२. राम मधुकर चक्रुपे परिवार</h4>
+        <div id="m-ram"></div>
+        <div class="row no-heart" id="m-ram-c"></div>
+      </div>
+
+      <!-- ३. शाम परिवार (शाही हिरवी थीम) -->
+      <div class="sub" style="background:#f0fdf4; border:2px solid #15803d; border-top:6px solid #15803d;">
+        <h4 style="color:#15803d; background:#dcfce7; padding:6px; border-radius:8px; margin-bottom:10px;">३. शाम मधुकर चक्रुपे परिवार</h4>
+        <div id="m-sham"></div>
+        <div class="row no-heart" id="m-sham-c"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="history">
+  <h2 class="title">आमचा इतिहास व वारसा</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-badge">पहिली व दुसरी पिढी • मूळ स्थापना</span>
+      <h3>🏛️ चक्रुपे वाड्याची पायाभरणी</h3>
+      <p>मु. पो. भोइसमुद्रगा (ता. लातूर) येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी आपल्या कष्टाने व दूरदृष्टीने चक्रुपे वाड्याची उभारणी केली. हा वाडा केवळ दगड-विटांची वास्तू नसून आमच्या पूर्वजांच्या संस्कारांचे व एकजुटीचे प्रतीक आहे.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge">तिसरी व चौथी पिढी • वटवृक्षाचा विस्तार</span>
+      <h3>🌳 सहा मुख्य शाखांचा बहरलेला परिवार</h3>
+      <p>दगडूजी, नागोराव, बाबुराव, व्यंकटराव, शिवराम आणि मधुकर या सहा बंधूंच्या माध्यमातून चक्रुपे परिवाराचा वटवृक्ष अनेक गावांत व शहरांत विस्तारला. सण-उत्सव आणि परंपरा आजही वाड्यावर तितक्याच उत्साहाने जपल्या जातात.</p>
+    </div>
+
+    <div class="tl-item">
+      <span class="tl-badge">२०२६ • डिजिटल पाऊल</span>
+      <h3>🌐 चक्रुपे वाडा डिजिटल व्यासपीठ (chakrupewada.in)</h3>
+      <p>पाचव्या व सहाव्या पिढीतील तरुणांना आणि परगावी राहणाऱ्या सर्व सदस्यांना आपल्या मुळांशी व रक्ताच्या नात्यांशी कायम जोडलेले ठेवण्यासाठी ही डिजिटल वंशावळ व परिवार वेबसाईट सुरू करण्यात आली आहे.</p>
+    </div>
+  </div>
+</section>
+  <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
+<section id="events">
+  <section id="events">
+  <h2 class="title">कौटुंबिक कार्यक्रम व डिजिटल निमंत्रणे</h2>
+  <div class="dig-banner-grid">
+    <div id="bday" class="dig-banner">
+      <span class="dig-badge">🎂 अभिष्टचिंतन सोहळा</span>
+      <h3>वाढदिवस शुभेच्छा</h3>
+      <p>चक्रुपे परिवारातील सर्व सदस्यांचे वाढदिवस डिजिटल पद्धतीने साजरे केले जातात. आज कोणाचा वाढदिवस असल्यास मुख्य पानावर विशेष कार्ड झळकते.</p>
+    </div>
+    <div id="wedding" class="dig-banner">
+      <span class="dig-badge">💍 शुभमंगल सावधान</span>
+      <h3>विवाह सोहळा निमंत्रण</h3>
+      <p>परिवारातील आगामी विवाह सोहळ्यांची डिजिटल निमंत्रण पत्रिका, तारीख, मुहूर्त आणि स्थळाची सविस्तर माहिती येथे प्रसिद्ध केली जाईल.</p>
+    </div>
+    <div id="dharmik" class="dig-banner">
+      <span class="dig-badge">🪔 कुलधर्म व कुलाचार</span>
+      <h3>धार्मिक कार्यक्रम व यात्रा</h3>
+      <p>कुलदैवत पूजा, सत्यनारायण महापूजा, भोइसमुद्रगा ग्रामदैवत यात्रा आणि वाड्यावरील सर्व वार्षिक धार्मिक विधींचे वेळापत्रक.</p>
+    </div>
+  </div>
+
+</section>
+<section id="achievements">
+  <h2 class="title">परिवार अभिमान व यशोगाथा</h2>
+  <div class="ach-grid">
+    <!-- कार्ड १ -->
+    <div class="ach-card">
+      <div class="ach-trophy">🏆 उच्च शिक्षण व यश</div>
+      <div class="ach-pic"><img src="ram.jpg" alt="राम मधुकर चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">रा</span></div>
+      <h3>राम मधुकर चक्रुपे</h3>
+      <div class="ach-role">डिजिटल व तांत्रिक पुढाकार</div>
+      <p>चक्रुपे परिवाराची संपूर्ण वंशावळ व इतिहास आधुनिक डिजिटल माध्यमातून जगासमोर आणण्याचे मोलाचे कार्य.</p>
+    </div>
+
+    <!-- कार्ड २ (उदाहरण - तुम्ही येथे नाव व माहिती बदलू शकता) -->
+    <div class="ach-card">
+      <div class="ach-trophy">🎓 शैक्षणिक यश</div>
+      <div class="ach-pic"><span>सु</span></div>
+      <h3>सदस्याचे नाव येथे लिहा</h3>
+      <div class="ach-role">पदवी / पद (उदा. डॉक्टर / इंजिनिअर)</div>
+      <p>परिवाराचे नाव उंचावणारी विशेष शैक्षणिक किंवा व्यावसायिक कामगिरी येथे थोडक्यात लिहा.</p>
+    </div>
+
+    <!-- कार्ड ३ (उदाहरण - तुम्ही येथे नाव व माहिती बदलू शकता) -->
+    <div class="ach-card">
+      <div class="ach-trophy">⭐ विशेष सन्मान</div>
+      <div class="ach-pic"><span>च</span></div>
+      <h3>सदस्याचे नाव येथे लिहा</h3>
+      <div class="ach-role">क्षेत्र (उदा. व्यवसाय / सामाजिक कार्य)</div>
+      <p>विविध क्षेत्रांत उल्लेखनीय कामगिरी करून चक्रुपे घराण्याचा नावलौकिक वाढवल्याबद्दल अभिमान.</p>
+    </div>
+  </div>
+</section>
+
+<!-- याच्या खाली तुमचा जुना गॅलरी विभाग असेल -->
+<section id="gallery">
+  <h2 class="title">फोटो गॅलरी</h2>
+  <div class="gal-grid">
+    <div class="gal-card">
+      <img src="wada.jpg" alt="ऐतिहासिक चक्रुपे वाडा">
+      <p>ऐतिहासिक चक्रुपे वाडा</p>
+    </div>
+    <!-- नवीन फोटो जोडण्यासाठी खालील भाग कॉपी-पेस्ट करा आणि फोटोचे नाव बदला -->
+    <!--
+    <div class="gal-card">
+      <img src="photo2.jpg" alt="कौटुंबिक स्नेहसंमेलन">
+      <p>कौटुंबिक स्नेहसंमेलन</p>
+    </div>
+    -->
+  </div>
+</section>
+  <section id="videos">
+  <h2 class="title">कार्यक्रमांचे व्हिडिओ</h2>
+  <div class="vid-grid">
+    <!-- व्हिडिओ १: MP4 व्हिडिओ फाईल (mayanksfun.mp4) -->
+    <div class="vid-card">
+      <div class="vid-wrap">
+        <video src="mayanksfun.mp4" controls playsinline preload="metadata"></video> 
+      </div>
+      <div class="vid-title">🎬 आठवणी</div>
+    </div>
+    <!-- व्हिडिओ २: YouTube व्हिडिओ (सिंहगड ट्रेक) -->
+    <div class="vid-card">
+      <div class="vid-wrap">
+        <iframe src="https://youtube.com/embed/ZHuJC_ebHRo" title="सिंहगड ट्रेक" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="vid-title">🎥 सिंहगड ट्रेक - एक विलक्षण अनुभव</div>
+    </div>
+  </div>
+</section>
+
+
+<section id="blessings">
+  <h2 class="title">वाडा आठवणी व आशीर्वाद भिंत</h2>
+  <div class="bless-grid">
+    <!-- संदेश १ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"चक्रुपे वाड्याच्या मातीशी आणि आपल्या पूर्वजांच्या संस्कारांशी आपली नवीन पिढी अशीच घट्ट जोडलेली राहो. सर्व परिवाराला उत्तम आरोग्य व उदंड यश मिळो, हाच आशीर्वाद!"</p>
+      <div class="bless-author">
+        <b>ज्येष्ठ मार्गदर्शक मंडळी</b>
+        <span>चक्रुपे परिवार</span>
+      </div>
+    </div>
+
+    <!-- संदेश २ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"नोकरी व व्यवसायानिमित्त आपण कितीही लांब असलो, तरी भोइसमुद्रगा येथील वाड्यावर एकत्र आल्यावर जो आनंद मिळतो तो शब्दांत सांगता येत नाही."</p>
+      <div class="bless-author">
+        <b>सर्व परिवार सदस्य</b>
+        <span>आठवणी</span>
+      </div>
+    </div>
+
+    <!-- संदेश ३ -->
+    <div class="bless-card">
+      <div class="bless-quote">”</div>
+      <p class="bless-text">"सहाही शाखांचा हा एकत्रित डिजिटल वृक्ष पाहून मन अभिमानाने भरून येते. ही एकजूट अशीच पिढ्यान्‌पिढ्या कायम राहो."</p>
+      <div class="bless-author">
+        <b>नवीन पिढी</b>
+        <span>शुभेच्छा</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- नवीन संदेश पाठवण्यासाठी थेट WhatsApp बटण -->
+  <a class="btn" href="whatsapp://send?phone=919359912280&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%87%20%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%88%E0%A4%9F%E0%A4%B5%E0%A4%B0%E0%A5%80%E0%A4%B2%20%27%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%AD%E0%A4%BF%E0%A4%82%E0%A4%A4%27%20%E0%A4%AE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A5%87%20%E0%A4%AE%E0%A4%BE%E0%A4%9D%E0%A4%BE%20%E0%A4%B8%E0%A4%82%E0%A4%A6%E0%A5%87%E0%A4%B6%20%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87%3A%20">
+    ✍️ तुमचा आशीर्वाद / आठवण पाठवा
+  </a>
+</section>
+
+
+<footer>
+  <div class="f-grid">
+    <!-- डावे ग्लास कार्ड: आमच्याबद्दल -->
+    <div class="f-box">
+      <h4>॥ चक्रुपे वाडा ॥</h4>
+      <p>चक्रुपे परिवार हा परंपरा, संस्कार आणि एकजुटीचा वारसा जपणारा एकत्रित परिवार आहे. सर्व पिढ्यांना एका डिजिटल धाग्यात जोडण्यासाठी हे व्यासपीठ तयार केले आहे.</p>
+    </div>
+
+      <!-- मधले कार्ड: भोइसमुद्रगा नकाशा आणि रस्ता पहा बटण -->
+    <div class="f-map-box">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d10705.182738973848!2d76.46444169154307!3d18.44495264244894!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1797934575302!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+       </div>
+
+
+    <!-- उजवे ग्लास कार्ड: पत्ता व थेट कॉल -->
+    <div class="f-box">
+      <h4>वाड्याचा पत्ता व संपर्क</h4>
+      <p>📍 चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१</p>
+      <div>
+        <a href="tel:+919359912280" class="f-phone">📞 +91 9359912280</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="f-links">
+    <a href="#home">मुख्य पान</a> •
+    <a href="#tree">वंशावळ</a> •
+    <a href="#history">इतिहास</a> •
+    <a href="#events">कार्यक्रम</a> •
+    <a href="#gallery">गॅलरी</a>
+  </div>
+  <div class="f-copy">© २०२६ चक्रुपे वाडा परिवार (chakrupewada.in) | सर्व हक्क राखीव</div>
+</footer>
+
+
+<script>
+// सदस्यांची सविस्तर प्रोफाईल माहिती
+var PROFILES = {
+  'राम मधुकर चक्रुपे': {
+    img: 'ram.jpg',
+    job: 'सॉफ्टवेअर प्रोफेशनल • पुणे',
+    bio: 'चक्रुपे परिवाराची डिजिटल वंशावळ (chakrupewada.in) निर्माण करणारे तांत्रिक पुढाकार घेणारे सदस्य.',
+    phone: '+919359912280',
+    wa: '919359912280',
+    ig: 'https://www.instagram.com/ramchakrupereddy?evlk=MWp1MXl6OGF2Z2t5aw==',
+    li: 'https://www.linkedin.com/in/ram-chakrupe-a3b21341?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    yt: 'https://youtube.com/@ramchakrupereddy?si=DPyIkm0cNxnByEV7',
+    fb: 'https://www.facebook.com/share/1JA4rEFgXH/'
+ },
+
+ 'प्रविण मधुकर चक्रुपे': {
+    img: 'pravin.jpg',
+    job: 'व्यवसाय • लातूर',
+    bio: 'चक्रुपे परिवार सदस्य.',
+    phone: '+91',
+    wa: '91',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  },
+    'ऋषी राजकुमार चक्रुपे': {
+    img: 'rushi.jpg',
+    job: '🩺 डॉक्टर (MBBS)',
+    bio: 'चक्रुपे परिवार सदस्य • वैद्यकीय क्षेत्र.',
+    phone: '+91',
+    wa: '91',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  },
+    'नितीन सुरेश चक्रुपे': {
+    img: 'nitin.jpg',
+    job: 'कनिष्ट लिपिक, शिक्षण विभाग, जिल्हा परिषद, लातुर',
+    bio: 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.',
+    phone: '+919999999999',
+    wa: '919999999999',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  },
+  'श्वेता राजकुमार चक्रुपे': {
+    img: 'shweta.jpg',
+    job: 'आयटी प्रोफेशनल • पुणे',
+    bio: 'चक्रुपे परिवार सदस्य.',
+    phone: '+91',
+    wa: '91',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  },
+
+  'शाम मधुकर चक्रुपे': {
+    job: 'नोकरी • लातूर',
+    bio: 'चक्रुपे परिवार सदस्य.',
+    phone: '+91',
+    wa: '91',
+    ig: 'https://instagram.com',
+    li: 'https://linkedin.com',
+    yt: 'https://youtube.com',
+    fb: 'https://facebook.com'
+  }
+};
+
+function C(n, g, r, img) {
+  var p = PROFILES[n] || {};
+  var finalImg = img || p.img || '';
+  var letter = n.replace('स्व.', '').trim().charAt(0);
+  var avatarContent = finalImg 
+    ? '<img src="' + finalImg + '" alt="' + n + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + letter + '\'">' 
+    : letter;
+  var roleHtml = r ? '<div class="role">' + r + '</div>' : '';
+  return '<div class="card ' + g + '" data-name="' + n + '" data-img="' + finalImg + '" onclick="openProfile(this)">' +
+           '<div class="av">' + avatarContent + '</div>' +
+           '<div class="name">' + n + '</div>' + roleHtml +
+         '</div>';
+}
+
+function openProfile(el) {
+  var name = el.getAttribute('data-name');
+  var img = el.getAttribute('data-img');
+  var p = PROFILES[name] || {};
+  var letter = name.replace('स्व.', '').trim().charAt(0);
+
+  var picBox = document.getElementById('p-pic');
+  picBox.innerHTML = img 
+    ? '<img src="' + img + '" alt="' + name + '" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<div class=prof-letter>' + letter + '</div>\'">' 
+    : '<div class="prof-letter">' + letter + '</div>';
+
+  document.getElementById('p-name').innerText = name;
+
+  var jobEl = document.getElementById('p-job');
+  if (p.job) { jobEl.innerText = p.job; jobEl.style.display = 'inline-block'; }
+  else { jobEl.style.display = 'none'; }
+
+  var bioEl = document.getElementById('p-bio');
+  bioEl.innerText = p.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
+
+  var phoneWrap = document.getElementById('p-phone-wrap');
+  phoneWrap.innerHTML = p.phone 
+    ? '<a href="tel:' + p.phone + '" class="prof-call">📞 ' + p.phone + '</a>' 
+    : '';
+
+var socHtml = '';
+  if (p.wa) socHtml += '<a href="whatsapp://send?phone=' + p.wa + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg></a>';
+  if (p.ig) socHtml += '<a href="' + p.ig + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>';
+  if (p.li) socHtml += '<a href="' + p.li + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-li" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>';
+  if (p.yt) socHtml += '<a href="' + p.yt + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-yt" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>';
+  if (p.fb) socHtml += '<a href="' + p.fb + '" target="_blank" rel="noopener noreferrer" class="soc-btn s-fb" aria-label="Facebook"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>';
+  document.getElementById('p-socials').innerHTML = socHtml;
+
+  document.getElementById('profile-modal').style.display = 'flex';
+}
+
+function getBranchTotal(id) {
+  if (typeof D === 'undefined') return '';
+  var prefix = id.charAt(0) + '-';
+  var uniqueNames = {};
+  Object.keys(D).forEach(function(k) {
+    if (k.indexOf(prefix) === 0) {
+      D[k].forEach(function(person) {
+        uniqueNames[person[0].trim()] = true;
+      });
+    }
+  });
+  return Object.keys(uniqueNames).length;
+}
+
+function L(n, id) {
+  var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
+  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
+}
+
+function fill(id, a) {
+  var e = document.getElementById(id);
+  if (e) {
+    e.innerHTML = a.map(function(x) { return C(x[0], x[1], x[2], x[3]); }).join('');
+  }
+}
+
+
+
+document.getElementById('root').innerHTML =
+  document.getElementById('root').innerHTML =
+  C('स्व.नामदेवराव चक्रुपे', 'm', 'मूळ पुरुष') + '<br>⬇<br>' +
+  '<div onclick="var m=document.getElementById(\'govind-daughters\'); m.style.display=(m.style.display===\'none\'?\'block\':\'none\');" class="card m click" style="display:inline-block; cursor:pointer;" title="मुलींची नावे पाहण्यासाठी क्लिक करा">' +
+    '<div class="av">ग</div>' +
+    '<div class="name">स्व.गोविंदराव नामदेवराव चक्रुपे</div>' +
+    '<div class="role">दुसरी पिढी (मुलींची नावे पहा ▾)</div>' +
+  '</div>' +
+  '<div id="govind-daughters" style="display:none; background:#fff5f7; border:1.5px solid #be185d; border-radius:14px; padding:14px; margin:12px auto; max-width:850px;">' +
+    '<h4 style="color:#be185d; margin-bottom:10px;">🌸 स्व. गोविंदराव नामदेवराव चक्रुपे यांच्या ९ मुली 🌸</h4>' +
+    [
+      '१. बाभळगाव ',
+      '२. गंगापुर ',
+      '३. रेणापुर ',
+      '४. वाडी ',
+      '५. सिंधगाव ',
+      '६. रामवाडी ',
+      '७. मोहगाव ',
+      '८. हरंगुळ ',
+      '९. यलमवाडी '
+    ].map(function(name) { return C(name, 'f', 'कन्या'); }).join('') +
+  '</div>' +
+
+  '<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>' +
+  [
+    ['१. स्व.दगडूजी गोविंदराव चक्रुपे', 'dagduji'],
+    ['२. स्व.नागोराव गोविंदराव चक्रुपे', 'nagorao'],
+    ['३. स्व.बाबुराव गोविंदराव चक्रुपे', 'baburao'],
+    ['४. व्यंकटराव गोविंदराव चक्रुपे', 'vyankatrao'],
+    ['५. शिवराम गोविंदराव चक्रुपे', 'shivram'],
+    ['६. स्व.मधुकर गोविंदराव चक्रुपे', 'madhukar']
+  ].map(function(b) { return L(b[0], b[1]); }).join('');
+
+var D = {
+  'd-head': [['स्व.दगडूजी गोविंदराव चक्रुपे', 'm'], ['स्व.इंदिराबाई दगडूजी चक्रुपे', 'f']],
+  'd-kids': [['सुरेश दगडूजी चक्रुपे', 'm'], ['अरुण दगडूजी चक्रुपे', 'm'], ['उषा बरुरे (हरंगुळ)', 'f'], ['शोभा दंडीमे (गंगापुर)', 'f']],
+    'd-suresh': [['सुरेश दगडूजी चक्रुपे', 'm'], ['सुरेखा सुरेश चक्रुपे', 'f']],
+  'd-suresh-kids': [
+    ['नितीन सुरेश चक्रुपे', 'm'],
+    ['गणेश सुरेश चक्रुपे', 'm'],
+    ['सुवर्णा सुडे (मुशिराबाद)', 'f'],
+    ['अर्चना कोतलापुरे (लातूर)', 'f']
+  ],
+  'd-nitin': [['नितीन सुरेश चक्रुपे', 'm'], ['आशा नितीन चक्रुपे', 'f']],
+  'd-nitin-c': [['जानवी नितीन चक्रुपे', 'f']],
+  'd-ganesh': [['गणेश सुरेश चक्रुपे', 'm'], ['सरस्वती गणेश चक्रुपे', 'f']],
+  'd-ganesh-c': [['गार्विक गणेश चक्रुपे', 'm']],
+  'd-arun': [['अरुण दगडूजी चक्रुपे', 'm'], ['सिंधू अरुण चक्रुपे', 'f']],
+  'd-arun-c': [['अमित अरुण चक्रुपे', 'm'], ['ऐश्वर्या तिगिले (आखरवाई)', 'f']],
+
+
+
+  'n-head': [['स्व.नागोराव गोविंदराव चक्रुपे', 'm'], ['पार्वतीबाई नागोराव चक्रुपे', 'f']],
+  'n-kids': [['स्व.ओमप्रकाश नागोराव चक्रुपे', 'm'], ['भारत नागोराव चक्रुपे', 'm'], ['स्व.रमेश नागोराव चक्रुपे', 'm'], ['विनुताई (हनमंतवाडी)', 'f']],
+  'n-om': [['स्व.ओमप्रकाश नागोराव चक्रुपे', 'm'], ['स्व.भारती ओमप्रकाश चक्रुपे', 'f']],
+  'n-shyam': [['श्याम ओमप्रकाश चक्रुपे', 'm'], ['अनिता ओमप्रकाश चक्रुपे', 'f']],
+  'n-shyam-c': [['अक्षय श्याम चक्रुपे', 'm'], ['आरती अक्षय चक्रुपे', 'f']],
+  'n-bharat': [['भारत नागोराव चक्रुपे', 'm'], ['अनिता भारत चक्रुपे', 'f']],
+  'n-bharat-kids': [['बालाजी भारत चक्रुपे', 'm'], ['अजय भारत चक्रुपे', 'm']],
+  'n-balaji': [['बालाजी भारत चक्रुपे', 'm'], ['विजया बालाजी चक्रुपे', 'f']],
+  'n-balaji-c': [['ईश्वर बालाजी चक्रुपे', 'm']],
+  'n-ramesh': [['स्व.रमेश नागोराव चक्रुपे', 'm'], ['विद्या रमेश चक्रुपे', 'f']],
+  'n-deepak': [['दिपक रमेश चक्रुपे', 'm'], ['ज्योती दिपक चक्रुपे', 'f']],
+  'n-deepak-c': [['रीया दिपक चक्रुपे', 'f'], ['तुळजा दिपक चक्रुपे', 'f']],
+  'n-ramesh-kids': [['दिपक रमेश चक्रुपे', 'm'], ['मुलगी (लातुर) ', 'f']],
+  
+  'b-head': [['स्व.बाबुराव गोविंदराव चक्रुपे', 'm'], ['स्व.कमळाबाई बाबुराव चक्रुपे', 'f']],
+  'b-kids': [['रंगनाथ बाबुराव चक्रुपे', 'm'], ['सुभाष बाबुराव चक्रुपे', 'm'], ['विठ्ठल बाबुराव चक्रुपे', 'm'], ['कलावती चिमले (अहमदपुर)', 'f'], ['(मैनाताई पिनाटे (सिंधगाव)', 'f'], ['पद्मिन आडनाव (अहमदपुर)', 'f']],
+  'b-rangnath': [['रंगनाथ बाबुराव चक्रुपे', 'm']],
+  'b-subhash': [['सुभाष बाबुराव चक्रुपे', 'm'], ['शकुंतला सुभाष चक्रुपे', 'f']],
+  'b-subhash-kids': [['सुशील सुभाष चक्रुपे', 'm'], ['सूरज सुभाष चक्रुपे', 'm']],
+  'b-sushil': [['सुशील सुभाष चक्रुपे', 'm'], ['लक्ष्मी सुशील चक्रुपे', 'f']],
+  'b-sushil-c': [['गौरव सुशील चक्रुपे', 'm'], ['पिहू सुशील चक्रुपे', 'f']],
+  'b-suraj': [['सूरज सुभाष चक्रुपे', 'm'], ['अंजली सूरज चक्रुपे', 'f']],
+  'b-suraj-c': [['ध्रुव सूरज चक्रुपे', 'm'], ['हिमाणी सूरज चक्रुपे', 'f']],
+  'b-vitthal': [['विठ्ठल बाबुराव चक्रुपे', 'm'], ['राधा विठ्ठल चक्रुपे', 'f']],
+  'b-vitthal-kids': [['रुकेश विठ्ठल चक्रुपे', 'm'], ['अभिजीत विठ्ठल चक्रुपे', 'm']],
+  'b-rukesh': [['रुकेश विठ्ठल चक्रुपे', 'm'], ['अंकिता रुकेश चक्रुपे', 'f']],
+  'b-rukesh-c': [['अवनी रुकेश चक्रुपे', 'f']],
+  'b-abhijeet': [['अभिजीत विठ्ठल चक्रुपे', 'm'], ['वैशाली अभिजीत चक्रुपे', 'f']],
+
+  'v-head': [['व्यंकटराव गोविंदराव चक्रुपे', 'm'], ['भागीरथी व्यंकटराव चक्रुपे', 'f']],
+  'v-kids': [['राजकुमार व्यंकटराव चक्रुपे', 'm'], ['उद्धव व्यंकटराव चक्रुपे', 'm'],['कोंडाताई गनापुरे (मुरुड)', 'f'], ['स्वार्ता नलाबले (बोळका)', 'f'], ['सुनिता नलाबले (बोळका)', 'f']],
+  'v-rajkumar': [['राजकुमार व्यंकटराव चक्रुपे', 'm'], ['सुरेखा राजकुमार चक्रुपे', 'f']],
+  'v-rajkumar-c': [['दत्ता राजकुमार चक्रुपे', 'm'], ['ऋषी राजकुमार चक्रुपे', 'm'], ['श्वेता राजकुमार चक्रुपे', 'f']],
+  'v-uddhav': [['स्व.उद्धव व्यंकटराव चक्रुपे', 'm'], ['सुचिता उद्धव चक्रुपे', 'f']],
+  'v-uddhav-c': [['प्रिती उद्धव चक्रुपे', 'f'], ['प्राची उद्धव चक्रुपे', 'f'], ['समर्थ उद्धव चक्रुपे', 'm']],
+
+  's-head': [['शिवराम गोविंदराव चक्रुपे', 'm'], ['बेबिसरोजा शिवराम चक्रुपे', 'f']],
+  's-kids': [['श्रीनिवास शिवराम चक्रुपे', 'm'], ['सुहास शिवराम चक्रुपे', 'm'],['उमा गोपे (हरंगुळ)', 'f'], ['सिमा गोमारे (बाभळगाव)', 'f']],
+  's-shrinivas': [['श्रीनिवास शिवराम चक्रुपे', 'm'], ['प्रियंका श्रीनिवास चक्रुपे', 'f']],
+  's-shrinivas-c': [['रितेश श्रीनिवास चक्रुपे', 'm']],
+  's-suhas': [['सुहास शिवराम चक्रुपे', 'm'], ['मीरा सुहास चक्रुपे', 'f']],
+  's-suhas-c': [['शंतनु सुहास चक्रुपे', 'm']],
+  's-shrinivas-c': [['रितेश श्रीनिवास चक्रुपे', 'm'], ['ऋतुजा नलवाड (अहमदपुर)', 'f']],
+
+  
+
+  'm-head': [['स्व.मधुकर गोविंदराव चक्रुपे', 'm'], ['कमल मधुकर चक्रुपे', 'f']],
+  'm-kids': [['प्रविण मधुकर चक्रुपे', 'm'], ['राम मधुकर चक्रुपे', 'm'],['शाम मधुकर चक्रुपे', 'm']],
+  'm-pravin': [['प्रविण मधुकर चक्रुपे', 'm'], ['मनीषा प्रवीण चक्रुपे', 'f']],
+  'm-pravin-c': [['वेदांत प्रवीण चक्रुपे', 'm']],
+  'm-ram': [['राम मधुकर चक्रुपे', 'm', '', 'ram.jpg'], ['अश्विनी राम चक्रुपे', 'f']],
+  'm-ram-c': [['मयंक राम चक्रुपे', 'm'], ['श्रावणी राम चक्रुपे', 'f']],
+  'm-sham': [['शाम मधुकर चक्रुपे', 'm'], ['स्वाती शाम चक्रुपे', 'f']],
+  'm-sham-c': [['ईरा शाम चक्रुपे', 'f'], ['क्रिशीव शाम चक्रुपे', 'm']]
+};
+
+Object.keys(D).forEach(function(k) { fill(k, D[k]); });
+  // मराठी व इंग्रजी सर्च फंक्शन
+var trMap = {'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ः':'h','्':'','क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l','क्ष':'ksh','ज्ञ':'dny','अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+function toEng(s) {
+  return s.toLowerCase().split('').map(function(c) { return trMap[c] !== undefined ? trMap[c] : c; }).join('');
+}
+
+var sBox = document.getElementById('s-box');
+var sRes = document.getElementById('s-res');
+
+sBox.addEventListener('input', function() {
+  var q = this.value.trim().toLowerCase();
+  sRes.innerHTML = '';
+  if (!q) { sRes.style.display = 'none'; return; }
+  
+  var cards = document.querySelectorAll('.detail .card, #govind-daughters .card');
+  var found = 0;
+  cards.forEach(function(c) {
+    var name = c.querySelector('.name').innerText;
+    var words = q.split(/\s+/);
+    var isMatch = words.every(function(w) { return name.toLowerCase().indexOf(w) > -1 || toEng(name).indexOf(w) > -1; });
+    if (isMatch) {
+      var det = c.closest('.detail');
+      var bName = det ? det.querySelector('h3').innerText : 'स्व. गोविंदराव चक्रुपे यांच्या कन्या (तिसरी पिढी)';
+      var a = document.createElement('a');
+      a.href = det ? '#' + det.id : '#govind-daughters';
+      a.className = 's-item';
+      a.innerHTML = name + '<small>' + bName + '</small>';
+      a.onclick = function() {
+        sRes.style.display = 'none';
+        if (!det) {
+          document.getElementById('govind-daughters').style.display = 'block';
+        }
+        document.querySelectorAll('.hl').forEach(function(h) { h.classList.remove('hl'); });
+        c.classList.add('hl');
+        setTimeout(function() { c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 150);
+      };
+      sRes.appendChild(a);
+      found++;
+    }
+  });
+  if (found === 0) sRes.innerHTML = '<div class="s-item" style="color:#888">कोणतेही नाव सापडले नाही</div>';
+  sRes.style.display = 'block';
+});
+
+// शाखेवर क्लिक केल्यावर ती आपोआप स्क्रीनच्या समोर येण्यासाठी (Auto-Scroll)
+document.querySelectorAll('#root a.click').forEach(function(link) {
+  link.addEventListener('click', function() {
+    var targetId = this.getAttribute('href');
+    var targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      setTimeout(function() {
+        var headerOffset = 75;
+        var elementPosition = targetEl.getBoundingClientRect().top;
+        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      }, 60);
+    }
+  });
+});
+
+// कोणत्याही सदस्याच्या फोटोवर क्लिक केल्यावर तो मोठा दाखवण्यासाठी
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.matches('.av img,.gal-card img,.ach-pic img')) {
+    var modal = document.getElementById('img-modal');
+    document.getElementById('modal-pic').src = e.target.src;
+    document.getElementById('modal-name').innerText = e.target.alt;
+    modal.style.display = 'flex';
+  }
+});
+// खाली स्क्रोल केल्यावर 'वर जा' बटण दाखवण्यासाठी
+window.addEventListener('scroll', function() {
+  var topBtn = document.getElementById('top-btn');
+  if (topBtn) {
+    topBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
+  }
+});
+// १. वाढदिवसाची यादी (फोटो असल्यास img मध्ये फाईलचे नाव लिहा, नसेल तर '' ठेवा)
+var birthdays = [
+  { date: '12-22', name: 'राम मधुकर चक्रुपे', img: 'ram.jpg' },
+  { date: '01-15', name: 'सुशील सुभाष चक्रुपे', img: '' },
+  { date: '02-22', name: 'मयंक राम चक्रुपे', img: '' }
+];
+
+// २. आजचा वाढदिवस तपासणे, फोटो दाखवणे आणि WhatsApp शुभेच्छा लिंक तयार करणे
+window.addEventListener('load', function() {
+  var today = new Date();
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var dd = String(today.getDate()).padStart(2, '0');
+  var todayStr = mm + '-' + dd;
+
+  var todayBdays = birthdays.filter(function(b) { return b.date === todayStr; });
+  var bdayModal = document.getElementById('bday-banner');
+  var evModal = document.getElementById('event-popup');
+
+  if (todayBdays.length > 0 && bdayModal) {
+    var first = todayBdays[0];
+    var namesStr = todayBdays.map(function(b) { return b.name; }).join(' आणि ');
+    document.getElementById('bday-names').innerText = namesStr;
+
+    // फोटो किंवा नावाचे पहिले अक्षर दाखवण्यासाठी
+    var avBox = document.getElementById('bday-avatar');
+    var letter = first.name.replace('स्व.', '').trim().charAt(0);
+    avBox.innerHTML = first.img 
+      ? '<img src="' + first.img + '" alt="' + first.name + '" onerror="this.parentNode.innerHTML=\'<div class=bday-letter>' + letter + '</div>\'">' 
+      : '<div class="bday-letter">' + letter + '</div>';
+
+    // WhatsApp वर थेट शुभेच्छा पाठवण्याची लिंक
+    var wishText = encodeURIComponent('🎂 वाढदिवसाच्या मनःपूर्वक हार्दिक शुभेच्छा ' + namesStr + '! 🎉 - चक्रुपे परिवार (chakrupewada.in)');
+    document.getElementById('bday-wa-link').href = 'whatsapp://send?text=' + wishText;
+
+    setTimeout(function() { bdayModal.style.display = 'flex'; }, 400);
+  } else if (evModal) {
+    setTimeout(function() { evModal.style.display = 'flex'; }, 500);
+  }
+});
+
+// नाते शोधा टूलसाठी सर्व नावे आपोआप गोळा करणे व नाते शोधणे
+var allMembers = [];
+(function initRelFinder() {
+  var genMap = {
+    'head': 3,
+    'kids': 4,
+    'suresh': 4, 'arun': 4, 'om': 4, 'bharat': 4, 'ramesh': 4, 'rangnath': 4, 'subhash': 4, 'vitthal': 4, 'rajkumar': 4, 'uddhav': 4, 'shrinivas': 4, 'suhas': 4, 'pravin': 4, 'ram': 4, 'sham': 4,
+    'suresh-kids': 5, 'bharat-kids': 5, 'ramesh-kids': 5, 'subhash-kids': 5, 'vitthal-kids': 5,
+    'nitin': 5, 'ganesh': 5, 'arun-c': 5, 'shyam': 5, 'balaji': 5, 'deepak': 5, 'sushil': 5, 'suraj': 5, 'rukesh': 5, 'abhijeet': 5, 'rajkumar-c': 5, 'uddhav-c': 5, 'shrinivas-c': 5, 'suhas-c': 5, 'pravin-c': 5, 'ram-c': 5, 'sham-c': 5,
+    'nitin-c': 6, 'ganesh-c': 6, 'shyam-c': 6, 'balaji-c': 6, 'deepak-c': 6, 'sushil-c': 6, 'suraj-c': 6, 'rukesh-c': 6
+  };
+
+  allMembers.push({ name: 'स्व.नामदेवराव चक्रुपे', g: 'm', gen: 1, branch: 'root', group: 'root', spouse: false });
+  allMembers.push({ name: 'स्व.गोविंदराव नामदेवराव चक्रुपे', g: 'm', gen: 2, branch: 'root', group: 'root', spouse: false });
+ ['१. बाभळगाव', '२. गंगापुर', '३. रेणापुर', '४. वाडी', '५. सिंधगाव', '६. रामवाडी', '७. मोहगाव', '८. हरंगुळ', '९. यलमवाडी'].forEach(function(dName) {
+    allMembers.push({ name: dName + ' (कन्या)', g: 'f', gen: 3, branch: 'root', group: 'govind-daughters', spouse: false });
+  });
+
+
+  Object.keys(D).forEach(function(key) {
+    var branch = key.split('-')[0];
+    var subKey = key.substring(2);
+    var gen = genMap[subKey] || 5;
+    var isChildList = key.endsWith('-kids') || key.endsWith('-c');
+
+    D[key].forEach(function(person, idx) {
+      var isSpouse = (!isChildList && idx === 1 && person[1] === 'f');
+      allMembers.push({
+        name: person[0].trim(),
+        g: person[1],
+        gen: gen,
+        branch: branch,
+        group: key,
+        spouse: isSpouse
+      });
+    });
+  });
+
+    // दोन्ही 'नाते शोधा' बॉक्ससाठी स्मार्ट सर्च फंक्शन (पहिले, मधले किंवा शेवटचे नाव)
+  function setupRelSearch(txtId, valId, listId) {
+    var txt = document.getElementById(txtId);
+    var val = document.getElementById(valId);
+    var list = document.getElementById(listId);
+    if (!txt || !val || !list) return;
+
+    function showMatches(query) {
+      var q = query.trim().toLowerCase();
+      list.innerHTML = '';
+      var words = q ? q.split(/\s+/) : [];
+
+      var matches = allMembers.map(function(m, idx) {
+        return { m: m, idx: idx };
+      }).filter(function(item) {
+        if (words.length === 0) return true;
+        var marName = item.m.name.toLowerCase();
+        var engName = toEng(item.m.name);
+        return words.every(function(w) {
+          return marName.indexOf(w) > -1 || engName.indexOf(w) > -1;
+        });
+      });
+
+      if (matches.length === 0) {
+        list.innerHTML = '<div class="rel-opt" style="color:#888;cursor:default;">नाव सापडले नाही</div>';
+      } else {
+        matches.forEach(function(item) {
+          var div = document.createElement('div');
+          div.className = 'rel-opt';
+          div.innerText = item.m.name;
+          div.onclick = function() {
+            txt.value = item.m.name;
+            val.value = item.idx;
+            list.style.display = 'none';
+          };
+          list.appendChild(div);
+        });
+      }
+      list.style.display = 'block';
+    }
+
+    txt.addEventListener('input', function() {
+      val.value = '';
+      showMatches(this.value);
+    });
+
+    txt.addEventListener('focus', function() {
+      showMatches(this.value);
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!txt.contains(e.target) && !list.contains(e.target)) {
+        list.style.display = 'none';
+      }
+    });
+  }
+
+  setupRelSearch('rel-p1-txt', 'rel-p1', 'rel-p1-list');
+  setupRelSearch('rel-p2-txt', 'rel-p2', 'rel-p2-list');
+})();
+
+
+function findRelation() {
+  var i1 = document.getElementById('rel-p1').value;
+  var i2 = document.getElementById('rel-p2').value;
+  var ans = document.getElementById('rel-ans');
+  if (i1 === '' || i2 === '') { ans.style.display = 'block'; ans.innerText = 'कृपया दोन्ही व्यक्तींची नावे निवडा.'; return; }
+  if (i1 === i2) { ans.style.display = 'block'; ans.innerText = 'तुम्ही एकाच व्यक्तीचे नाव दोनदा निवडले आहे!'; return; }
+
+  var p1 = allMembers[i1], p2 = allMembers[i2];
+  var diff = p2.gen - p1.gen;
+  var sameBranch = (p1.branch === p2.branch);
+  var sameGroup = (p1.group === p2.group);
+  var rel = '';
+
+  if (p1.name === p2.name) {
+    rel = 'एकच व्यक्ती (वंशावळीत दोन ठिकाणी नोंद)';
+  } else if (sameGroup && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) {
+    rel = (p1.g === 'm') ? 'पती - पत्नी (जोडपे)' : 'पत्नी - पती (जोडपे)';
+  } else if (diff === 0) {
+    if (sameGroup) {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'सख्खे भाऊ' : 'सख्ख्या बहिणी') : 'सख्खे भाऊ - बहीण';
+    } else if (sameBranch) {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'चुलत भाऊ' : 'चुलत बहिणी') : 'चुलत भाऊ - बहीण';
+    } else {
+      rel = (p1.g === p2.g) ? (p1.g === 'm' ? 'चुलत भाऊ (वेगवेगळ्या शाखेतील)' : 'चुलत बहिणी (वेगवेगळ्या शाखेतील)') : 'चुलत भाऊ - बहीण (वेगवेगळ्या शाखेतील)';
+    }
+  } else if (Math.abs(diff) === 1) {
+    var older = diff > 0 ? p1 : p2;
+    var younger = diff > 0 ? p2 : p1;
+    var isParent = (older.group + '-c' === younger.group) || (older.group + '-kids' === younger.group);
+    if (isParent) {
+      rel = (older.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (younger.g === 'm' ? 'मुलगा' : 'मुलगी');
+    } else {
+      var elderTitle = (older.g === 'm') ? 'काका / चुलते' : (older.spouse ? 'काकू / चुलती' : 'आत्या');
+      var youngerTitle = (younger.g === 'm') ? (older.g === 'f' && !older.spouse ? 'भाचा' : 'पुतण्या') : (older.g === 'f' && !older.spouse ? 'भाची' : 'पुतणी');
+      rel = elderTitle + ' आणि ' + youngerTitle;
+    }
+  } else if (Math.abs(diff) === 2) {
+    var elder = diff > 0 ? p1 : p2;
+    var grand = diff > 0 ? p2 : p1;
+    rel = (elder.g === 'm' ? 'आजोबा' : 'आजी') + ' आणि ' + (grand.g === 'm' ? 'नातू' : 'नात');
+  } else {
+    rel = (diff > 0 ? 'पणजोबा / पूर्वज' : 'पणतू / पुढील पिढी') + ' (' + Math.abs(diff) + ' पिढ्यांचे अंतर)';
+  }
+
+  ans.style.display = 'block';
+  ans.innerHTML = '✨ <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते: <span style="color:#1e40af;font-size:1.1rem">' + rel + '</span>';
+}
+
+// नोटिफिकेशन बेल व नवीन अपडेट अलर्ट (Android, iOS व Laptop साठी)
+var SITE_VERSION = 'v1.1'; // जेव्हा नवीन अपडेट कराल तेव्हा हे 'v1.2', 'v1.3' असे बदला
+
+(function checkUpdates() {
+  var seen = localStorage.getItem('chakrupe_ver');
+  var dot = document.getElementById('n-dot');
+  if (seen === SITE_VERSION && dot) {
+    dot.style.display = 'none';
+  }
+})();
+
+function toggleNotif() {
+  var panel = document.getElementById('notif-panel');
+  var dot = document.getElementById('n-dot');
+  if (panel.style.display === 'block') {
+    panel.style.display = 'none';
+  } else {
+    panel.style.display = 'block';
+    if (dot) dot.style.display = 'none';
+    localStorage.setItem('chakrupe_ver', SITE_VERSION);
+  }
+}
+// नोटिफिकेशन पॅनल (notif-panel) आणि पॉपअप्स बाहेर क्लिक केल्यावर बंद करण्यासाठी
+document.addEventListener('click', function(event) {
+  var notifPanel = document.getElementById('notif-panel');
+  var notifBtn = document.querySelector('.notif-btn');
+
+  // जर नोटिफिकेशन पॅनल उघडे असेल आणि क्लिक बेल बटण किंवा पॅनलच्या बाहेर झाले असेल, तर ते बंद करा
+  if (notifPanel && notifPanel.style.display === 'block') {
+    if (!notifPanel.contains(event.target) && !notifBtn.contains(event.target)) {
+      notifPanel.style.display = 'none';
+    }
+  }
+});
+
+</script>
+  <!-- सदस्य प्रोफाईल कार्ड पॉप-अप -->
+<div id="profile-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="prof-card">
+    <span class="prof-close" onclick="document.getElementById('profile-modal').style.display='none'">✕</span>
+    <div id="p-pic" class="prof-pic"></div>
+    <h3 id="p-name"></h3>
+    <div id="p-job" class="prof-job"></div>
+    <p id="p-bio" class="prof-bio"></p>
+    <div id="p-phone-wrap"></div>
+    <div id="p-socials" class="prof-socials"></div>
   </div>
 </div>
 
-<button id="cw-ai-trigger" onclick="var w=document.getElementById('cw-ai-window');w.style.display=w.style.display==='block'?'none':'block'">✨ चक्रुपे AI मित्र</button>
+  <div id="img-modal" onclick="this.style.display='none'">
+  <span>✕</span>
+  <img id="modal-pic" src="" alt="">
+  <p id="modal-name"></p>
+</div>
+ <a class="wa-share" title="व्हॉट्सॲपवर शेअर करा" href="whatsapp://send?text=%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%87%20%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3%20%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%BE%E0%A4%B5%E0%A4%B3%20%E0%A4%AA%E0%A4%BE%E0%A4%B9%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%95%E0%A5%8D%E0%A4%B2%E0%A4%BF%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%BE%3A%20https%3A%2F%2Fchakrupewada.in">
+  <!-- Share आयकॉन -->
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+  <!-- WhatsApp लोगो -->
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+</a>
+
+<button id="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="वर जा">↑</button>
+<div id="contact-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="c-card">
+    <span class="c-close" onclick="document.getElementById('contact-modal').style.display='none'">✕</span>
+    <h3>चक्रुपे वाडा संपर्क</h3>
+    <p class="c-sub">वंशावळीत नवीन नाव, फोटो किंवा कार्यक्रमाची माहिती जोडण्यासाठी थेट संपर्क साधा:</p>
+    <div class="c-info">
+      📍 <b>पत्ता:</b> चक्रुपे वाडा, मु. पो. भोइसमुद्रगा,<br>ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१
+    </div>
+    <div class="c-btns">
+      <a href="tel:+919359912280" class="c-btn c-call">📞 थेट कॉल करा (+91 9359912280)</a>
+      <a href="whatsapp://send?phone=919359912280&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A5%87%20%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BE%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%88%E0%A4%9F%E0%A4%B5%E0%A4%B0%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%85%E0%A4%AA%E0%A4%A1%E0%A5%87%E0%A4%9F%20%E0%A4%95%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%9A%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." class="c-btn c-wa">💬 व्हॉट्सॲपवर मेसेज पाठवा</a>
+      </div>
+  </div>
+</div>
+<!-- आगामी कार्यक्रम घोषणा पॉप-अप -->
+<div id="event-popup" onclick="if(event.target===this)this.style.display='none'">
+  <div class="ev-card">
+    <span class="ev-close" onclick="document.getElementById('event-popup').style.display='none'">✕</span>
+    <div class="ev-tag">📢 निमंत्रण</div>
+    <h3>चक्रुपे परिवार मयंक चा वाढदिवस </h3>
+    <p style="font-size:0.95rem;color:#444">सर्व चक्रुपे परिवार सदस्यांना कळविण्यात अत्यंत आनंद होत आहे की, आपल्या मयंक चा वाढदिवस आयोजित करण्यात आला आहे.</p>
+    <div class="ev-details">
+      📅 <b>तारीख:</b> २२ फेब्रुवारी २०२७<br>
+      ⏰ <b>वेळ:</b> सायंकाळी ०८:०० वाजता<br>
+      📍 <b>ठिकाण:</b> चक्रुपे वाडा, भोइसमुद्रगा, लातूर
+    </div>
+    <a href="#events" class="btn" onclick="document.getElementById('event-popup').style.display='none'">सविस्तर माहिती पहा →</a>
+  </div>
+</div>
+<!-- वाढदिवस शुभेच्छा पॉप-अप बॉक्स (बंद केल्यावर लगेच कार्यक्रमाचा पॉप-अप उघडेल) -->
+<!-- नवीन स्टायलिश वाढदिवस पॉप-अप कार्ड -->
+<div id="bday-banner" onclick="if(event.target===this){this.style.display='none';document.getElementById('event-popup').style.display='flex';}">
+  <div class="bday-card">
+    <span class="bday-close" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">✕</span>
+    <div id="bday-avatar" class="bday-pic-wrap"></div>
+    <h3>वाढदिवसाच्या हार्दिक शुभेच्छा! 🎉</h3>
+    <p style="font-size:0.92rem;color:#e6d5b8">आज चक्रुपे परिवारातील</p>
+    <span id="bday-names" class="b-name"></span>
+    <p class="bday-msg">यांचा वाढदिवस आहे! ईश्वर त्यांना उत्तम आरोग्य, दीर्घायुष्य आणि भरभराट देवो, हीच सदिच्छा! 🎂</p>
+    <div class="bday-btns">
+      <a id="bday-wa-link" class="bday-wa" href="#">📲 शुभेच्छा पाठवा</a>
+      <button class="btn" style="margin:0;cursor:pointer" onclick="document.getElementById('bday-banner').style.display='none';document.getElementById('event-popup').style.display='flex';">पुढे जा →</button>
+    </div>
+  </div>
+</div>
+<!-- ====== FAMILY DIRECTORY & SECRET RAM ADMIN MANAGER ====== -->
+<style>
+  #dir-admin-btn { display: none; position: fixed; bottom: 20px; left: 20px; z-index: 9997; background: #1c0f0a; color: #f5b82e; border: 1.5px solid #f5b82e; border-radius: 50px; padding: 9px 15px; font-size: 0.82rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.35); }
+  #dir-modal { display: none; position: fixed; z-index: 10005; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,8,4,0.88); backdrop-filter: blur(6px); justify-content: center; align-items: center; padding: 15px; }
+  .dir-box { background: #fffdf9; border: 2.5px solid #f5b82e; border-top: 7px solid #5e0b15; border-radius: 20px; padding: 22px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; text-align: left; position: relative; box-shadow: 0 20px 45px rgba(0,0,0,0.6); }
+  .dir-box h3 { font-family: 'Rozha One', serif; color: #5e0b15; font-size: 1.55rem; margin-bottom: 4px; text-align: center; }
+  .dir-field { margin-bottom: 11px; }
+  .dir-field label { display: block; font-size: 0.82rem; font-weight: bold; color: #5e0b15; margin-bottom: 3px; }
+  .dir-field input { width: 100%; padding: 9px 12px; border: 1.5px solid #d4af37; border-radius: 10px; font-size: 0.9rem; outline: none; background: #fff; }
+  .dir-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .dir-save { background: linear-gradient(135deg, #9b111e, #5e0b15); color: #ffd54f; border: 1.5px solid #f5b82e; padding: 10px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+  .dir-copy { background: #0f4c5c; color: #fff; border: none; padding: 9px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 0.86rem; }
+</style>
+
+<button id="dir-admin-btn" onclick="openDirModal()">🔐 राम Admin अपडेट</button>
+
+<div id="dir-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="dir-box">
+    <span style="position:absolute;top:12px;right:16px;font-size:1.4rem;cursor:pointer;color:#5e0b15;font-weight:bold;" onclick="document.getElementById('dir-modal').style.display='none'">✕</span>
+    <h3>📋 परिवार डिरेक्टरी फॉर्म</h3>
+    
+    <div id="ram-lock-area" style="background:#fff3cd;border:1.5px solid #d4af37;padding:12px;border-radius:12px;margin:10px 0;text-align:center;">
+      <label style="font-size:0.85rem;font-weight:bold;color:#5e0b15;display:block;margin-bottom:6px;">🔐 राम Admin PIN टाका:</label>
+      <input type="password" inputmode="numeric" id="ram-pin-inp" placeholder="••••" oninput="if(this.value==='2280'){document.getElementById('ram-lock-area').style.display='none';document.getElementById('ram-fields-area').style.display='block';document.getElementById('dir-admin-btn').style.display='block';}" style="width:140px;padding:8px;border:1.5px solid #5e0b15;border-radius:10px;text-align:center;font-size:1.2rem;letter-spacing:4px;">
+    </div>
+
+    <div id="ram-fields-area" style="display:none;">
+      <p style="font-size:0.8rem;color:#555;text-align:center;margin-bottom:12px;">फक्त राम (Admin) साठी • माहिती भरा किंवा अपडेट करा</p>
+      <div class="dir-field" style="position:relative;">
+        <label>१. पूर्ण नाव (नाव / वडिलांचे नाव / आडनाव शोधा) *</label>
+        <input type="text" id="df-name" autocomplete="off" placeholder="उदा. ऋषी राजकुमार चक्रुपे" oninput="searchDirMember(this.value)">
+        <div id="df-suggest" style="display:none;background:#fff;border:1.5px solid #d4af37;border-radius:10px;max-height:150px;overflow-y:auto;margin-top:4px;box-shadow:0 6px 15px rgba(0,0,0,0.12);"></div>
+      </div>
+      <div class="dir-field">
+        <label>२. मोबाईल नंबर (फक्त १० आकडे) *</label>
+        <input type="tel" id="df-phone" inputmode="numeric" maxlength="10" placeholder="उदा. 9823XXXXXX" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+      </div>
+      <div class="dir-field">
+        <label>३. शिक्षण / पद / व्यवसाय</label>
+        <input type="text" id="df-job" placeholder="उदा. डॉक्टर (MBBS) / सॉफ्टवेअर इंजिनिअर">
+      </div>
+      <div class="dir-field">
+        <label>४. सध्याचा पत्ता / शहर</label>
+        <input type="text" id="df-addr" placeholder="उदा. पुणे / लातूर / मु. पो. भोइसमुद्रगा">
+      </div>
+      <div class="dir-field">
+        <label>५. फोटो फाइलचे नाव (ऐच्छिक)</label>
+        <input type="text" id="df-img" placeholder="उदा. rushi.jpg">
+      </div>
+      <div class="dir-actions">
+        <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
+        <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
+      </div>
+      <p id="dir-status" style="font-size:0.82rem;color:#15803d;font-weight:bold;text-align:center;margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+<script>
+  (function() { try { var s = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}'); if (typeof PROFILES !== 'undefined') Object.assign(PROFILES, s); } catch(e) {} })();
+
+  function openDirModal() {
+    document.getElementById('dir-modal').style.display = 'flex';
+    document.getElementById('df-suggest').style.display = 'none';
+  }
+
+  function searchDirMember(val) {
+    var box = document.getElementById('df-suggest');
+    var q = val.trim().toLowerCase();
+    if (q.length < 2 || typeof allMembers === 'undefined') { box.style.display = 'none'; return; }
+    var matches = allMembers.filter(function(m) { return m.name && m.name.toLowerCase().includes(q); });
+    if (matches.length === 0) { box.style.display = 'none'; return; }
+    box.innerHTML = '';
+    matches.slice(0, 6).forEach(function(m) {
+      var item = document.createElement('div');
+      item.style.cssText = 'padding:8px 12px;border-bottom:1px solid #f0e6d2;cursor:pointer;font-size:0.88rem;color:#1c0f0a;';
+      item.innerText = m.name;
+      item.onclick = function() { document.getElementById('df-name').value = m.name; box.style.display = 'none'; fillExistingProfile(m.name); };
+      box.appendChild(item);
+    });
+    box.style.display = 'block';
+  }
+
+  function fillExistingProfile(val) {
+    if (typeof PROFILES !== 'undefined' && PROFILES[val]) {
+      var p = PROFILES[val];
+      var cleanPhone = (p.phone || '').replace(/[^0-9]/g, '');
+      if (cleanPhone.length === 12 && cleanPhone.startsWith('91')) cleanPhone = cleanPhone.slice(2);
+      document.getElementById('df-phone').value = cleanPhone.slice(0, 10);
+      document.getElementById('df-job').value = p.job || '';
+      document.getElementById('df-addr').value = p.bio || '';
+      document.getElementById('df-img').value = p.img || '';
+    }
+  }
+
+  function saveMemberDirectory() {
+    var name = document.getElementById('df-name').value.trim();
+    if (!name) { alert('कृपया पूर्ण नाव टाका!'); return; }
+    var rawPhone = document.getElementById('df-phone').value.replace(/[^0-9]/g, '');
+    if (rawPhone.length > 0 && rawPhone.length !== 10) { alert('कृपया बरोबर १० अंकी मोबाईल नंबर टाका!'); return; }
+    var fullPhone = rawPhone.length === 10 ? '+91' + rawPhone : '';
+    var waPhone = rawPhone.length === 10 ? '91' + rawPhone : '';
+    var job = document.getElementById('df-job').value.trim(), addr = document.getElementById('df-addr').value.trim(), img = document.getElementById('df-img').value.trim();
+
+    if (typeof PROFILES === 'undefined') window.PROFILES = {};
+    var old = PROFILES[name] || {};
+    PROFILES[name] = {
+      img: img || old.img || '',
+      job: job ? (addr ? job + ' • ' + addr : job) : (old.job || ''),
+      bio: addr ? 'सध्याचे ठिकाण: ' + addr : (old.bio || 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.'),
+      phone: fullPhone || old.phone || '', wa: waPhone || old.wa || '',
+      ig: old.ig || 'https://instagram.com', li: old.li || 'https://linkedin.com', yt: old.yt || 'https://youtube.com', fb: old.fb || 'https://facebook.com'
+    };
+    var saved = JSON.parse(localStorage.getItem('cw_custom_profiles') || '{}');
+    saved[name] = PROFILES[name];
+    localStorage.setItem('cw_custom_profiles', JSON.stringify(saved));
+    document.getElementById('dir-status').innerText = '✅ "' + name + '" यांची माहिती सेव्ह झाली आहे!';
+  }
+
+  function copyProfilesCode() {
+    saveMemberDirectory();
+    navigator.clipboard.writeText('var PROFILES = ' + JSON.stringify(PROFILES, null, 2) + ';').then(function() { alert('📋 संपूर्ण अपडेटेड PROFILES कोड कॉपी झाला आहे! आता GitHub वर पेस्ट करा.'); });
+  }
+
+  if (window.location.search.indexOf('admin=1') !== -1) setTimeout(openDirModal, 300);
+  var fClicks = 0, fTimer, fCopy = document.querySelector('.f-copy');
+  if (fCopy) fCopy.addEventListener('click', function() { fClicks++; clearTimeout(fTimer); if (fClicks >= 3) { fClicks = 0; openDirModal(); } else { fTimer = setTimeout(function() { fClicks = 0; }, 1500); } });
+</script>
+
+<style>
+  #cw-ai-trigger { position: fixed; bottom: 20px; right: 95px; z-index: 9998; background: linear-gradient(135deg, #2c1e16, #6b1d1d); color: #ffd700; border: 2px solid #d4af37; border-radius: 50px; padding: 11px 18px; font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
+  #cw-ai-window { display: none; position: fixed; bottom: 78px; right: 20px; width: 335px; max-width: calc(100vw - 30px); background: rgba(255,252,245,0.97); border: 2px solid #d4af37; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.38); z-index: 9999; overflow: hidden; text-align: left; }
+  @media(max-width: 650px) { #cw-ai-trigger { bottom: 14px; right: 82px; padding: 9px 14px; font-size: 0.82rem; } #cw-ai-window { right: 15px; bottom: 68px; } }
+  .cw-ai-top { background: linear-gradient(135deg, #2c1e16, #6b1d1d); color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #d4af37; }
+  .cw-ai-body { height: 250px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; }
+  .ai-bot-msg { background: #fff; border: 1px solid #e5d5b5; border-left: 3px solid #6b1d1d; color: #2c1e16; padding: 9px 12px; border-radius: 12px 12px 12px 2px; align-self: flex-start; max-width: 88%; }
+  .ai-user-msg { background: #6b1d1d; color: #fff; padding: 9px 12px; border-radius: 12px 12px 2px 12px; align-self: flex-end; max-width: 85%; }
+  .cw-ai-chips { display: flex; gap: 6px; padding: 6px 12px; overflow-x: auto; background: #f9f3e6; }
+  .cw-chip { background: #fff; border: 1px solid #d4af37; color: #6b1d1d; border-radius: 15px; padding: 4px 10px; font-size: 0.75rem; white-space: nowrap; cursor: pointer; font-weight: bold; }
+  .cw-ai-foot { display: flex; padding: 8px; background: #fff; border-top: 1px solid #e5d5b5; }
+  .cw-ai-foot input { flex: 1; border: 1.5px solid #d4af37; border-radius: 20px; padding: 7px 13px; outline: none; }
+  .cw-ai-foot button { background: #6b1d1d; color: #ffd700; border: none; border-radius: 50%; width: 36px; height: 36px; margin-left: 6px; cursor: pointer; }
+</style>
+<button id="cw-ai-trigger" onclick="toggleAiBox()">✨ चक्रुपे AI मित्र</button>
 <div id="cw-ai-window">
-  <div class="cw-ai-top"><b style="color:#ffd700">🤖 चक्रुपे परिवार AI</b><span style="cursor:pointer" onclick="document.getElementById('cw-ai-window').style.display='none'">✕</span></div>
-  <div class="cw-ai-body" id="cw-ai-chat"><div class="ai-bot-msg">नमस्कार! 🙏 सदस्याचे नाव, नाते, मोबाईल नंबर किंवा पत्ता विचारा!</div></div>
-  <div class="cw-ai-foot"><input id="cw-ai-inp" placeholder="प्रश्न लिहा..." onkeypress="if(event.key==='Enter')runFamilyAi()"><button onclick="runFamilyAi()">➤</button></div>
+  <div class="cw-ai-top"><div><b style="color:#ffd700;">🤖 चक्रुपे परिवार AI</b><div style="font-size:0.72rem;color:#e6d5b8;">वंशावळ व माहिती सहाय्यक</div></div><span style="cursor:pointer;font-size:1.2rem;" onclick="toggleAiBox()">✕</span></div>
+  <div class="cw-ai-body" id="cw-ai-chat"><div class="ai-bot-msg">नमस्कार! 🙏 मी <b>चक्रुपे वाडा AI</b> आहे. परिवारातील कोणत्याही व्यक्तीबद्दल विचारा (उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i>)!</div></div>
+  <div class="cw-ai-chips">
+    <span class="cw-chip" onclick="askQuick('वाड्याचा पत्ता')">📍 वाड्याचा पत्ता</span>
+    <span class="cw-chip" onclick="askQuick('एकूण शाखा')">🌳 एकूण शाखा</span>
+    <span class="cw-chip" onclick="askQuick('पुढचा कार्यक्रम')">📢 पुढचा कार्यक्रम</span>
+    <span class="cw-chip" onclick="askQuick('मूळ स्थापना')">🏛 इतिहास</span>
+  </div>
+  <div class="cw-ai-foot"><input type="text" id="cw-ai-inp" placeholder="सदस्याचे नाव किंवा प्रश्न लिहा..." onkeypress="if(event.key==='Enter') runFamilyAi()"><button onclick="runFamilyAi()">➤</button></div>
 </div>
 
 <script>
-  try{var s=JSON.parse(localStorage.getItem('cw_custom_profiles')||'{}');if(window.PROFILES)Object.assign(PROFILES,s);}catch(e){}
-  function openDirModal(){document.getElementById('dir-modal').style.display='flex';}
-  function searchDirMember(v){var b=document.getElementById('df-suggest'),q=v.trim().toLowerCase();if(q.length<2||!window.allMembers){b.style.display='none';return;}var m=allMembers.filter(function(x){return x.name&&x.name.toLowerCase().includes(q);});b.innerHTML='';m.slice(0,5).forEach(function(x){var d=document.createElement('div');d.style.cssText='padding:7px 10px;border-bottom:1px solid #eee;cursor:pointer;font-size:.86rem';d.innerText=x.name;d.onclick=function(){document.getElementById('df-name').value=x.name;b.style.display='none';if(PROFILES[x.name]){var p=PROFILES[x.name];document.getElementById('df-phone').value=(p.phone||'').replace(/[^0-9]/g,'').slice(-10);document.getElementById('df-job').value=p.job||'';document.getElementById('df-addr').value=p.bio||'';document.getElementById('df-img').value=p.img||'';}};b.appendChild(d);});b.style.display=m.length?'block':'none';}
-  function saveMemberDirectory(){var n=document.getElementById('df-name').value.trim();if(!n)return alert('नाव टाका!');var ph=document.getElementById('df-phone').value.replace(/[^0-9]/g,''),jb=document.getElementById('df-job').value.trim(),ad=document.getElementById('df-addr').value.trim(),im=document.getElementById('df-img').value.trim();window.PROFILES=window.PROFILES||{};var o=PROFILES[n]||{};PROFILES[n]={img:im||o.img||'',job:jb?(ad?jb+' • '+ad:jb):(o.job||''),bio:ad?'सध्याचे ठिकाण: '+ad:(o.bio||'चक्रुपे परिवार सदस्य'),phone:ph.length===10?'+91'+ph:(o.phone||''),wa:ph.length===10?'91'+ph:(o.wa||''),ig:o.ig||'https://instagram.com',li:o.li||'https://linkedin.com',yt:o.yt||'https://youtube.com',fb:o.fb||'https://facebook.com'};var sv=JSON.parse(localStorage.getItem('cw_custom_profiles')||'{}');sv[n]=PROFILES[n];localStorage.setItem('cw_custom_profiles',JSON.stringify(sv));document.getElementById('dir-status').innerText='✅ सेव्ह झाले!';}
-  function copyProfilesCode(){saveMemberDirectory();navigator.clipboard.writeText('var PROFILES = '+JSON.stringify(PROFILES,null,2)+';');alert('📋 PROFILES कोड कॉपी झाला आहे!');}
-  if(location.search.indexOf('admin=1')>-1)setTimeout(openDirModal,300);
-  var fc=0,ft,fcp=document.querySelector('.f-copy');if(fcp)fcp.onclick=function(){fc++;clearTimeout(ft);if(fc>=3){fc=0;openDirModal();}else ft=setTimeout(function(){fc=0;},1500);};
+  function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
+  function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
+  var lastAiMember = null;
 
-  var lastAiM=null;
-  function runFamilyAi(){var inp=document.getElementById('cw-ai-inp'),q=inp.value.trim();if(!q)return;var c=document.getElementById('cw-ai-chat');c.innerHTML+='<div class="ai-user-msg">'+q+'</div>';inp.value='';var ans='',low=q.toLowerCase();
-    if((low.includes('नाते')||low.includes('आणि')||low.includes('and'))&&window.allMembers){var wds=low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g,' ').trim().split(/\s+/).filter(function(w){return w.length>=2;});var two=[];wds.forEach(function(w){var m=allMembers.find(function(x){return x.name&&x.name.toLowerCase().includes(w)&&two.indexOf(x)===-1;});if(m)two.push(m);});if(two.length>=2){var p1=two[0],p2=two[1],d=p2.gen-p1.gen,r='';if(p1.group===p2.group&&!p1.group.endsWith('-c')&&!p1.group.endsWith('-kids'))r='पती - पत्नी';else if(d===0)r=(p1.group===p2.group)?'सख्खे भावंड':'चुलत भावंड';else if(Math.abs(d)===1){var o=d>0?p1:p2,y=d>0?p2:p1,isP=(o.group+'-c'===y.group)||(o.group+'-kids'===y.group);r=isP?'आई/वडील आणि मुलगा/मुलगी':'काका/काकू/आत्या आणि पुतण्या/पुतणी';}else r='आजोबा/आजी आणि नातू/नात';ans='🤝 <b>'+p1.name+'</b> आणि <b>'+p2.name+'</b> यांचे नाते: <b>'+r+'</b>';}}
-  var lastAiM = null;
   function runFamilyAi() {
-    var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim();
-    if (!q) return;
-    var c = document.getElementById('cw-ai-chat');
-    c.innerHTML += '<div class="ai-user-msg">' + q + '</div>';
-    inp.value = '';
+    var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim(); if (!q) return;
+    var chat = document.getElementById('cw-ai-chat'); chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>'; inp.value = '';
     var ans = '', low = q.toLowerCase();
 
-    if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && window.allMembers) {
-      var wds = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
-      var two = [];
-      wds.forEach(function(w) { var m = allMembers.find(function(x) { return x.name && x.name.toLowerCase().includes(w) && two.indexOf(x) === -1; }); if (m) two.push(m); });
-      if (two.length >= 2) {
-        var p1 = two[0], p2 = two[1], d = p2.gen - p1.gen, r = '';
-        if (p1.group === p2.group && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) r = 'पती - पत्नी';
-        else if (d === 0) r = (p1.group === p2.group) ? 'सख्खे भावंड' : 'चुलत भावंड';
-        else if (Math.abs(d) === 1) {
-          var o = d > 0 ? p1 : p2, y = d > 0 ? p2 : p1, isP = (o.group + '-c' === y.group) || (o.group + '-kids' === y.group);
-          r = isP ? 'आई/वडील आणि मुलगा/मुलगी' : 'काका/काकू/आत्या आणि पुतण्या/पुतणी';
-        } else r = 'आजोबा/आजी आणि नातू/नात';
-        ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते: <b>' + r + '</b>';
+    if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
+      var words = low.replace(/आणि|and|चे|चा|ची|नाते|काय|आहे|\?/g, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
+      var fTwo = [];
+      words.forEach(function(w) { var m = allMembers.find(function(x) { return x.name && x.name.toLowerCase().includes(w) && fTwo.indexOf(x) === -1; }); if (m) fTwo.push(m); });
+      if (fTwo.length >= 2) {
+        var p1 = fTwo[0], p2 = fTwo[1], diff = p2.gen - p1.gen, rel = '';
+        if (p1.group === p2.group && !p1.group.endsWith('-c') && !p1.group.endsWith('-kids')) rel = 'पती - पत्नी (जोडपे)';
+        else if (diff === 0) rel = (p1.group === p2.group) ? 'सख्खे भावंड' : 'चुलत भावंड';
+        else if (Math.abs(diff) === 1) {
+          var o = diff > 0 ? p1 : p2, y = diff > 0 ? p2 : p1, isP = (o.group + '-c' === y.group) || (o.group + '-kids' === y.group);
+          rel = isP ? ((o.g === 'm' ? 'वडील' : 'आई') + ' आणि ' + (y.g === 'm' ? 'मुलगा' : 'मुलगी')) : ((o.g === 'm' ? 'काका / चुलते' : 'काकू / आत्या') + ' आणि ' + (y.g === 'm' ? 'पुतण्या / भाचा' : 'पुतणी / भाची'));
+        } else if (Math.abs(diff) === 2) rel = 'आजोबा/आजी आणि नातू/नात';
+        else rel = Math.abs(diff) + ' पिढ्यांचे अंतर';
+        ans = '🤝 <b>' + p1.name + '</b> आणि <b>' + p2.name + '</b> यांचे नाते:<br><span style="color:#5e0b15;font-weight:bold;">✨ ' + rel + '</span>';
       }
     }
 
-    if (!ans && window.allMembers) {
-      var cn = low.replace(/कोण आहे|कोण|माहिती|सांगा|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|चा|ची|चे|\?/g, '').trim();
-      var t = (cn.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा')) ? allMembers.find(function(m) { return m.name && m.name.toLowerCase().includes(cn); }) : lastAiM;
-      if (t) {
-        lastAiM = t;
-        var pr = (window.PROFILES && PROFILES[t.name]) ? PROFILES[t.name] : null;
+    if (!ans) {
+      var cleanName = low.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|number|सध्या|कोठे|कुठे|आहे|राहतात|शिक्षण|व्यवसाय|काय करतो|करतात|चा|ची|चे|\?/g, '').trim();
+      var target = null;
+      if (typeof allMembers !== 'undefined' && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+        var found = allMembers.filter(function(m) { return m.name && m.name.toLowerCase().includes(cleanName); });
+        if (found.length > 0) { target = found[0]; lastAiMember = target; }
+      } else if (lastAiMember && (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number') || low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location') || low.includes('शिक्षण') || low.includes('व्यवसाय'))) {
+        target = lastAiMember;
+      }
+
+      if (target) {
+        var prof = (typeof PROFILES !== 'undefined' && PROFILES[target.name]) ? PROFILES[target.name] : null;
         if (low.includes('मोबाईल') || low.includes('नंबर') || low.includes('फोन') || low.includes('mobile') || low.includes('number')) {
-          ans = (pr && pr.phone && pr.phone.length > 5) ? ('📞 <b>' + t.name + '</b>: <a href="tel:' + pr.phone + '">' + pr.phone + '</a>') : ('ℹ️ <b>' + t.name + '</b> यांचा नंबर नोंदवलेला नाही.');
-        } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या')) {
-          ans = '📍 <b>' + t.name + '</b>: ' + (pr ? (pr.job + ' • ' + pr.bio) : 'भोइसमुद्रगा, लातूर');
+          ans = (prof && prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) ? ('📞 <b>' + target.name + '</b> यांचा मोबाईल नंबर:<br><a href="tel:' + prof.phone + '" style="color:#1d4ed8;font-weight:bold;">' + prof.phone + '</a>') : ('ℹ️ <b>' + target.name + '</b> यांचा मोबाईल नंबर अद्याप नोंदवलेला नाही.');
+        } else if (low.includes('कोठे') || low.includes('कुठे') || low.includes('सध्या') || low.includes('location')) {
+          ans = '📍 <b>' + target.name + '</b> यांचे कार्यक्षेत्र/ठिकाण:<br>' + (prof ? (prof.job + ' • ' + prof.bio) : 'मु. पो. भोइसमुद्रगा, ता. लातूर');
         } else {
-          ans = '👤 <b>' + t.name + '</b> (' + (t.gen || '') + ' वी पिढी)<br>' + (pr ? ('💼 ' + pr.job + '<br>📝 ' + pr.bio) : 'चक्रुपे परिवार सदस्य');
+          ans = '👤 <b>' + target.name + '</b> (' + (target.gen || '') + ' वी पिढी)<br>';
+          if (prof) {
+            if (prof.job) ans += '💼 <b>पद/शिक्षण:</b> ' + prof.job + '<br>';
+            if (prof.bio) ans += '📝 ' + prof.bio + '<br>';
+            if (prof.phone && prof.phone.length > 5 && !prof.phone.includes('9999999999')) ans += '📞 <b>संपर्क:</b> <a href="tel:' + prof.phone + '">' + prof.phone + '</a>';
+          } else ans += 'चक्रुपे परिवार सदस्य • मु. पो. भोइसमुद्रगा, ता. लातूर.';
         }
       }
     }
 
     if (!ans) {
-      if (low.includes('पत्ता')) ans = '📍 चक्रुपे वाडा, मु. पो. भोइसमुद्रगा, ता. लातूर - ४१३५३१.';
-      else if (low.includes('शाखा')) ans = '🌳 ६ मुख्य शाखा, ५ पिढ्या आणि ७०+ सदस्य.';
-      else if (low.includes('कार्यक्रम') || low.includes('मयंक')) ans = '📢 मयंक चा वाढदिवस: २२ फेब्रुवारी २०२७, सायं. ८:०० वाजता.';
-      else ans = 'कृपया सदस्याचे नाव किंवा प्रश्न विचारा (उदा. <i>"ऋषी कोण आहे?"</i>).';
+      if (low.includes('पत्ता') || low.includes('गाव')) ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
+      else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b>, <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
+      else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
+      else if (low.includes('इतिहास') || low.includes('स्थापना')) ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
+      else ans = 'माफ करा, माहिती सापडली नाही. उदा. <i>"ऋषी कोण आहे?"</i>, <i>"राम आणि ऋषी चे नाते"</i> किंवा <i>"मोबाईल नंबर"</i> विचारा.';
     }
-    setTimeout(function() { c.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>'; c.scrollTop = c.scrollHeight; }, 200);
+    setTimeout(function() { chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>'; chat.scrollTop = chat.scrollHeight; }, 250);
   }
 </script>
 </body>
 </html>
+
+
