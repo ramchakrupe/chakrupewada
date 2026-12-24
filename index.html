@@ -2203,6 +2203,52 @@ if (window.location.hash) {
     padding-top: 14px !important;
   }
 </style>
+<style>
+  /* ====== संपूर्ण वेबसाइटवरील जास्तीची रिकामी जागा काढून अखंड व आटोपशीर लूक देण्यासाठी ====== */
+  section {
+    max-width: 100% !important;
+    width: 97% !important;
+    margin: 14px auto !important;
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  /* प्रत्येक सेक्शनच्या शीर्षकाची (Title) जास्तीची जागा कमी करणे */
+  section .title {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* सर्व आतील ग्रिड्स (यशोगाथा, कार्यक्रम, आशीर्वाद, गॅलरी, व्हिडिओ) पूर्ण रुंदीत पसरवण्यासाठी */
+  .dig-banner-grid,
+  .ach-grid,
+  .bless-grid,
+  .gal-grid,
+  .vid-grid,
+  .timeline,
+  .cw-marquee-wrap,
+  .reel-row {
+    max-width: 100% !important;
+    margin-top: 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* फूटरच्या वरची जास्तीची रिकामी जागा कमी करणे */
+  footer {
+    margin-top: 22px !important;
+    padding-top: 28px !important;
+  }
+
+  /* मोबाईल स्क्रीनवर अधिक सुटसुटीत मांडणी */
+  @media (max-width: 650px) {
+    section {
+      width: 96% !important;
+      margin: 10px auto !important;
+      padding: 16px 10px !important;
+    }
+  }
+</style>
 
 </head>
 <body>
