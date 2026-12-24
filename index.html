@@ -1684,6 +1684,103 @@ if (window.location.hash) {
 
 </style>
   <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+  /* ====== AI-WORLD COMPACT & SLEEK TREE REDESIGN ====== */
+  #tree {
+    padding: 26px 2.5% !important;
+    background: radial-gradient(circle at top, #fffdf9 0%, #f5ebd6 100%) !important;
+    border: 2px solid var(--g) !important;
+  }
+
+  /* १. वरचे मूळ पुरुष (नामदेवराव आणि गोविंदराव) आटोपशीर व आधुनिक कॅप्सूल लूकमध्ये */
+  #root > .card {
+    padding: 8px 16px !important;
+    border-radius: 50px !important;
+    min-width: auto !important;
+    max-width: 92% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-align: left !important;
+    background: linear-gradient(135deg, #2c130e, #5e0b15) !important;
+    color: #fff !important;
+    border: 1.5px solid var(--g) !important;
+    box-shadow: 0 6px 16px rgba(94, 11, 21, 0.25) !important;
+    margin: 2px 4px !important;
+  }
+  #root > .card .av {
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    font-size: 0.95rem !important;
+    background: var(--g) !important;
+    color: #2c130e !important;
+    border: none !important;
+    flex-shrink: 0;
+  }
+  #root > .card .name {
+    color: #ffd54f !important;
+    font-size: 0.92rem !important;
+  }
+  #root > .card .role {
+    color: #f3e8d8 !important;
+    font-size: 0.72rem !important;
+  }
+  #root > .card::after { display: none !important; }
+
+  /* २. ६ मुख्य शाखांना आधुनिक AI Bento-Grid कार्ड्सचा लूक */
+  #root a.card.click {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-align: left !important;
+    width: 31% !important;
+    min-width: 240px !important;
+    max-width: 360px !important;
+    padding: 10px 14px !important;
+    margin: 5px !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #d4af37 !important;
+    border-left: 5px solid var(--m) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #root a.card.click:hover {
+    background: linear-gradient(135deg, #5e0b15, #8a1524) !important;
+    border-color: #ffd54f !important;
+    transform: translateY(-4px) scale(1.02) !important;
+    box-shadow: 0 10px 24px rgba(94, 11, 21, 0.3) !important;
+  }
+  #root a.card.click:hover .name { color: #ffd54f !important; }
+  #root a.card.click .av {
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    font-size: 0.95rem !important;
+    flex-shrink: 0;
+  }
+  #root a.card.click .name {
+    font-size: 0.86rem !important;
+    line-height: 1.3 !important;
+  }
+  #root a.card.click::after {
+    position: static !important;
+    transform: none !important;
+    margin-left: auto !important;
+    background: rgba(212, 175, 55, 0.25) !important;
+    padding: 2px 7px !important;
+  }
+
+  @media(max-width: 820px) {
+    #root a.card.click { width: 47% !important; min-width: 160px !important; padding: 8px 10px !important; }
+  }
+  @media(max-width: 520px) {
+    #root a.card.click { width: 96% !important; max-width: 100% !important; }
+  }
+</style>
+
 </head>
 <body>
 <header>
