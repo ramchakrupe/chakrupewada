@@ -3973,6 +3973,86 @@ document.addEventListener('click', function(event) {
     setTimeout(function() { chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>'; chat.scrollTop = chat.scrollHeight; }, 250);
   }
 </script>
+  <!-- ====== CINEMATIC HERO ZOOM/PAN & AUTO BACKGROUND SLIDESHOW ====== -->
+<style>
+  .hero {
+    position: relative !important;
+    overflow: hidden !important;
+    background: #180507 !important;
+  }
+
+  /* बॅकग्राउंड लेयर ज्यावर Zoom-In आणि Left-to-Right मोशन चालेल */
+  #cw-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    opacity: 1;
+    transition: opacity 1.5s ease-in-out;
+    animation: cwKenBurns 60s ease-in-out infinite alternate;
+  }
+
+  /* गडद शाही छटा जेणेकरून सोनेरी अक्षरे स्पष्ट दिसतील */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(44, 12, 16, 0.35) 0%, rgba(18, 5, 7, 0.86) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* हिरोमधील मजकूर व बटण नेहमी वर राहण्यासाठी */
+  .hero > *:not(#cw-hero-bg) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* हळूवार Zoom-In आणि Left-to-Right पॅन ॲनिमेशन */
+  @keyframes cwKenBurns {
+    0% {
+      transform: scale(1.0) translateX(-1.5%);
+    }
+    50% {
+      transform: scale(1.12) translateX(1.5%);
+    }
+    100% {
+      transform: scale(1.05) translateX(0%);
+    }
+  }
+</style>
+
+<script>
+  (function initHeroSlideshow() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    // येथे तुम्ही आणखी फोटोची नावे जोडू शकता (उदा. 'wada.jpg', 'wadanew.jpg', 'photo3.jpg')
+    var heroImages = ['wada.jpg', 'wadanew.jpg'];
+    var curIdx = 0;
+
+    var bgLayer = document.createElement('div');
+    bgLayer.id = 'cw-hero-bg';
+    bgLayer.style.backgroundImage = "url('" + heroImages[0] + "')";
+    hero.insertBefore(bgLayer, hero.firstChild);
+
+    // दर १ मिनिटाने (60000 ms) फोटो बदलणे (२ मिनिटांसाठी 120000 करा)
+    setInterval(function() {
+      curIdx = (curIdx + 1) % heroImages.length;
+      var nextImg = new Image();
+      nextImg.src = heroImages[curIdx];
+      nextImg.onload = function() {
+        bgLayer.style.opacity = '0.25';
+        setTimeout(function() {
+          bgLayer.style.backgroundImage = "url('" + heroImages[curIdx] + "')";
+          bgLayer.style.opacity = '1';
+        }, 700);
+      };
+    }, 60000);
+  })();
+</script>
+
 </body>
 </html>
 
