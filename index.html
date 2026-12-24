@@ -2770,25 +2770,25 @@ document.addEventListener('click', function(event) {
 
 
 </body>
-  <!-- ====== CHAKRUPE WADA AI ASSISTANT & NEXT-GEN UPGRADE ====== -->
+<!-- ====== CHAKRUPE WADA SMART AI ASSISTANT (RIGHT SIDE) ====== -->
 <style>
-  /* आधुनिक AI चॅटबॉट बटण (डाव्या बाजूला तळाशी जेणेकरून WhatsApp बटणाला धक्का लागणार नाही) */
+  /* उजव्या बाजूला WhatsApp बटणाच्या अगदी अलीकडे (डावीकडे) */
   #cw-ai-trigger {
     position: fixed;
     bottom: 20px;
-    left: 20px;
+    right: 95px;
     z-index: 9998;
     background: linear-gradient(135deg, #2c1e16, #6b1d1d);
     color: #ffd700;
     border: 2px solid #d4af37;
     border-radius: 50px;
     padding: 11px 18px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: bold;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     transition: all 0.3s ease;
     animation: aiGlow 2.5s infinite;
@@ -2801,22 +2801,26 @@ document.addEventListener('click', function(event) {
     50% { box-shadow: 0 0 22px rgba(212, 175, 55, 0.9); }
   }
 
-  /* चॅट विंडो (Glassmorphism लूक) */
+  /* चॅट विंडो उजव्या बाजूला */
   #cw-ai-window {
     display: none;
     position: fixed;
     bottom: 78px;
-    left: 20px;
-    width: 330px;
-    max-width: calc(100vw - 40px);
-    background: rgba(255, 252, 245, 0.96);
+    right: 20px;
+    width: 335px;
+    max-width: calc(100vw - 30px);
+    background: rgba(255, 252, 245, 0.97);
     backdrop-filter: blur(14px);
     border: 2px solid #d4af37;
     border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.38);
     z-index: 9999;
     overflow: hidden;
     text-align: left;
+  }
+  @media(max-width: 650px) {
+    #cw-ai-trigger { bottom: 14px; right: 82px; padding: 9px 14px; font-size: 0.82rem; }
+    #cw-ai-window { right: 15px; bottom: 68px; }
   }
   .cw-ai-top {
     background: linear-gradient(135deg, #2c1e16, #6b1d1d);
@@ -2913,7 +2917,7 @@ document.addEventListener('click', function(event) {
     <span style="cursor:pointer;font-size:1.2rem;" onclick="toggleAiBox()">✕</span>
   </div>
   <div class="cw-ai-body" id="cw-ai-chat">
-    <div class="ai-bot-msg">नमस्कार! 🙏 मी <b>चक्रुपे वाडा AI</b> आहे. परिवारातील कोणत्याही व्यक्तीचे नाव टाका किंवा खालील प्रश्न निवडा!</div>
+    <div class="ai-bot-msg">नमस्कार! 🙏 मी <b>चक्रुपे वाडा AI</b> आहे. परिवारातील कोणत्याही व्यक्तीबद्दल विचारा (उदा. <i>"राम कोण आहे?"</i>) किंवा खालील बटण निवडा!</div>
   </div>
   <div class="cw-ai-chips">
     <span class="cw-chip" onclick="askQuick('वाड्याचा पत्ता')">📍 वाड्याचा पत्ता</span>
@@ -2950,42 +2954,60 @@ document.addEventListener('click', function(event) {
     var ans = '';
     var low = q.toLowerCase();
 
-    // १. थेट तुमच्या allMembers डेटाबेसमधून सदस्य शोधणे
-    if (typeof allMembers !== 'undefined' && Array.isArray(allMembers)) {
-      var found = allMembers.filter(function(m) {
-        return m.name && m.name.toLowerCase().includes(low) && low.length >= 2;
+    // वाक्यातील जास्तीचे प्रश्नार्थी शब्द काढून मुख्य नाव शोधणे
+    var cleanName = low
+      .replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|विषयी|चा|ची|चे|\?/g, '')
+      .trim();
+
+    // १. प्रथम तुमच्या allMembers डेटाबेसमध्ये शोधणे
+    var matches = [];
+    if (typeof allMembers !== 'undefined' && Array.isArray(allMembers) && cleanName.length >= 2) {
+      matches = allMembers.filter(function(m) {
+        return m.name && m.name.toLowerCase().includes(cleanName);
       });
-      if (found.length > 0 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
-        ans = '🔍 मला वंशावळीत <b>' + found.length + '</b> नोंद सापडली:<br>';
-        found.slice(0, 4).forEach(function(m) {
-          ans += '• <b>' + m.name + '</b> (' + (m.gen || '') + ' वी पिढी)<br>';
-        });
-      }
     }
 
-    // २. सामान्य प्रश्नांची उत्तरे
-    if (!ans) {
-      if (low.includes('पत्ता') || low.includes('कुठे') || low.includes('गाव')) {
-        ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
-      } else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) {
-        ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b> (दगडूजी, नागोराव, बाबुराव, व्यंकटराव, शिवराम आणि मधुकर), <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
-      } else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) {
-        ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
-      } else if (low.includes('इतिहास') || low.includes('स्थापना') || low.includes('नामदेवराव')) {
-        ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
-      } else if (low.includes('संपर्क') || low.includes('फोन')) {
-        ans = '📞 अधिक माहितीसाठी <b>+91 9359912280</b> या क्रमांकावर संपर्क साधा.';
-      } else {
-        ans = 'माफ करा, याबद्दल माहिती सापडली नाही. कृपया सदस्याचे फक्त पहिले नाव टाईप करा (उदा. <i>राम</i>, <i>प्रवीण</i>) किंवा वरील बटणे वापरा.';
-      }
+    // २. जर allMembers मध्ये न सापडल्यास, थेट वेबपेजवरील वंशावळ कार्ड्समधून (.card) शोधणे
+    if (matches.length === 0 && cleanName.length >= 2 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+      var cards = document.querySelectorAll('.card');
+      cards.forEach(function(c) {
+        var nEl = c.querySelector('.name');
+        var rEl = c.querySelector('.role');
+        if (nEl && nEl.innerText.toLowerCase().includes(cleanName)) {
+          matches.push({
+            name: nEl.innerText.trim(),
+            role: rEl ? rEl.innerText.trim() : ''
+          });
+        }
+      });
+    }
+
+    if (matches.length > 0 && !low.includes('पत्ता') && !low.includes('शाखा') && !low.includes('कार्यक्रम')) {
+      ans = '🔍 मला चक्रुपे परिवारात <b>' + matches.length + '</b> नोंद सापडली:<br>';
+      matches.slice(0, 4).forEach(function(m) {
+        var extra = m.gen ? ' (' + m.gen + ' वी पिढी)' : (m.role ? ' - ' + m.role : '');
+        ans += '• <b>' + m.name + '</b>' + extra + '<br>';
+      });
+    } else if (low.includes('पत्ता') || low.includes('कुठे') || low.includes('गाव')) {
+      ans = '📍 <b>चक्रुपे वाडा</b>, मु. पो. भोइसमुद्रगा, ता. लातूर, जि. लातूर, महाराष्ट्र - ४१३५३१.';
+    } else if (low.includes('शाखा') || low.includes('किती') || low.includes('पिढ्या')) {
+      ans = '🌳 चक्रुपे परिवाराच्या <b>६ मुख्य शाखा</b> (दगडूजी, नागोराव, बाबुराव, व्यंकटराव, शिवराम आणि मधुकर), <b>५ पिढ्यांचा वारसा</b> आणि <b>७०+ सदस्य</b> आहेत.';
+    } else if (low.includes('कार्यक्रम') || low.includes('वाढदिवस') || low.includes('मयंक')) {
+      ans = '📢 <b>मयंक चा वाढदिवस</b>: २२ फेब्रुवारी २०२७, सायंकाळी ०८:०० वाजता, चक्रुपे वाडा येथे आयोजित केला आहे.';
+    } else if (low.includes('इतिहास') || low.includes('स्थापना') || low.includes('नामदेवराव')) {
+      ans = '🏛 मु. पो. भोइसमुद्रगा येथे <b>कै. नामदेवराव चक्रुपे</b> आणि <b>कै. गोविंदराव चक्रुपे</b> यांनी चक्रुपे वाड्याची उभारणी केली.';
+    } else if (low.includes('संपर्क') || low.includes('फोन')) {
+      ans = '📞 अधिक माहितीसाठी <b>+91 9359912280</b> या क्रमांकावर संपर्क साधा.';
+    } else {
+      ans = 'माफ करा, याबद्दल माहिती सापडली नाही. कृपया सदस्याचे नाव टाईप करा (उदा. <i>राम</i>, <i>सुहास</i>) किंवा खालील बटणे वापरा.';
     }
 
     setTimeout(function() {
       chat.innerHTML += '<div class="ai-bot-msg">' + ans + '</div>';
       chat.scrollTop = chat.scrollHeight;
-    }, 300);
+    }, 250);
   }
 </script>
-<!-- ====== END AI ASSISTANT ====== -->
+<!-- ====== END SMART AI ASSISTANT ====== -->
 
 </html>
