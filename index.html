@@ -4029,34 +4029,81 @@ document.addEventListener('click', function(event) {
 </style>
 
 <script>
+  <style>
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(28, 10, 14, 0.72);
+    color: #ffd54f;
+    border: 2px solid #f5b82e;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55);
+    transition: all 0.25s ease;
+  }
+  .hero-arrow:hover {
+    background: #5e0b15;
+    transform: translateY(-50%) scale(1.1);
+  }
+  .hero-prev { left: 16px; }
+  .hero-next { right: 16px; }
+  @media(max-width: 650px) {
+    .hero-arrow { width: 36px; height: 36px; font-size: 1.3rem; }
+    .hero-prev { left: 8px; }
+    .hero-next { right: 8px; }
+  }
+</style>
+
+<script>
   (function initHeroSlideshow() {
     var hero = document.querySelector('.hero');
     if (!hero) return;
 
-    // येथे तुम्ही आणखी फोटोची नावे जोडू शकता (उदा. 'wada.jpg', 'wadanew.jpg', 'photo3.jpg')
-    var heroImages = ['wada.jpg', 'wadanew.jpg', 'chakulagn.jpg', 'chakulagn1.jpg', 'chakulagn3.jpg', 'rutulagn3.jpg','rutulagn2.jpg','rutulagn1.jpg','chakulagn4.jpg'];
+    var heroImages = ['wada.jpg', 'wadanew.jpg', 'chakulagn.jpg', 'chakulagn1.jpg', 'chakulagn3.jpg', 'chakulagn4.jpg'];
     var curIdx = 0;
 
-    var bgLayer = document.createElement('div');
+    var bgLayer = document.getElementById('cw-hero-bg') || document.createElement('div');
     bgLayer.id = 'cw-hero-bg';
     bgLayer.style.backgroundImage = "url('" + heroImages[0] + "')";
-    hero.insertBefore(bgLayer, hero.firstChild);
+    if (!bgLayer.parentNode) hero.insertBefore(bgLayer, hero.firstChild);
 
-    // दर १ मिनिटाने (5000 ms) फोटो बदलणे (२ मिनिटांसाठी 120000 करा)
-    setInterval(function() {
-      curIdx = (curIdx + 1) % heroImages.length;
-      var nextImg = new Image();
-      nextImg.src = heroImages[curIdx];
-      nextImg.onload = function() {
-        bgLayer.style.opacity = '0.25';
-        setTimeout(function() {
-          bgLayer.style.backgroundImage = "url('" + heroImages[curIdx] + "')";
-          bgLayer.style.opacity = '1';
-        }, 400);
-      };
-    }, 5000);
+    function showHeroSlide(newIdx) {
+      curIdx = (newIdx + heroImages.length) % heroImages.length;
+      bgLayer.style.opacity = '0.2';
+      setTimeout(function() {
+        bgLayer.style.backgroundImage = "url('" + heroImages[curIdx] + "')";
+        bgLayer.style.opacity = '1';
+      }, 250);
+    }
+
+    // डावे आणि उजवे अ‍ॅरो बटणे जोडणे
+    var prevBtn = document.createElement('button');
+    prevBtn.className = 'hero-arrow hero-prev';
+    prevBtn.innerHTML = '‹';
+    prevBtn.onclick = function() { showHeroSlide(curIdx - 1); };
+
+    var nextBtn = document.createElement('button');
+    nextBtn.className = 'hero-arrow hero-next';
+    nextBtn.innerHTML = '›';
+    nextBtn.onclick = function() { showHeroSlide(curIdx + 1); };
+
+    hero.appendChild(prevBtn);
+    hero.appendChild(nextBtn);
+
+    // दर ५ सेकंदांनी आपोआप बदलणे
+    setInterval(function() { showHeroSlide(curIdx + 1); }, 5000);
   })();
 </script>
+
 <!-- ====== SMART 10-DAY EVENT POPUP CONTROLLER ====== -->
 <script>
   (function controlEventPopup() {
