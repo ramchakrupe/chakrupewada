@@ -2893,11 +2893,69 @@ document.addEventListener('click', function(event) {
     var inp = document.getElementById('cw-ai-inp'), q = inp.value.trim(); if (!q) return;
     var chat = document.getElementById('cw-ai-chat'); chat.innerHTML += '<div class="ai-user-msg">' + q + '</div>'; inp.value = '';
     var ans = '', low = q.toLowerCase();
-        if (low === 'admin 2280' || low === 'राम 2280') {
-      toggleAiBox();
+      // ====== SECURE MASKED ADMIN LOGIN (FOR RAM ONLY) ======
+  var ADMIN_PIN = "2280";
+
+  function showAdminFormDirectly() {
+    sessionStorage.setItem('cw_ram_unlocked', 'yes');
+    var btn = document.getElementById('dir-admin-btn');
+    if (btn) btn.style.display = 'block';
+    openDirModal();
+  }
+
+  function openMaskedPinBox() {
+    if (sessionStorage.getItem('cw_ram_unlocked') === 'yes') {
       showAdminFormDirectly();
       return;
     }
+    if (document.getElementById('ram-pin-box')) return;
+
+    var box = document.createElement('div');
+    box.id = 'ram-pin-box';
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(15,8,4,0.88);backdrop-filter:blur(6px);z-index:10010;display:flex;justify-content:center;align-items:center;padding:20px;';
+    box.innerHTML = '<div style="background:#fffdf9;border:2.5px solid #f5b82e;border-top:7px solid #5e0b15;border-radius:20px;padding:24px;max-width:320px;width:100%;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.6);">' +
+      '<h3 style="font-family:Rozha One,serif;color:#5e0b15;font-size:1.5rem;margin-bottom:6px;">🔐 राम Admin प्रवेश</h3>' +
+      '<p style="font-size:0.8rem;color:#666;margin-bottom:14px;">कृपया गुपित PIN टाका</p>' +
+      '<input type="password" inputmode="numeric" maxlength="6" id="ram-pin-inp" placeholder="••••" onkeypress="if(event.key===\'Enter\')verifyRamPin()" style="width:100%;padding:10px;border:1.5px solid #d4af37;border-radius:12px;text-align:center;font-size:1.4rem;letter-spacing:6px;margin-bottom:14px;outline:none;">' +
+      '<div style="display:flex;gap:10px;justify-content:center;">' +
+      '<button onclick="verifyRamPin()" style="flex:1;background:linear-gradient(135deg,#9b111e,#5e0b15);color:#ffd54f;border:1.5px solid #f5b82e;padding:10px;border-radius:22px;font-weight:bold;cursor:pointer;">उघडा</button>' +
+      '<button onclick="document.getElementById(\'ram-pin-box\').remove()" style="background:#e5e5e5;color:#333;border:none;padding:10px 16px;border-radius:22px;font-weight:bold;cursor:pointer;">बंद</button>' +
+      '</div></div>';
+    document.body.appendChild(box);
+    setTimeout(function() { document.getElementById('ram-pin-inp').focus(); }, 100);
+  }
+
+  function verifyRamPin() {
+    var val = document.getElementById('ram-pin-inp').value;
+    if (val === ADMIN_PIN) {
+      document.getElementById('ram-pin-box').remove();
+      showAdminFormDirectly();
+    } else {
+      alert('❌ चुकीचा PIN!');
+      document.getElementById('ram-pin-inp').value = '';
+    }
+  }
+
+  // मार्ग १: लिंकमध्ये ?admin=1 असल्यास (chakrupewada.in/?admin=1)
+  if (window.location.search.indexOf('admin=1') !== -1) {
+    setTimeout(openMaskedPinBox, 400);
+  }
+
+  // मार्ग २: फूटरमधील कॉपीराईट ओळीवर (© २०२६...) ३ वेळा टॅप केल्यास
+  var fClicks = 0, fTimer, fCopy = document.querySelector('.f-copy');
+  if (fCopy) {
+    fCopy.addEventListener('click', function() {
+      fClicks++;
+      clearTimeout(fTimer);
+      if (fClicks >= 3) {
+        fClicks = 0;
+        openMaskedPinBox();
+      } else {
+        fTimer = setTimeout(function() { fClicks = 0; }, 1500);
+      }
+    });
+  }
+
 
 
     if ((low.includes('नाते') || low.includes('आणि') || low.includes('and')) && typeof allMembers !== 'undefined') {
