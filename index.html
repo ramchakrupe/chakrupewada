@@ -3410,6 +3410,219 @@ if (window.location.hash) {
   });
 </script>
 
+<!-- ====== INTERACTIVE INDIA MAP WITH FAMILY LOCATION PINS ====== -->
+<link rel="stylesheet" href="https://unpkg.com" />
+<script src="https://unpkg.com"></script>
+
+<style>
+  #cw-india-map {
+    width: 100%;
+    height: 420px;
+    border-radius: 14px;
+    border: 2px solid #d4a373;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    z-index: 1;
+  }
+  @media(max-width: 600px) {
+    #cw-india-map { height: 340px; }
+  }
+  .cw-map-pin {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cw-pin-pulse {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(185, 28, 28, 0.4);
+    animation: cwPinWave 1.8s infinite;
+  }
+  .cw-pin-core {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #5e0b15;
+    border: 2.5px solid #ffd54f;
+    color: #ffd54f;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  }
+  @keyframes cwPinWave {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  .cw-city-pill {
+    background: #fff;
+    border: 1.5px solid #5e0b15;
+    color: #5e0b15;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cw-city-pill:hover {
+    background: #5e0b15;
+    color: #ffd54f;
+    border-color: #f5b82e;
+  }
+</style>
+
+<section id="city-hubs" style="margin: 24px auto; max-width: 1100px; background: linear-gradient(135deg, #fffdf7, #fdf6e9); border: 2px solid #f5b82e; border-radius: 18px; padding: 22px 16px; box-shadow: 0 10px 28px rgba(94, 11, 21, 0.12);">
+  <h2 class="title" style="margin-bottom: 6px;">📍 चक्रुपे परिवार : भारतभर वास्तव्य नकाशा</h2>
+  <p style="text-align: center; color: #5c3a21; font-size: 0.92rem; margin-bottom: 14px;">नकाशावरील लाल-सोनेरी लोकेशन पिन (📍) किंवा शहराच्या नावावर क्लिक करून तेथील परिवार सदस्य पहा</p>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px;">
+    <button class="cw-city-pill" onclick="focusCityPin('भोइसमुद्रगा')">🏛️ भोइसमुद्रगा (मूळ वाडा)</button>
+    <button class="cw-city-pill" onclick="focusCityPin('लातूर')">🏙️ लातूर</button>
+    <button class="cw-city-pill" onclick="focusCityPin('पुणे')">💻 पुणे</button>
+    <button class="cw-city-pill" onclick="focusCityPin('बंगळुरू')">🚀 बंगळुरू</button>
+    <button class="cw-city-pill" onclick="focusCityPin('मुंबई')">🌊 मुंबई</button>
+    <button class="cw-city-pill" onclick="resetIndiaMap()">🇮🇳 संपूर्ण भारत पहा</button>
+  </div>
+
+  <div id="cw-india-map"></div>
+  <div id="cw-city-result" style="display:none; margin-top: 16px; background: #fff; border: 2px solid #f5b82e; border-radius: 14px; padding: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);"></div>
+</section>
+
+<script>
+  var CW_MAP_OBJ = null;
+  var CW_PIN_MARKERS = {};
+
+  var CW_LOCATIONS = [
+    { city: 'भोइसमुद्रगा', title: '🏛️ भोइसमुद्रगा (ता. लातूर)', tag: 'मूळ ऐतिहासिक चक्रुपे वाडा', lat: 18.3150, lng: 76.6250, keywords: ['भोइसमुद्रगा'] },
+    { city: 'लातूर', title: '🏙️ लातूर शहर', tag: 'वैद्यकीय, प्रशासकीय व व्यवसाय केंद्र', lat: 18.4088, lng: 76.5604, keywords: ['लातूर', 'लातुर'] },
+    { city: 'पुणे', title: '💻 पुणे शहर', tag: 'IT, अभियांत्रिकी व कॉर्पोरेट हब', lat: 18.5204, lng: 73.8567, keywords: ['पुणे', 'हडपसर'] },
+    { city: 'बंगळुरू', title: '🚀 बंगळुरू (कर्नाटक)', tag: 'आयटी व सॉफ्टवेअर क्षेत्र', lat: 12.9716, lng: 77.5946, keywords: ['बंगळुरू', 'बंगलोर'] },
+    { city: 'मुंबई', title: '🌊 मुंबई शहर', tag: 'आर्थिक व व्यावसायिक केंद्र', lat: 19.0760, lng: 72.8777, keywords: ['मुंबई', 'ठाणे'] }
+  ];
+
+  function getMembersForCity(loc) {
+    var list = new Array();
+    if (typeof PROFILES !== 'undefined') {
+      Object.keys(PROFILES).forEach(function(name) {
+        var p = PROFILES[name];
+        var text = ((p.job || '') + ' ' + (p.bio || '')).toLowerCase();
+        var matched = loc.keywords.some(function(k) { return text.indexOf(k.toLowerCase()) !== -1; });
+        if (matched) {
+          list.push({ name: name, img: p.img || '', job: p.job || 'चक्रुपे परिवार सदस्य', phone: p.phone || '' });
+        }
+      });
+    }
+    return list;
+  }
+
+  function renderCityDetails(loc) {
+    var resBox = document.getElementById('cw-city-result');
+    if (!resBox) return;
+
+    var members = getMembersForCity(loc);
+    var html =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1.5px solid #f3e5c8; padding-bottom:10px; margin-bottom:12px;">' +
+        '<div>' +
+          '<h3 style="color:#5e0b15; margin:0; font-size:1.15rem;">' + loc.title + ' — <span style="color:#b45309;">' + members.length + ' सदस्य</span></h3>' +
+          '<span style="font-size:0.82rem; color:#6b4423;">' + loc.tag + '</span>' +
+        '</div>' +
+        '<button onclick="document.getElementById(\'cw-city-result\').style.display=\'none\'" style="background:#5e0b15; color:#ffd54f; border:none; border-radius:20px; padding:5px 12px; cursor:pointer; font-size:0.82rem; font-weight:bold;">✕ बंद करा</button>' +
+      '</div>';
+
+    if (members.length === 0) {
+      html += '<p style="color:#666; font-size:0.9rem; margin:0;">या शहरातील सदस्यांची माहिती Admin फॉर्ममधून अद्ययावत केली जात आहे.</p>';
+    } else {
+      html += '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px;">' +
+        members.map(function(m) {
+          var initChar = m.name.replace('स्व.', '').trim().charAt(0);
+          var av = m.img
+            ? '<img src="' + m.img + '" alt="' + m.name + '" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #f5b82e;" onerror="this.style.display=\'none\'">'
+            : '<div style="width:48px;height:48px;border-radius:50%;background:#5e0b15;color:#ffd54f;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.1rem;border:2px solid #f5b82e;">' + initChar + '</div>';
+          var callBtn = (m.phone && m.phone.length >= 10)
+            ? '<a href="tel:' + m.phone + '" style="background:#16a34a;color:#fff;padding:4px 10px;border-radius:15px;font-size:0.78rem;text-decoration:none;font-weight:bold;">📞 कॉल</a>'
+            : '';
+
+          return '<div style="background:#fffaf0; border:1.5px solid #e5d5b5; border-left:4px solid #5e0b15; border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px;">' +
+            av +
+            '<div style="flex:1; min-width:0;">' +
+              '<div style="font-weight:bold; color:#3d0c02; font-size:0.95rem;">' + m.name + '</div>' +
+              '<div style="color:#7c2d12; font-size:0.8rem; margin-top:2px;">' + m.job + '</div>' +
+            '</div>' +
+            callBtn +
+          '</div>';
+        }).join('') +
+      '</div>';
+    }
+
+    resBox.innerHTML = html;
+    resBox.style.display = 'block';
+  }
+
+  function focusCityPin(cityName) {
+    var loc = CW_LOCATIONS.find(function(l) { return l.city === cityName; });
+    if (!loc) return;
+    if (CW_MAP_OBJ && CW_PIN_MARKERS[cityName]) {
+      CW_MAP_OBJ.setView([loc.lat, loc.lng], 8, { animate: true });
+      CW_PIN_MARKERS[cityName].openPopup();
+    }
+    renderCityDetails(loc);
+  }
+
+  function resetIndiaMap() {
+    if (CW_MAP_OBJ) {
+      CW_MAP_OBJ.closePopup();
+      CW_MAP_OBJ.setView([20.5937, 78.9629], 5, { animate: true });
+    }
+    var resBox = document.getElementById('cw-city-result');
+    if (resBox) resBox.style.display = 'none';
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    var mapEl = document.getElementById('cw-india-map');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    CW_MAP_OBJ = L.map('cw-india-map', {
+      center: [20.5937, 78.9629],
+      zoom: 5,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap | chakrupewada.in',
+      maxZoom: 18
+    }).addTo(CW_MAP_OBJ);
+
+    var customPinIcon = L.divIcon({
+      className: '',
+      html: '<div class="cw-map-pin"><span class="cw-pin-pulse"></span><span class="cw-pin-core">📍</span></div>',
+      iconSize:,
+      iconAnchor:,
+      popupAnchor: [0, -14]
+    });
+
+    CW_LOCATIONS.forEach(function(loc) {
+      var count = getMembersForCity(loc).length;
+      var marker = L.marker([loc.lat, loc.lng], { icon: customPinIcon }).addTo(CW_MAP_OBJ);
+      marker.bindPopup(
+        '<div style="text-align:center;">' +
+          '<b style="color:#5e0b15; font-size:0.95rem;">' + loc.title + '</b><br>' +
+          '<span style="font-size:0.8rem; color:#555;">' + loc.tag + '</span><br>' +
+          '<span style="display:inline-block; margin-top:5px; background:#fff3cd; color:#7c2d12; padding:2px 8px; border-radius:10px; font-weight:bold; font-size:0.8rem;">👥 ' + count + ' सदस्य नोंदणीकृत</span>' +
+        '</div>'
+      );
+      marker.on('click', function() { renderCityDetails(loc); });
+      CW_PIN_MARKERS[loc.city] = marker;
+    });
+  });
+</script>
 
             
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
