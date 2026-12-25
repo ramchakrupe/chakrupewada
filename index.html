@@ -5221,10 +5221,9 @@ document.addEventListener('click', function(event) {
     document.addEventListener('click', function() { setTimeout(patchChat, 120); });
   })();
 </script>
-<!-- ====== BILINGUAL (ENGLISH + MARATHI) AI CHATBOT RELATION & PROFILE ENGINE ====== -->
+<!-- ====== SUPER-SMART AI CHATBOT (PART 1 of 3) ====== -->
 <script>
-  (function fixBilingualAiChat() {
-    // इंग्लिश नावांचे मराठी रूपांतर (तुम्ही अजून नावे यात सहज वाढवू शकता)
+  window.CW_AI_ENGINE = (function() {
     var ENG_TO_MAR = {
       'ram': 'राम', 'rushi': 'ऋषी', 'rushikesh': 'ऋषी', 'shweta': 'श्वेता',
       'datta': 'दत्ता', 'dattatray': 'दत्ता', 'nitin': 'नितीन', 'pravin': 'प्रविण',
@@ -5237,17 +5236,171 @@ document.addEventListener('click', function(event) {
       'baburao': 'बाबुराव', 'vyankatrao': 'व्यंकटराव', 'shivram': 'शिवराम',
       'govindrao': 'गोविंदराव', 'rutuja': 'ऋतुजा', 'nikhil': 'निखिल',
       'ganesh': 'गणेश', 'mahesh': 'महेश', 'yogesh': 'योगेश', 'akash': 'आकाश',
-      'rohit': 'रोहित', 'rahul': 'राहुल', 'sachin': 'सचिन', 'amol': 'अमोल',
-      'sagar': 'सागर', 'vaibhav': 'वैभव', 'prasad': 'प्रसाद', 'omkar': 'ओंकार',
-      'aditya': 'आदित्य', 'atharva': 'अथर्व', 'aarav': 'आरव', 'vedant': 'वेदांत'
+      'rohit': 'रोहित', 'rahul': 'राहुल', 'sachin': 'सचिन', 'amol': 'अमोल'
     };
 
-    function toMarathiWord(word) {
-      var cleanW = word.toLowerCase().replace(/[?.,!'"]/g, '').trim();
-      return ENG_TO_MAR[cleanW] || word.replace(/[?.,!'"]/g, '').trim();
+    function toMarathi(word) {
+      var w = word.toLowerCase().replace(/[?.,!'"]/g, '').trim();
+      return ENG_TO_MAR[w] || word.replace(/[?.,!'"]/g, '').trim();
     }
 
-    function patchChat() {
+    function parseTree() {
+      var branches = [
+        { id: 'dagduji', title: 'स्व. दगडूजी गोविंदराव चक्रुपे' },
+        { id: 'nagorao', title: 'स्व. नागोराव गोविंदराव चक्रुपे' },
+        { id: 'baburao', title: 'स्व. बाबुराव गोविंदराव चक्रुपे' },
+        { id: 'vyankatrao', title: 'व्यंकटराव गोविंदराव चक्रुपे' },
+        { id: 'shivram', title: 'शिवराम गोविंदराव चक्रुपे' },
+        { id: 'madhukar', title: 'स्व. मधुकर गोविंदराव चक्रुपे' }
+      ];
+      var all = [];
+
+      branches.forEach(function(b) {
+        var sec = document.getElementById(b.id);
+        if (!sec) return;
+        var branchHead = b.title.replace(/^स्व\.\s*/, '').trim();
+
+        sec.querySelectorAll('.sub').forEach(function(sub) {
+          var subHeadEl = sub.querySelector('h4, .sub-head .name, > .row .name');
+          var subHeadName = subHeadEl ? subHeadEl.innerText.replace(/^[०-९0-9]+\.\s*/, '').replace(/\s*परिवार.*/, '').trim() : '';
+          var unitMembers = [];
+
+          sub.querySelectorAll('.card').forEach(function(c) {
+            var nEl = c.querySelector('.name');
+            if (!nEl) return;
+            var full = nEl.innerText.replace(/\s+/g, ' ').trim();
+            var clean = full.replace(/^[०-९0-9]+\.\s*/, '').replace(/^स्व\.\s*/, '').trim();
+            var first = clean.split(/[\s(]+/)[0];
+            var isGen5 = !!c.closest('.sub-sub');
+            var isFemale = c.classList.contains('f') || clean.indexOf('(कन्या)') !== -1 || clean.indexOf('सौ.') !== -1;
+            var pInfo = (typeof PROFILES !== 'undefined' && (PROFILES[full] || PROFILES[clean])) || {};
+
+            var obj = {
+              full: full, clean: clean, first: first,
+              branchId: b.id, branchTitle: b.title,
+              gen: isGen5 ? 5 : 4, isFemale: isFemale,
+              father: isGen5 ? subHeadName : branchHead,
+              children: [], siblings: [],
+              job: pInfo.job || '', bio: pInfo.bio || '', bday: pInfo.bday || '',
+              phone: (pInfo.phone && pInfo.phone.length >= 10) ? pInfo.phone : ''
+            };
+            unitMembers.push(obj);
+            all.push(obj);
+          });
+
+          var gen4Males = unitMembers.filter(function(m) { return m.gen === 4 && !m.isFemale; });
+          var gen5Kids = unitMembers.filter(function(m) { return m.gen === 5; });
+          gen4Males.forEach(function(p) { p.children = gen5Kids.map(function(k) { return k.clean; }); });
+          gen5Kids.forEach(function(k) {
+            if (gen4Males.length > 0) k.father = gen4Males[0].clean;
+            k.siblings = gen5Kids.filter(function(o) { return o.clean !== k.clean; });
+          });
+        });
+
+        var mainP = (typeof PROFILES !== 'undefined' && PROFILES[b.title]) || {};
+        all.push({
+          full: b.title, clean: branchHead, first: branchHead.split(/\s+/)[0],
+          branchId: b.id, branchTitle: b.title, gen: 3, isFemale: false,
+          father: 'कै. गोविंदराव नामदेवराव चक्रुपे', children: [], siblings: [],
+          job: mainP.job || 'ज्येष्ठ आधारस्तंभ', bio: mainP.bio || '',
+          bday: mainP.bday || '', phone: (mainP.phone && mainP.phone.length >= 10) ? mainP.phone : ''
+        });
+      });
+      return all;
+    }
+
+    function findPerson(rawWord, all) {
+      var w = toMarathi(rawWord);
+      if (w.length < 2) return null;
+      var exact = all.find(function(x) { return x.clean === w || x.full === w; });
+      if (exact) return exact;
+      var matches = all.filter(function(x) { return x.first === w; });
+      if (matches.length > 0) {
+        return matches.find(function(x) { return x.clean.indexOf('चक्रुपे') !== -1; }) || matches[0];
+      }
+      return null;
+    }
+
+    return { parseTree: parseTree, findPerson: findPerson };
+  })();
+</script>
+<!-- ====== SUPER-SMART AI CHATBOT (PART 2 of 3) ====== -->
+<script>
+  window.CW_AI_ANSWER = function(q) {
+    if (!window.CW_AI_ENGINE) return null;
+    var ql = q.toLowerCase();
+    var all = window.CW_AI_ENGINE.parseTree();
+    var findPerson = window.CW_AI_ENGINE.findPerson;
+
+    // १. दोन व्यक्तींमधील नाते
+    var sep = q.match(/\s+(आणि|and|&|with)\s+/i);
+    if (sep) {
+      var pts = q.split(sep[0]);
+      var w1 = pts[0].trim().split(/\s+/);
+      var w2 = pts[1].replace(/चे|चा|ची|नाते|नात|relation|between|\?/gi, '').trim().split(/\s+/);
+      var p1 = null, p2 = null;
+      for (var i = w1.length - 1; i >= 0; i--) { p1 = findPerson(w1[i], all); if (p1) break; }
+      for (var j = 0; j < w2.length; j++) { p2 = findPerson(w2[j], all); if (p2) break; }
+
+      if (p1 && p2) {
+        var rel = '';
+        if (p1.clean === p2.clean) rel = 'दोन्ही एकच व्यक्ती आहेत.';
+        else if (p1.father === p2.clean) rel = '<b>' + p2.clean + '</b> हे <b>' + p1.clean + '</b> यांचे <b>वडील (पप्पा)</b> आहेत.';
+        else if (p2.father === p1.clean) rel = '<b>' + p1.clean + '</b> हे <b>' + p2.clean + '</b> यांचे <b>वडील (पप्पा)</b> आहेत.';
+        else if (p1.branchId === p2.branchId && p1.gen === p2.gen) rel = 'एकाच शाखेतील <b>भाऊ / बहीण</b>';
+        else if (p1.gen === p2.gen) rel = '<b>चुलत भाऊ / चुलत बहीण</b> (एकाच पिढीतील)';
+        else if (p1.gen < p2.gen) rel = '<b>काका / चुलते / आत्या आणि पुतण्या / पुतणी</b>';
+        else rel = '<b>पुतण्या / पुतणी आणि काका / चुलते / आत्या</b>';
+
+        return '🤝 <b>' + p1.clean + '</b> आणि <b>' + p2.clean + '</b> यांचे नाते:<br>✨ ' + rel +
+               '<br><span style="font-size:0.8rem;color:#6b4423;">🌳 शाखा: ' + p1.branchTitle + ' ↔ ' + p2.branchTitle + '</span>';
+      }
+    }
+
+    // २. एका व्यक्तीची माहिती (मोबाईल, शहर, नोकरी, वडील, मुले, बहीण)
+    var words = q.replace(/[?.,!]/g, '').split(/\s+/);
+    var person = null;
+    for (var k = 0; k < words.length; k++) { person = findPerson(words[k], all); if (person) break; }
+    if (!person) return null;
+
+    if (/(mobile|phone|number|contact|call|मोबाईल|फोन|नंबर|संपर्क)/i.test(ql)) {
+      return person.phone
+        ? '📞 <b>' + person.clean + '</b> यांचा मोबाईल नंबर:<br>👉 <a href="tel:' + person.phone + '" style="font-weight:bold;color:#15803d;">' + person.phone + '</a>'
+        : '📞 <b>' + person.clean + '</b> यांचा मोबाईल नंबर सार्वजनिक डिरेक्टरीमध्ये नोंदवलेला नाही. अधिक माहितीसाठी +91 9359912280 वर संपर्क साधा.';
+    }
+    if (/(city|where|address|location|live|stay|शहर|पत्ता|कोठे|कुठे|राहतात|job|work|profession|business|education|study|काय करतात|व्यवसाय|नोकरी|शिक्षण|काम)/i.test(ql)) {
+      var detail = [person.job, person.bio].filter(Boolean).join(' • ');
+      return '💼📍 <b>' + person.clean + '</b> यांची माहिती:<br>' + (detail ? '✨ ' + detail : '🌳 शाखा: ' + person.branchTitle + ' (भोइसमुद्रगा, लातूर)');
+    }
+    if (/(father|pappa|dad|babaji|वडील|पप्पा|बाबा|कोणाचा मुलगा|कोणाची मुलगी)/i.test(ql)) {
+      return '👨‍👦 <b>' + person.clean + '</b> यांच्या वडिलांचे (पप्पांचे) नाव:<br>✨ <b>' + (person.father || person.branchTitle) + '</b>';
+    }
+    if (/(son|daughter|kid|child|children|मुलगा|मुलगी|मुले|मुलाचे नाव|मुलीचे नाव)/i.test(ql)) {
+      return (person.children && person.children.length > 0)
+        ? '👶 <b>' + person.clean + '</b> यांच्या मुलांची नावे:<br>✨ ' + person.children.join(', ')
+        : '👶 <b>' + person.clean + '</b> यांच्या मुलांची नावे सध्या वंशावळीत नोंदवलेली नाहीत.';
+    }
+    if (/(sister|brother|sibling|बहीण|बहिणीचे|भाऊ|भावाचे)/i.test(ql)) {
+      if (person.siblings && person.siblings.length > 0) {
+        return '👫 <b>' + person.clean + '</b> यांचे भाऊ / बहीण:<br>✨ ' + person.siblings.map(function(s) { return s.clean; }).join(', ');
+      }
+      return '👫 <b>' + person.clean + '</b> हे <b>' + person.branchTitle + '</b> शाखेतील सदस्य आहेत.';
+    }
+
+    // पूर्ण प्रोफाईल सारांश
+    var out = '👤 <b>' + person.clean + '</b><br>👨‍👦 वडील: <b>' + person.father + '</b><br>🌳 शाखा: ' + person.branchTitle;
+    if (person.job) out += '<br>💼 कार्य: ' + person.job;
+    if (person.bio) out += '<br>📍 पत्ता: ' + person.bio;
+    if (person.children && person.children.length > 0) out += '<br>👶 मुले: ' + person.children.join(', ');
+    if (person.bday) out += '<br>🎂 वाढदिवस: ' + person.bday;
+    if (person.phone) out += '<br>📞 मोबाईल: <a href="tel:' + person.phone + '">' + person.phone + '</a>';
+    return out;
+  };
+</script>
+<!-- ====== SUPER-SMART AI CHATBOT (PART 3 of 3) ====== -->
+<script>
+  (function attachSuperSmartChatUI() {
+    function bind() {
       var chatBox = document.getElementById('cw-ai-box') || document.getElementById('ai-modal') || document.querySelector('[id*="ai"]');
       if (!chatBox) return;
 
@@ -5255,125 +5408,13 @@ document.addEventListener('click', function(event) {
       var sendBtn = chatBox.querySelector('button[type="submit"], button:last-of-type');
       var msgArea = chatBox.querySelector('[id*="msg"], [id*="chat"], [id*="body"]');
 
-      if (!inp || !sendBtn || inp.dataset.cwBiFixed) return;
-      inp.dataset.cwBiFixed = '1';
+      if (!inp || !sendBtn || inp.dataset.cwPart3Bound) return;
+      inp.dataset.cwPart3Bound = '1';
 
-      function getCleanMembers() {
-        var branches = [
-          { id: 'dagduji', title: 'स्व. दगडूजी गोविंदराव चक्रुपे' },
-          { id: 'nagorao', title: 'स्व. नागोराव गोविंदराव चक्रुपे' },
-          { id: 'baburao', title: 'स्व. बाबुराव गोविंदराव चक्रुपे' },
-          { id: 'vyankatrao', title: 'व्यंकटराव गोविंदराव चक्रुपे' },
-          { id: 'shivram', title: 'शिवराम गोविंदराव चक्रुपे' },
-          { id: 'madhukar', title: 'स्व. मधुकर गोविंदराव चक्रुपे' }
-        ];
-        var list = [];
-        branches.forEach(function(b) {
-          var sec = document.getElementById(b.id);
-          if (!sec) return;
-          sec.querySelectorAll('.name').forEach(function(el) {
-            var full = el.innerText.replace(/\s+/g, ' ').trim();
-            if (!full) return;
-            var clean = full.replace(/^[०-९0-9]+\.\s*/, '').replace(/^स्व\.\s*/, '').trim();
-            var firstName = clean.split(/[\s(]+/)[0];
-            var gen = 3;
-            if (el.closest('.sub-sub, .g5, [class*="gen5"]')) gen = 5;
-            else if (el.closest('.sub, .g4, [class*="gen4"]')) gen = 4;
-
-            var pInfo = (typeof PROFILES !== 'undefined' && PROFILES[full]) ? PROFILES[full] : null;
-            list.push({
-              full: full, clean: clean, first: firstName,
-              branchId: b.id, branchTitle: b.title, gen: gen,
-              job: pInfo && pInfo.job ? pInfo.job : '',
-              bio: pInfo && pInfo.bio ? pInfo.bio : '',
-              bday: pInfo && pInfo.bday ? pInfo.bday : '',
-              phone: pInfo && pInfo.phone ? pInfo.phone : ''
-            });
-          });
-        });
-        return list;
-      }
-
-      function findExactMember(rawWord, members) {
-        var w = toMarathiWord(rawWord);
-        if (w.length < 2) return null;
-        var m = members.find(function(x) { return x.clean === w || x.full === w; });
-        if (m) return m;
-        var exactFirsts = members.filter(function(x) { return x.first === w; });
-        if (exactFirsts.length > 0) {
-          var chakrupeOne = exactFirsts.find(function(x) { return x.clean.indexOf('चक्रुपे') !== -1; });
-          return chakrupeOne || exactFirsts[0];
-        }
-        return null;
-      }
-
-      function computeAccurateRelation(p1, p2) {
-        if (p1.full === p2.full) return 'दोन्ही एकच व्यक्ती आहेत: <b>' + p1.clean + '</b>';
-        var sameBranch = (p1.branchId === p2.branchId);
-        var relText = '';
-
-        if (sameBranch) {
-          if (p1.gen === p2.gen) relText = 'एकाच शाखेतील <b>भाऊ / बहीण (सख्खे किंवा चुलत)</b>';
-          else if (p1.gen < p2.gen) relText = 'एकाच शाखेतील <b>वडील / काका / आत्या आणि मुलगा / मुलगी / पुतण्या</b>';
-          else relText = 'एकाच शाखेतील <b>मुलगा / मुलगी / पुतण्या आणि वडील / काका / आत्या</b>';
-        } else {
-          if (p1.gen === p2.gen) relText = '<b>चुलत भाऊ / चुलत बहीण</b> (एकाच पिढीतील)';
-          else if (p1.gen < p2.gen) relText = '<b>चुलते / काका / आत्या आणि पुतण्या / पुतणी</b>';
-          else relText = '<b>पुतण्या / पुतणी आणि चुलते / काका / आत्या</b>';
-        }
-
-        return '🤝 <b>' + p1.clean + '</b> आणि <b>' + p2.clean + '</b> यांचे नाते:<br>' +
-               '✨ ' + relText + '<br>' +
-               '<span style="font-size:0.8rem;color:#6b4423;">🌳 शाखा: ' + p1.branchTitle + ' ↔ ' + p2.branchTitle + '</span>';
-      }
-
-      function handleChatSubmit(e) {
+      function handleAsk(e) {
         var q = inp.value.trim();
-        if (!q || !msgArea) return;
-
-        var qLower = q.toLowerCase();
-        var members = getCleanMembers();
-        var reply = null;
-
-        // १. दोघांमधील नाते तपासणे ("आणि", "and", "&", "vs", "relation", "नाते")
-        var sepMatch = q.match(/\s+(आणि|and|&|with)\s+/i);
-        if (sepMatch) {
-          var parts = q.split(sepMatch[0]);
-          var words1 = parts[0].trim().split(/\s+/);
-          var words2 = parts[1].replace(/चे|चा|ची|नाते|नात|relation|between|\?/gi, '').trim().split(/\s+/);
-
-          var p1 = null, p2 = null;
-          for (var i = words1.length - 1; i >= 0; i--) {
-            p1 = findExactMember(words1[i], members);
-            if (p1) break;
-          }
-          for (var j = 0; j < words2.length; j++) {
-            p2 = findExactMember(words2[j], members);
-            if (p2) break;
-          }
-          if (p1 && p2) {
-            reply = computeAccurateRelation(p1, p2);
-          }
-        }
-
-        // २. जर एकाच व्यक्तीबद्दल इंग्लिश किंवा मराठीत विचारले असेल (उदा. "datta", "who is ram", "rushi kon aahe")
-        if (!reply) {
-          var tokens = q.replace(/who|is|kon|aahe|konache|info|details|कोण|आहे|माहिती|\?/gi, '').trim().split(/\s+/);
-          for (var k = 0; k < tokens.length; k++) {
-            var singleP = findExactMember(tokens[k], members);
-            if (singleP) {
-              reply = '👤 <b>' + singleP.clean + '</b><br>🌳 शाखा: ' + singleP.branchTitle;
-              if (singleP.job) reply += '<br>💼 कार्य: ' + singleP.job;
-              if (singleP.bio) reply += '<br>📍 माहिती: ' + singleP.bio;
-              if (singleP.bday) reply += '<br>🎂 वाढदिवस: ' + singleP.bday;
-              if (singleP.phone && singleP.phone.length >= 10) {
-                reply += '<br>📞 संपर्क: <a href="tel:' + singleP.phone + '">' + singleP.phone + '</a>';
-              }
-              break;
-            }
-          }
-        }
-
+        if (!q || !msgArea || !window.CW_AI_ANSWER) return;
+        var reply = window.CW_AI_ANSWER(q);
         if (reply) {
           e.stopImmediatePropagation();
           e.preventDefault();
@@ -5385,16 +5426,15 @@ document.addEventListener('click', function(event) {
         }
       }
 
-      sendBtn.addEventListener('click', handleChatSubmit, true);
-      inp.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') handleChatSubmit(e);
-      }, true);
+      sendBtn.addEventListener('click', handleAsk, true);
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleAsk(e); }, true);
     }
 
-    window.addEventListener('DOMContentLoaded', patchChat);
-    document.addEventListener('click', function() { setTimeout(patchChat, 120); });
+    window.addEventListener('DOMContentLoaded', bind);
+    document.addEventListener('click', function() { setTimeout(bind, 120); });
   })();
 </script>
+
 
 </body>
 </html>
