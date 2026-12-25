@@ -3357,18 +3357,20 @@ if (window.location.hash) {
     });
   }
 
-  (function loadLeafletAndMap() {
+    (function loadLeafletAndMap() {
+    var base = 'https://' + 'https://unpkg.com';
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://' + 'https://unpkg.com';
+    css.href = base + 'leaflet.css';
     document.head.appendChild(css);
 
     var js = document.createElement('script');
-    js.src = 'https://' + 'https://unpkg.com';
+    js.src = base + 'leaflet.js';
     js.onload = buildIndiaMap;
     document.head.appendChild(js);
   })();
 </script>
+
            
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
   <section id="events">
