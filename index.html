@@ -5093,6 +5093,134 @@ document.addEventListener('click', function(event) {
     document.addEventListener('click', function() { setTimeout(attachSmartBrain, 150); });
   })();
 </script>
+<!-- ====== FIX AI CHATBOT EXACT NAME & RELATION MATCHING ====== -->
+<script>
+  (function fixAiRelationSearch() {
+    function patchChat() {
+      var chatBox = document.getElementById('cw-ai-box') || document.getElementById('ai-modal') || document.querySelector('[id*="ai"]');
+      if (!chatBox) return;
+
+      var inp = chatBox.querySelector('input[type="text"]');
+      var sendBtn = chatBox.querySelector('button[type="submit"], button:last-of-type');
+      var msgArea = chatBox.querySelector('[id*="msg"], [id*="chat"], [id*="body"]');
+
+      if (!inp || !sendBtn || inp.dataset.cwRelFixed) return;
+      inp.dataset.cwRelFixed = '1';
+
+      // वंशावळीतील सर्व नावे व त्यांचे जनरेशन/शाखा गोळा करणे
+      function getCleanMembers() {
+        var branches = [
+          { id: 'dagduji', title: 'स्व. दगडूजी गोविंदराव चक्रुपे' },
+          { id: 'nagorao', title: 'स्व. नागोराव गोविंदराव चक्रुपे' },
+          { id: 'baburao', title: 'स्व. बाबुराव गोविंदराव चक्रुपे' },
+          { id: 'vyankatrao', title: 'व्यंकटराव गोविंदराव चक्रुपे' },
+          { id: 'shivram', title: 'शिवराम गोविंदराव चक्रुपे' },
+          { id: 'madhukar', title: 'स्व. मधुकर गोविंदराव चक्रुपे' }
+        ];
+        var list = [];
+        branches.forEach(function(b) {
+          var sec = document.getElementById(b.id);
+          if (!sec) return;
+          sec.querySelectorAll('.name').forEach(function(el) {
+            var full = el.innerText.replace(/\s+/g, ' ').trim();
+            if (!full) return;
+            // पहिले नाव अचूक काढणे (उदा. 'राम मधुकर चक्रुपे' -> 'राम', '६. रामवाडी (कन्या)' -> 'रामवाडी')
+            var clean = full.replace(/^[०-९0-9]+\.\s*/, '').replace(/^स्व\.\s*/, '').trim();
+            var firstName = clean.split(/[\s(]+/)[0];
+            // पिढी ओळखणे
+            var gen = 3;
+            if (el.closest('.sub-sub, .g5, [class*="gen5"]')) gen = 5;
+            else if (el.closest('.sub, .g4, [class*="gen4"]')) gen = 4;
+
+            list.push({
+              full: full,
+              clean: clean,
+              first: firstName,
+              branchId: b.id,
+              branchTitle: b.title,
+              gen: gen
+            });
+          });
+        });
+        return list;
+      }
+
+      // शब्दाची अचूक जुळणी (Exact Word Match - जेणेकरून 'राम' ने 'रामवाडी' निवडले जाणार नाही)
+      function findExactMember(word, members) {
+        var w = word.replace(/[?.,!]/g, '').trim();
+        if (w.length < 2) return null;
+        // १. आधी पूर्ण नाव जुळवून पाहणे
+        var m = members.find(function(x) { return x.clean === w || x.full === w; });
+        if (m) return m;
+        // २. नंतर फक्त पहिले नाव (First Name) अचूक जुळवून पाहणे (चक्रुपे आडनावाचे प्राधान्य देऊन)
+        var exactFirsts = members.filter(function(x) { return x.first === w; });
+        if (exactFirsts.length > 0) {
+          var chakrupeOne = exactFirsts.find(function(x) { return x.clean.indexOf('चक्रुपे') !== -1; });
+          return chakrupeOne || exactFirsts[0];
+        }
+        return null;
+      }
+
+      function computeAccurateRelation(p1, p2) {
+        if (p1.full === p2.full) return 'दोन्ही एकच व्यक्ती आहेत: <b>' + p1.clean + '</b>';
+
+        var sameBranch = (p1.branchId === p2.branchId);
+        var relText = '';
+
+        if (sameBranch) {
+          if (p1.gen === p2.gen) relText = 'एकाच शाखेतील <b>भाऊ / बहीण (सख्खे किंवा चुलत)</b>';
+          else if (p1.gen < p2.gen) relText = 'एकाच शाखेतील <b>वडील / काका / आत्या आणि मुलगा / मुलगी / पुतण्या</b>';
+          else relText = 'एकाच शाखेतील <b>मुलगा / मुलगी / पुतण्या आणि वडील / काका / आत्या</b>';
+        } else {
+          if (p1.gen === p2.gen) relText = '<b>चुलत भाऊ / चुलत बहीण</b> (एकाच पिढीतील)';
+          else if (p1.gen < p2.gen) relText = '<b>चुलते / काका / आत्या आणि पुतण्या / पुतणी</b>';
+          else relText = '<b>पुतण्या / पुतणी आणि चुलते / काका / आत्या</b>';
+        }
+
+        return '🤝 <b>' + p1.clean + '</b> आणि <b>' + p2.clean + '</b> यांचे नाते:<br>' +
+               '✨ ' + relText + '<br>' +
+               '<span style="font-size:0.8rem;color:#6b4423;">🌳 शाखा: ' + p1.branchTitle + ' ↔ ' + p2.branchTitle + '</span>';
+      }
+
+      sendBtn.addEventListener('click', function(e) {
+        var q = inp.value.trim();
+        if (!q) return;
+
+        // "X आणि Y चे नाते" पॅटर्न तपासणे
+        if (q.indexOf('आणि') !== -1 && (q.indexOf('नाते') !== -1 || q.indexOf('नात') !== -1 || q.indexOf('relation') !== -1)) {
+          var parts = q.split('आणि');
+          var words1 = parts[0].trim().split(/\s+/);
+          var words2 = parts[1].replace(/चे|चा|ची|नाते|नात|\?/g, '').trim().split(/\s+/);
+
+          var members = getCleanMembers();
+          var person1 = null, person2 = null;
+
+          for (var i = words1.length - 1; i >= 0; i--) {
+            person1 = findExactMember(words1[i], members);
+            if (person1) break;
+          }
+          for (var j = 0; j < words2.length; j++) {
+            person2 = findExactMember(words2[j], members);
+            if (person2) break;
+          }
+
+          if (person1 && person2 && msgArea) {
+            e.stopImmediatePropagation();
+            inp.value = '';
+            var ans = computeAccurateRelation(person1, person2);
+            msgArea.innerHTML +=
+              '<div style="text-align:right;margin:6px 0;"><span style="background:#5e0b15;color:#fff;padding:7px 12px;border-radius:14px 14px 2px 14px;display:inline-block;font-size:0.88rem;">' + q + '</span></div>' +
+              '<div style="text-align:left;margin:6px 0;"><div style="background:#fff8e7;border:1.5px solid #f5b82e;color:#3d0c02;padding:9px 12px;border-radius:14px 14px 14px 2px;display:inline-block;font-size:0.88rem;line-height:1.45;">' + ans + '</div></div>';
+            msgArea.scrollTop = msgArea.scrollHeight;
+          }
+        }
+      }, true);
+    }
+
+    window.addEventListener('DOMContentLoaded', patchChat);
+    document.addEventListener('click', function() { setTimeout(patchChat, 120); });
+  })();
+</script>
 
 </body>
 </html>
