@@ -2552,11 +2552,18 @@ if (window.location.hash) {
     -webkit-backdrop-filter: none !important;
   }
 
-  /* खालील सेक्शन्स फक्त स्क्रोल केल्यावरच रेंडर करणे (यामुळे पेज खूप हलके होते) */
-  #gallery, #videos, #history, #events, #pride, #wall {
+    /* फक्त खालच्या टेक्स्ट सेक्शन्ससाठी रेंडर ऑप्टिमायझेशन (गॅलरी व व्हिडिओ आधीच तयार राहतील) */
+  #history, #events, #pride, #wall {
     content-visibility: auto;
     contain-intrinsic-size: 1px 500px;
   }
+
+  /* व्हिडिओ कार्डवरील जड अ‍ॅनिमेशन व शॅडो हलके करणे */
+  #videos video, #videos iframe, .vid-card {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
 
   /* अ‍ॅनिमेशन्सना GPU वर चालवणे जेणेकरून स्क्रोलिंग अडकणार नाही */
   #cw-hero-bg, .cw-marquee-track, .ticker-move {
