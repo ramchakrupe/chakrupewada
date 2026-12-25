@@ -4842,21 +4842,7 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
- <!-- ====== ADD BIRTHDATE FIELD (DD-MM-YYYY) TO PARIVAR DIRECTORY ADMIN FORM ====== -->
-<script>
-  (function addBirthdateToDirectoryForm() {
-    function injectField() {
-      if (document.getElementById('cw-dir-bday')) return;
-
-      var inputs = document.querySelectorAll('input');
-      var photoInput = null;
-      inputs.forEach(function(inp) {
-        if (inp.placeholder && inp.placeholder.indexOf('rushi.jpg') !== -1) {
-          photoInput = inp;
-        }
-      });
-
-      if (!photoInput) return;
+       if (!photoInput) return;
 
       var bdayDiv = document.createElement('div');
       bdayDiv.style.marginTop = '12px';
