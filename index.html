@@ -4842,56 +4842,6 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
-       if (!photoInput) return;
-
-      var bdayDiv = document.createElement('div');
-      bdayDiv.style.marginTop = '12px';
-      bdayDiv.style.textAlign = 'left';
-      bdayDiv.innerHTML =
-        '<label style="display:block; font-weight:bold; color:#3d0c02; font-size:0.9rem; margin-bottom:5px;">६. जन्मतारीख (DD-MM-YYYY)</label>' +
-        '<input type="text" id="cw-dir-bday" maxlength="10" placeholder="उदा. 15-06-1995 (DD-MM-YYYY)" style="width:100%; padding:10px 12px; border:1.5px solid #d4a373; border-radius:8px; font-size:0.95rem; background:#fff; color:#3d0c02; box-sizing:border-box;">';
-
-      photoInput.parentNode.insertBefore(bdayDiv, photoInput.nextSibling);
-
-      // आकडे टाईप करताना आपोआप डॅश (-) जोडणे (DD-MM-YYYY साठी)
-      var bdayInp = document.getElementById('cw-dir-bday');
-      bdayInp.addEventListener('input', function(e) {
-        var v = e.target.value.replace(/\D/g, '').slice(0, 8);
-        if (v.length >= 5) {
-          e.target.value = v.slice(0, 2) + '-' + v.slice(2, 4) + '-' + v.slice(4);
-        } else if (v.length >= 3) {
-          e.target.value = v.slice(0, 2) + '-' + v.slice(2);
-        } else {
-          e.target.value = v;
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', injectField);
-    setTimeout(injectField, 800);
-    document.addEventListener('click', function() { setTimeout(injectField, 100); });
-
-    // 'GitHub साठी पूर्ण PROFILES कोड कॉपी करा' दाबल्यावर DD-MM-YYYY फॉरमॅटमध्ये bday जोडणे
-    document.addEventListener('click', function(e) {
-      var btn = e.target.closest('button');
-      if (btn && btn.innerText && btn.innerText.indexOf('PROFILES') !== -1) {
-        var bVal = document.getElementById('cw-dir-bday') ? document.getElementById('cw-dir-bday').value.trim() : '';
-        if (!bVal) return;
-
-        setTimeout(function() {
-          if (navigator.clipboard && navigator.clipboard.readText) {
-            navigator.clipboard.readText().then(function(clipText) {
-              if (clipText && clipText.indexOf('img:') !== -1 && clipText.indexOf('bday:') === -1) {
-                var updatedCode = clipText.replace(/(img:\s*'[^']*',)/, "$1\n    bday: '" + bVal + "',");
-                navigator.clipboard.writeText(updatedCode);
-              }
-            }).catch(function() {});
-          }
-        }, 150);
-      }
-    });
-  })();
-</script>
- 
+      
 </body>
 </html>
