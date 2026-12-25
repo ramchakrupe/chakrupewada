@@ -4924,6 +4924,105 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
-      
+      <!-- ====== SMART AI MITRA UPGRADE (LIVE FAMILY TREE READER) ====== -->
+<script>
+  (function upgradeChakrupeAIMitra() {
+    var branchMap = {
+      'dagduji': '१. स्व. दगडूजी गोविंदराव चक्रुपे शाखा',
+      'nagorao': '२. स्व. नागोराव गोविंदराव चक्रुपे शाखा',
+      'baburao': '३. स्व. बाबुराव गोविंदराव चक्रुपे शाखा',
+      'vyankatrao': '४. व्यंकटराव गोविंदराव चक्रुपे शाखा',
+      'shivram': '५. शिवराम गोविंदराव चक्रुपे शाखा',
+      'madhukar': '६. स्व. मधुकर गोविंदराव चक्रुपे शाखा'
+    };
+
+    // संपूर्ण वंशावळीतील सर्व नावे व त्यांच्या शाखा आपोआप गोळा करणे
+    function buildFamilyKnowledge() {
+      var members = [];
+      Object.keys(branchMap).forEach(function(bId) {
+        var sec = document.getElementById(bId);
+        if (!sec) return;
+        var names = sec.querySelectorAll('.name');
+        names.forEach(function(el) {
+          var fullName = el.innerText.replace(/\s+/g, ' ').trim();
+          if (fullName && fullName.length > 2) {
+            var pInfo = (typeof PROFILES !== 'undefined' && PROFILES[fullName]) ? PROFILES[fullName] : null;
+            members.push({
+              name: fullName,
+              branch: branchMap[bId],
+              branchId: bId,
+              job: pInfo && pInfo.job ? pInfo.job : '',
+              bio: pInfo && pInfo.bio ? pInfo.bio : '',
+              bday: pInfo && pInfo.bday ? pInfo.bday : '',
+              phone: pInfo && pInfo.phone ? pInfo.phone : ''
+            });
+          }
+        });
+      });
+      return members;
+    }
+
+    // चॅटबॉट इनपुटवर प्रश्नांची अचूक उत्तरे देणारा स्मार्ट इंटरसेप्टर
+    function attachSmartBrain() {
+      var chatBox = document.getElementById('cw-ai-box') || document.getElementById('ai-modal') || document.querySelector('[id*="ai"]');
+      if (!chatBox) return;
+
+      var inp = chatBox.querySelector('input[type="text"]');
+      var sendBtn = chatBox.querySelector('button:last-of-type');
+      var msgArea = chatBox.querySelector('[id*="msg"], [id*="chat"], [id*="body"]');
+
+      if (!inp || !sendBtn || inp.dataset.smartAiAttached) return;
+      inp.dataset.smartAiAttached = '1';
+
+      var origClick = sendBtn.onclick;
+
+      function smartAnswer(q) {
+        var query = q.toLowerCase().trim();
+        var allMembers = buildFamilyKnowledge();
+
+        // १. एखाद्या सदस्याचे नाव विचारल्यास
+        var found = allMembers.filter(function(m) {
+          var parts = m.name.toLowerCase().replace(/स्व\./g, '').trim().split(' ');
+          return parts.some(function(part) { return part.length >= 3 && query.indexOf(part) !== -1; });
+        });
+
+        if (found.length > 0 && found.length <= 6) {
+          return found.map(function(m) {
+            var ans = '👤 <b>' + m.name + '</b><br>🌳 शाखा: ' + m.branch;
+            if (m.job) ans += '<br>💼 माहिती: ' + m.job;
+            if (m.bday) ans += '<br>🎂 वाढदिवस: ' + m.bday;
+            if (m.phone) ans += '<br>📞 संपर्क: <a href="tel:' + m.phone + '">' + m.phone + '</a>';
+            return ans;
+          }).join('<hr style="border:0;border-top:1px dashed #d4a373;margin:6px 0;">');
+        }
+
+        // २. एकूण सदस्य किंवा शाखा विचारल्यास
+        if (query.indexOf('किती') !== -1 || query.indexOf('सदस्य') !== -1 || query.indexOf('शाखा') !== -1 || query.indexOf('total') !== -1) {
+          return '🏛️ <b>चक्रुपे वाडा परिवार</b> (भोइसमुद्रगा, लातूर) मध्ये एकूण <b>५ पिढ्या</b>, <b>६ मुख्य शाखा</b> आणि वंशावळीत नोंदवलेले <b>' + allMembers.length + '+ परिवार सदस्य</b> आहेत.';
+        }
+
+        return null; // मूळ AI मित्र उत्तर देईल
+      }
+
+      sendBtn.addEventListener('click', function(e) {
+        var q = inp.value.trim();
+        if (!q) return;
+        var reply = smartAnswer(q);
+        if (reply && msgArea) {
+          e.stopImmediatePropagation();
+          inp.value = '';
+          msgArea.innerHTML +=
+            '<div style="text-align:right;margin:6px 0;"><span style="background:#5e0b15;color:#fff;padding:7px 12px;border-radius:14px 14px 2px 14px;display:inline-block;font-size:0.88rem;">' + q + '</span></div>' +
+            '<div style="text-align:left;margin:6px 0;"><div style="background:#fff8e7;border:1.5px solid #f5b82e;color:#3d0c02;padding:9px 12px;border-radius:14px 14px 14px 2px;display:inline-block;font-size:0.88rem;line-height:1.45;">✨ ' + reply + '</div></div>';
+          msgArea.scrollTop = msgArea.scrollHeight;
+        }
+      }, true);
+    }
+
+    window.addEventListener('DOMContentLoaded', attachSmartBrain);
+    document.addEventListener('click', function() { setTimeout(attachSmartBrain, 150); });
+  })();
+</script>
+
 </body>
 </html>
