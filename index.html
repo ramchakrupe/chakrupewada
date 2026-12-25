@@ -4418,12 +4418,12 @@ document.addEventListener('click', function(event) {
     chat.innerHTML += '<div class="ai-user-msg">' + rawQ + '</div>';
     inp.value = '';
 
-    var q = translateQueryToMarathi(rawQ);
+   var q = translateQueryToMarathi(rawQ);
     var ans = '', low = q.toLowerCase();
 
-    // १. दोन व्यक्तींमधील नाते (उदा. "ram and datta", "राम आणि श्वेता चे नाते")
-    if ((low.indexOf('नाते') !== -1 || low.indexOf('आणि') !== -1 || low.indexOf('and') !== -1 || low.indexOf('relation') !== -1) && typeof allMembers !== 'undefined') {
-      var words = q.replace(/आणि|and|&|चे|चा|ची|नाते|नात|relation|काय|आहे|\?/gi, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
+    // १. दोन व्यक्तींमधील नाते (उदा. "ram and datta", "suraj & sushil", "राम आणि श्वेता चे नाते")
+    if ((low.indexOf('नाते') !== -1 || low.indexOf('आणि') !== -1 || low.indexOf('and') !== -1 || low.indexOf('&') !== -1 || low.indexOf('vs') !== -1 || low.indexOf('relation') !== -1) && typeof allMembers !== 'undefined') {
+      var words = q.replace(/आणि|and|&|vs|with|चे|चा|ची|नाते|नात|relation|काय|आहे|\?/gi, ' ').trim().split(/\s+/).filter(function(w) { return w.length >= 2; });
       var fTwo = [];
       words.forEach(function(w) {
         var m = findExactMemberByToken(w);
@@ -4443,8 +4443,8 @@ document.addEventListener('click', function(event) {
       }
     }
 
-    // २. एका सदस्याबद्दल माहिती (मोबाईल, शहर, नोकरी, वडील, मुले, बहीण)
-    if (!ans) {
+    // २. एका सदस्याबद्दल माहिती (मोबाईल, शहर, नोकरी, वडील, मुले, 
+      if (!ans) {
       var tokens = q.replace(/कोण आहे|कोण आहेत|कोण|माहिती|सांगा|बद्दल|मोबाईल|नंबर|फोन|mobile|phone|number|सध्या|कोठे|कुठे|शहर|city|address|पत्ता|आहे|राहतात|शिक्षण|व्यवसाय|नोकरी|job|work|काय करतो|करतात|वडील|पप्पा|father|pappa|मुलगा|मुलगी|मुले|son|daughter|kids|बहीण|भाऊ|sister|brother|चे|चा|ची|\?/gi, ' ').trim().split(/\s+/);
       var target = null;
       for (var i = 0; i < tokens.length; i++) {
