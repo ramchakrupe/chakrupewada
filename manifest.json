@@ -1,1 +1,23 @@
+{
+  "name": "चक्रुपे वाडा परिवार | भोइसमुद्रगा",
+  "short_name": "चक्रुपे वाडा",
+  "description": "मु. पो. भोइसमुद्रगा (ता. लातूर) येथील ऐतिहासिक चक्रुपे परिवाराची डिजिटल वंशावळ व इतिहास.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#2c050a",
+  "theme_color": "#5e0b15",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "wada.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "wada.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
 
