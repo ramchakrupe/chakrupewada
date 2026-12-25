@@ -3511,34 +3511,42 @@ if (window.location.hash) {
 </section>
 
 <script>
+  
+  // बाणांनी (‹ ›) क्लिक केल्यावर कार्ड सरकवणे
   function scrollAchTrack(dir) {
     var track = document.getElementById('cw-ach-track');
     if (!track) return;
-    var step = 290;
-    if (dir === 1 && (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10)) {
-      track.scrollTo({ left: 0, behavior: 'smooth' });
-    } else if (dir === -1 && track.scrollLeft <= 10) {
-      track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-    } else {
-      track.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
+    track.scrollBy({ left: dir * 290, behavior: 'smooth' });
   }
 
-  // दर ३.५ सेकंदांनी कार्ड्स आपोआप पुढे सरकण्यासाठी (माउस नेल्यावर थांबेल)
-  (function autoSlideAchievements() {
+  // सतत आणि अखंड (Continuous Smooth) फिरत राहण्यासाठी
+  (function continuousAchievementsScroll() {
     var track = document.getElementById('cw-ach-track');
     if (!track) return;
+
+    // अखंड लूपसाठी सर्व कार्ड्सची एक प्रत पुढे जोडणे
+    track.innerHTML += track.innerHTML;
+
     var paused = false;
     track.addEventListener('mouseenter', function() { paused = true; });
     track.addEventListener('mouseleave', function() { paused = false; });
     track.addEventListener('touchstart', function() { paused = true; }, { passive: true });
-    track.addEventListener('touchend', function() { setTimeout(function() { paused = false; }, 3000); });
+    track.addEventListener('touchend', function() { setTimeout(function() { paused = false; }, 2000); });
 
-    setInterval(function() {
-      if (!paused) scrollAchTrack(1);
-    }, 3500);
+    function step() {
+      if (!paused) {
+        track.scrollLeft += 1;
+        // निम्मे अंतर पूर्ण होताच कोणताही झटका न बसता पुन्हा सुरुवातीला येणे
+        if (track.scrollLeft >= track.scrollWidth / 2) {
+          track.scrollLeft = 0;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   })();
 </script>
+
 
 <section id="blessings">
   <h2 class="title">वाडा आठवणी व आशीर्वाद भिंत</h2>
