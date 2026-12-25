@@ -2537,6 +2537,33 @@ if (window.location.hash) {
   img[src*="ram.jpg"] {
     object-position: center 78% !important;
   }
+  /* ====== WEBSITE ULTRA-SMOOTH SCROLL & PERFORMANCE BOOST ====== */
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    -webkit-overflow-scrolling: touch;
+    text-rendering: optimizeSpeed;
+  }
+
+  /* जड Blur इफेक्ट्स कमी करून GPU लोड हलका करणे */
+  .nav, .stats, .card, .box, .event-card, .pride-card, .wall-card, .vid-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* खालील सेक्शन्स फक्त स्क्रोल केल्यावरच रेंडर करणे (यामुळे पेज खूप हलके होते) */
+  #gallery, #videos, #history, #events, #pride, #wall {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
+  }
+
+  /* अ‍ॅनिमेशन्सना GPU वर चालवणे जेणेकरून स्क्रोलिंग अडकणार नाही */
+  #cw-hero-bg, .cw-marquee-track, .ticker-move {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
 
 </style>
 
@@ -2903,36 +2930,34 @@ if (window.location.hash) {
   </style>
 
   <div class="cw-marquee-wrap">
-     <div class="cw-marquee-track">
-      <!-- संच १ (सर्व ९ मूळ फोटो) -->
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wadanew.jpg" onerror="this.src='wada.jpg'" alt="ऐतिहासिक चक्रुपे वाडा"><div class="mm-overlay"><b>ऐतिहासिक चक्रुपे वाडा</b><span>मु. पो. भोइसमुद्रगा, ता. लातूर</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wada.jpg" alt="परंपरा आणि संस्कार"><div class="mm-overlay"><b>परंपरा आणि संस्कार</b><span>५ पिढ्यांचा एकत्रित वारसा</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn.jpg" onerror="this.src='wada.jpg'" alt="विवाह सोहळा"><div class="mm-overlay"><b>चक्रुपे परिवार विवाह सोहळा</b><span>आनंदाचे क्षण</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn1.jpg" onerror="this.src='wada.jpg'" alt="कौटुंबिक क्षण"><div class="mm-overlay"><b>मंगलमय कौटुंबिक क्षण</b><span>एकत्रित परिवार</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn3.jpg" onerror="this.src='wada.jpg'" alt="स्नेह व आनंद"><div class="mm-overlay"><b>स्नेह व आनंदाचे क्षण</b><span>चक्रुपे वाडा</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn4.jpg" onerror="this.src='wada.jpg'" alt="परिवाराचे आशीर्वाद"><div class="mm-overlay"><b>परिवाराचे आशीर्वाद</b><span>परंपरा आणि संस्कार</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="ram.jpg" onerror="this.src='wada.jpg'" alt="राम मधुकर चक्रुपे"><div class="mm-overlay"><b>डिजिटल वंशावळ</b><span>chakrupewada.in संकल्पना</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rushi.jpg" onerror="this.src='wada.jpg'" alt="डॉ. ऋषी चक्रुपे"><div class="mm-overlay"><b>डॉ. ऋषी चक्रुपे (MBBS)</b><span>वैद्यकीय क्षेत्रातील गौरव</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="nitin.jpg" onerror="this.src='wada.jpg'" alt="नितीन सुरेश चक्रुपे"><div class="mm-overlay"><b>नितीन सुरेश चक्रुपे</b><span>कनिष्ठ लिपिक, जि. प. लातूर</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>मंगलमय क्षण</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn1.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>कौटुंबिक आनंद</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn2.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>चक्रुपे परिवार</span></div></div>
+         <div class="cw-marquee-track">
+      <!-- संच १ (सर्व १२ मूळ फोटो - Lazy Loading सहित) -->
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wadanew.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऐतिहासिक चक्रुपे वाडा"><div class="mm-overlay"><b>ऐतिहासिक चक्रुपे वाडा</b><span>मु. पो. भोइसमुद्रगा, ता. लातूर</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wada.jpg" loading="lazy" decoding="async" alt="परंपरा आणि संस्कार"><div class="mm-overlay"><b>परंपरा आणि संस्कार</b><span>५ पिढ्यांचा एकत्रित वारसा</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="विवाह सोहळा"><div class="mm-overlay"><b>चक्रुपे परिवार विवाह सोहळा</b><span>आनंदाचे क्षण</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn1.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="कौटुंबिक क्षण"><div class="mm-overlay"><b>मंगलमय कौटुंबिक क्षण</b><span>एकत्रित परिवार</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn3.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="स्नेह व आनंद"><div class="mm-overlay"><b>स्नेह व आनंदाचे क्षण</b><span>चक्रुपे वाडा</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn4.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="परिवाराचे आशीर्वाद"><div class="mm-overlay"><b>परिवाराचे आशीर्वाद</b><span>परंपरा आणि संस्कार</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="ram.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="राम मधुकर चक्रुपे"><div class="mm-overlay"><b>डिजिटल वंशावळ</b><span>chakrupewada.in संकल्पना</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rushi.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="डॉ. ऋषी चक्रुपे"><div class="mm-overlay"><b>डॉ. ऋषी चक्रुपे (MBBS)</b><span>वैद्यकीय क्षेत्रातील गौरव</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="nitin.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="नितीन सुरेश चक्रुपे"><div class="mm-overlay"><b>नितीन सुरेश चक्रुपे</b><span>कनिष्ठ लिपिक, जि. प. लातूर</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>मंगलमय क्षण</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn1.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>कौटुंबिक आनंद</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn2.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>चक्रुपे परिवार</span></div></div>
 
-
-      <!-- संच २ (अखंड फिरत राहण्यासाठी रिपीट संच) -->
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wadanew.jpg" onerror="this.src='wada.jpg'" alt="ऐतिहासिक चक्रुपे वाडा"><div class="mm-overlay"><b>ऐतिहासिक चक्रुपे वाडा</b><span>मु. पो. भोइसमुद्रगा, ता. लातूर</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wada.jpg" alt="परंपरा आणि संस्कार"><div class="mm-overlay"><b>परंपरा आणि संस्कार</b><span>५ पिढ्यांचा एकत्रित वारसा</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn.jpg" onerror="this.src='wada.jpg'" alt="विवाह सोहळा"><div class="mm-overlay"><b>चक्रुपे परिवार विवाह सोहळा</b><span>आनंदाचे क्षण</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn1.jpg" onerror="this.src='wada.jpg'" alt="कौटुंबिक क्षण"><div class="mm-overlay"><b>मंगलमय कौटुंबिक क्षण</b><span>एकत्रित परिवार</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn3.jpg" onerror="this.src='wada.jpg'" alt="स्नेह व आनंद"><div class="mm-overlay"><b>स्नेह व आनंदाचे क्षण</b><span>चक्रुपे वाडा</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn4.jpg" onerror="this.src='wada.jpg'" alt="परिवाराचे आशीर्वाद"><div class="mm-overlay"><b>परिवाराचे आशीर्वाद</b><span>परंपरा आणि संस्कार</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="ram.jpg" onerror="this.src='wada.jpg'" alt="राम मधुकर चक्रुपे"><div class="mm-overlay"><b>डिजिटल वंशावळ</b><span>chakrupewada.in संकल्पना</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rushi.jpg" onerror="this.src='wada.jpg'" alt="डॉ. ऋषी चक्रुपे"><div class="mm-overlay"><b>डॉ. ऋषी चक्रुपे (MBBS)</b><span>वैद्यकीय क्षेत्रातील गौरव</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="nitin.jpg" onerror="this.src='wada.jpg'" alt="नितीन सुरेश चक्रुपे"><div class="mm-overlay"><b>नितीन सुरेश चक्रुपे</b><span>कनिष्ठ लिपिक, जि. प. लातूर</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>मंगलमय क्षण</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn1.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>कौटुंबिक आनंद</span></div></div>
-      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn2.jpg" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>चक्रुपे परिवार</span></div></div>
-
+      <!-- संच २ (अखंड फिरत राहण्यासाठी रिपीट संच - Lazy Loading सहित) -->
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wadanew.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऐतिहासिक चक्रुपे वाडा"><div class="mm-overlay"><b>ऐतिहासिक चक्रुपे वाडा</b><span>मु. पो. भोइसमुद्रगा, ता. लातूर</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="wada.jpg" loading="lazy" decoding="async" alt="परंपरा आणि संस्कार"><div class="mm-overlay"><b>परंपरा आणि संस्कार</b><span>५ पिढ्यांचा एकत्रित वारसा</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="विवाह सोहळा"><div class="mm-overlay"><b>चक्रुपे परिवार विवाह सोहळा</b><span>आनंदाचे क्षण</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn1.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="कौटुंबिक क्षण"><div class="mm-overlay"><b>मंगलमय कौटुंबिक क्षण</b><span>एकत्रित परिवार</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn3.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="स्नेह व आनंद"><div class="mm-overlay"><b>स्नेह व आनंदाचे क्षण</b><span>चक्रुपे वाडा</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="chakulagn4.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="परिवाराचे आशीर्वाद"><div class="mm-overlay"><b>परिवाराचे आशीर्वाद</b><span>परंपरा आणि संस्कार</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="ram.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="राम मधुकर चक्रुपे"><div class="mm-overlay"><b>डिजिटल वंशावळ</b><span>chakrupewada.in संकल्पना</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rushi.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="डॉ. ऋषी चक्रुपे"><div class="mm-overlay"><b>डॉ. ऋषी चक्रुपे (MBBS)</b><span>वैद्यकीय क्षेत्रातील गौरव</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="nitin.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="नितीन सुरेश चक्रुपे"><div class="mm-overlay"><b>नितीन सुरेश चक्रुपे</b><span>कनिष्ठ लिपिक, जि. प. लातूर</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>मंगलमय क्षण</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn1.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>कौटुंबिक आनंद</span></div></div>
+      <div class="mm-slide-card"><span class="mm-brand">॥ चक्रुपे वाडा ॥</span><img src="rutulagn2.jpg" loading="lazy" decoding="async" onerror="this.src='wada.jpg'" alt="ऋतुजा विवाह सोहळा"><div class="mm-overlay"><b>ऋतुजा विवाह सोहळा</b><span>चक्रुपे परिवार</span></div></div>
     </div>
 </div>
 </section>
