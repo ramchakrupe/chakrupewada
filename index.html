@@ -3144,6 +3144,63 @@ if (window.location.hash) {
     </div>
   </div>
 </section>
+  <!-- ====== AUTO BIRTHDAY & CELEBRATION SPOTLIGHT ====== -->
+<section id="cw-bday-sec" style="margin: 22px auto; max-width: 1050px; background: linear-gradient(135deg, #4a0810, #7a1521); border: 2.5px solid #f5b82e; border-radius: 18px; padding: 20px 18px; color: #fff; box-shadow: 0 12px 30px rgba(74, 8, 16, 0.28); text-align: center;">
+  <div style="display: inline-block; background: rgba(245, 184, 46, 0.18); border: 1px solid #f5b82e; color: #ffd54f; padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: bold; margin-bottom: 8px;">
+    🎂 चक्रुपे परिवार वाढदिवस व आनंद सोहळा
+  </div>
+  <div id="cw-bday-display"></div>
+</section>
+
+<script>
+  (function initAutoBirthday() {
+    // परिवारातील सदस्यांच्या वाढदिवसांची यादी (महिना: 1 ते 12, दिवस: 1 ते 31)
+    var CW_BIRTHDAYS = [
+      { name: 'मयंक चक्रुपे', month: 2, day: 22, relation: 'चक्रुपे वाडा • लातूर' },
+      { name: 'राम मधुकर चक्रुपे', month: 6, day: 15, relation: 'सॉफ्टवेअर प्रोफेशनल • पुणे' },
+      { name: 'डॉ. ऋषी राजकुमार चक्रुपे', month: 8, day: 10, relation: 'MBBS • लातूर' },
+      { name: 'नितीन सुरेश चक्रुपे', month: 11, day: 5, relation: 'जि. प. लातूर' }
+    ];
+
+    var marathiMonths = ['', 'जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+    var today = new Date();
+    var tMonth = today.getMonth() + 1;
+    var tDay = today.getDate();
+
+    var box = document.getElementById('cw-bday-display');
+    if (!box) return;
+
+    // आज वाढदिवस आहे का ते तपासणे
+    var todayList = CW_BIRTHDAYS.filter(function(b) { return b.month === tMonth && b.day === tDay; });
+
+    if (todayList.length > 0) {
+      var names = todayList.map(function(b) { return b.name; }).join(' व ');
+      var waMsg = encodeURIComponent('🎂 *चक्रुपे वाडा परिवारातर्फे वाढदिवसाच्या हार्दिक शुभेच्छा!* 🎉\nप्रिय ' + names + ', आपणास उदंड आयुष्य, उत्तम आरोग्य आणि यश लाभो हीच ईश्वरचरणी प्रार्थना! 🙏✨ - chakrupewada.in');
+      box.innerHTML =
+        '<h3 style="color:#ffd54f; font-size:1.45rem; margin:6px 0;">🎉 आज ' + names + ' यांचा वाढदिवस आहे! 🎂</h3>' +
+        '<p style="color:#ffedd5; font-size:0.95rem; margin-bottom:14px;">संपूर्ण चक्रुपे वाडा परिवारातर्फे उदंड आयुष्याच्या मनःपूर्वक शुभेच्छा!</p>' +
+        '<a href="https://wa.me' + waMsg + '" target="_blank" style="display:inline-block; background:#16a34a; color:#fff; padding:10px 22px; border-radius:25px; text-decoration:none; font-weight:bold; border:1.5px solid #ffd54f; box-shadow:0 4px 12px rgba(0,0,0,0.3);">📲 WhatsApp वर शुभेच्छा पाठवा</a>';
+    } else {
+      // पुढील सर्वात जवळचा वाढदिवस शोधणे
+      var upcoming = CW_BIRTHDAYS.map(function(b) {
+        var bDate = new Date(today.getFullYear(), b.month - 1, b.day);
+        if (bDate < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+          bDate.setFullYear(today.getFullYear() + 1);
+        }
+        var diffDays = Math.ceil((bDate - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / (1000 * 60 * 60 * 24));
+        return { item: b, days: diffDays };
+      }).sort(function(a, b) { return a.days - b.days; })[0];
+
+      if (upcoming) {
+        var u = upcoming.item;
+        box.innerHTML =
+          '<h3 style="color:#ffd54f; font-size:1.3rem; margin:6px 0;">🎈 आगामी वाढदिवस: ' + u.name + '</h3>' +
+          '<p style="color:#ffedd5; font-size:0.95rem; margin:4px 0;">📅 तारीख: <b>' + u.day + ' ' + marathiMonths[u.month] + '</b> (' + upcoming.days + ' दिवस बाकी) • ' + u.relation + '</p>';
+      }
+    }
+  })();
+</script>
+
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
   <section id="events">
   <h2 class="title">कौटुंबिक कार्यक्रम व डिजिटल निमंत्रणे</h2>
