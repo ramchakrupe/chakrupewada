@@ -4313,19 +4313,72 @@ document.addEventListener('click', function(event) {
   function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
   var lastAiMember = null;
 
-    var AI_ENG_MAP = {
-    'ram': 'राम', 'rushi': 'ऋषी', 'rushikesh': 'ऋषी', 'shweta': 'श्वेता',
-    'datta': 'दत्ता', 'dattatray': 'दत्ता', 'nitin': 'नितीन', 'pravin': 'प्रविण',
-    'praveen': 'प्रविण', 'sham': 'शाम', 'shyam': 'शाम', 'sushil': 'सुशील',
-    'suraj': 'सूरज', 'mayank': 'मयंक', 'madhukar': 'मधुकर', 'rajkumar': 'राजकुमार',
-    'subhash': 'सुभाष', 'suresh': 'सुरेश', 'arun': 'अरुण', 'bharat': 'भारत',
-    'ramesh': 'रमेश', 'omprakash': 'ओमप्रकाश', 'rangnath': 'रंगनाथ',
-    'vitthal': 'विठ्ठल', 'uddhav': 'उद्धव', 'shrinivas': 'श्रीनिवास',
-    'suhas': 'सुहास', 'dagduji': 'दगडूजी', 'nagorao': 'नागोराव',
-    'baburao': 'बाबुराव', 'vyankatrao': 'व्यंकटराव', 'shivram': 'शिवराम',
-    'govindrao': 'गोविंदराव', 'rutuja': 'ऋतुजा', 'nikhil': 'निखिल',
-    'ganesh': 'गणेश', 'mahesh': 'महेश', 'yogesh': 'योगेश', 'akash': 'आकाश'
-  };
+      var AI_ENG_MAP = {
+      // मराठी देवनागरी अक्षरांचे आपोआप इंग्लिश ध्वनी-रूपांतर करणारे इंजिन (सर्व नावे, गावे व आडनावांसाठी)
+  function marathiToEnglishAuto(marStr) {
+    if (!marStr) return '';
+    var map = {
+      'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ru','ए':'e','ऐ':'ai','ओ':'o','औ':'au','अं':'am','अः':'ah',
+      'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n',
+      'च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n',
+      'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+      'त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+      'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m',
+      'य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l','क्ष':'ksh','ज्ञ':'dny',
+      'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ru','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ः':'h','्':''
+    };
+    var res = '';
+    for (var i = 0; i < marStr.length; i++) {
+      var ch = marStr[i];
+      var next = marStr[i + 1] || '';
+      if (map[ch] !== undefined) {
+        res += map[ch];
+        // व्यंजनानंतर स्वर किंवा हलंत नसल्यास आपोआप 'a' जोडणे
+        if ('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ'.indexOf(ch) !== -1 &&
+            'ािीुूृेैोौंः्'.indexOf(next) === -1 && next !== ' ' && next !== '') {
+          res += 'a';
+        }
+      } else {
+        res += ch;
+      }
+    }
+    return res.toLowerCase().replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u');
+  }
+
+  // वंशावळीतील सर्व नावे, गावे आणि आडनावे आपोआप इंग्लिश शब्दकोशात भरणे
+  function buildAutoDictionary() {
+    var dict = {
+      'ram': 'राम', 'rushi': 'ऋषी', 'rushikesh': 'ऋषी', 'shweta': 'श्वेता',
+      'datta': 'दत्ता', 'nitin': 'नितीन', 'pravin': 'प्रविण', 'praveen': 'प्रविण',
+      'sham': 'शाम', 'shyam': 'शाम', 'sushil': 'सुशील', 'suraj': 'सूरज',
+      'mayank': 'मयंक', 'ira': 'इरा', 'eera': 'ईरा', 'krishiv': 'क्रीशिव ', 'krish': 'कृषिव',
+      'chakrupe': 'चक्रुपे', 'bhoisamudraga': 'भोइसमुद्रगा', 'latur': 'लातूर', 'pune': 'पुणे'
+    };
+    if (typeof allMembers !== 'undefined') {
+      allMembers.forEach(function(m) {
+        if (!m.name) return;
+        var clean = m.name.replace(/^[०-९0-9]+\.\s*/, '').replace(/^स्व\.\s*|सौ\.\s*|डॉ\.\s*|कै\.\s*/g, '').trim();
+        clean.split(/[\s(),]+/).forEach(function(word) {
+          if (word.length >= 2) {
+            var eng = marathiToEnglishAuto(word).replace(/[^a-z]/g, '');
+            if (eng.length >= 2 && !dict[eng]) {
+              dict[eng] = word;
+            }
+          }
+        });
+      });
+    }
+    return dict;
+  }
+
+  function translateQueryToMarathi(str) {
+    var autoDict = buildAutoDictionary();
+    return str.split(/\s+/).map(function(w) {
+      var clean = w.toLowerCase().replace(/[?.,!'"]/g, '');
+      return autoDict[clean] || w;
+    }).join(' ');
+  }
+
 
   function translateQueryToMarathi(str) {
     return str.split(/\s+/).map(function(w) {
