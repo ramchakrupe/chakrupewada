@@ -3456,57 +3456,150 @@ if (window.location.hash) {
   </div>
 
 </section>
+<!-- ====== PARIVAR ABHIMAN HORIZONTAL SLIDER WITH ARROWS ====== -->
+<style>
+  .ach-slider-wrap {
+    position: relative;
+    padding: 0 38px;
+  }
+  .ach-track {
+    display: flex !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    scroll-behavior: smooth;
+    padding: 10px 4px 16px !important;
+    scrollbar-width: none;
+  }
+  .ach-track::-webkit-scrollbar {
+    display: none;
+  }
+  .ach-track .ach-card {
+    flex: 0 0 275px !important;
+    min-width: 275px !important;
+    max-width: 275px !important;
+    margin: 0 !important;
+  }
+  .ach-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #5e0b15;
+    color: #ffd54f;
+    border: 2px solid #f5b82e;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+  }
+  .ach-nav-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    background: #7a121f;
+  }
+  .ach-prev { left: 2px; }
+  .ach-next { right: 2px; }
+
+  @media(max-width: 600px) {
+    .ach-slider-wrap { padding: 0 28px; }
+    .ach-track .ach-card { flex: 0 0 245px !important; min-width: 245px !important; max-width: 245px !important; }
+    .ach-nav-btn { width: 34px; height: 34px; font-size: 1.3rem; }
+  }
+</style>
+
 <section id="achievements">
   <h2 class="title">परिवार अभिमान व यशोगाथा</h2>
-  <div class="ach-grid">
-    <!-- कार्ड १ -->
-    <div class="ach-card">
-      <div class="ach-trophy">🏆 डिजिटल व तांत्रिक यश</div>
-      <div class="ach-pic"><img src="ram.jpg" alt="राम मधुकर चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">रा</span></div>
-      <h3>राम मधुकर चक्रुपे</h3>
-      <div class="ach-role">सॉफ्टवेअर प्रोफेशनल • पुणे</div>
-      <p>चक्रुपे परिवाराची संपूर्ण वंशावळ व इतिहास आधुनिक डिजिटल माध्यमातून जगासमोर आणण्याचे मोलाचे कार्य.</p>
+
+  <div class="ach-slider-wrap">
+    <button class="ach-nav-btn ach-prev" onclick="scrollAchTrack(-1)" title="मागे पहा">‹</button>
+
+    <div class="ach-track" id="cw-ach-track">
+      <!-- कार्ड १ -->
+      <div class="ach-card">
+        <div class="ach-trophy">🏆 डिजिटल व तांत्रिक यश</div>
+        <div class="ach-pic"><img src="ram.jpg" alt="राम मधुकर चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">रा</span></div>
+        <h3>राम मधुकर चक्रुपे</h3>
+        <div class="ach-role">सॉफ्टवेअर प्रोफेशनल • पुणे</div>
+        <p>चक्रुपे परिवाराची संपूर्ण वंशावळ व इतिहास आधुनिक डिजिटल माध्यमातून जगासमोर आणण्याचे मोलाचे कार्य.</p>
+      </div>
+
+      <!-- कार्ड २ -->
+      <div class="ach-card">
+        <div class="ach-trophy">🩺 वैद्यकीय क्षेत्रातील गौरव</div>
+        <div class="ach-pic"><img src="rushi.jpg" alt="डॉ. ऋषी राजकुमार चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">ऋ</span></div>
+        <h3>डॉ. ऋषी राजकुमार चक्रुपे</h3>
+        <div class="ach-role">डॉक्टर (MBBS) • लातूर</div>
+        <p>वैद्यकीय क्षेत्रात उच्च शिक्षण पूर्ण करून रुग्णसेवेच्या माध्यमातून चक्रुपे परिवाराचा नावलौकिक उंचावणारे युवा सदस्य.</p>
+      </div>
+
+      <!-- कार्ड ३ -->
+      <div class="ach-card">
+        <div class="ach-trophy">📋 प्रशासकीय सेवा</div>
+        <div class="ach-pic"><img src="nitin.jpg" alt="नितीन सुरेश चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">नि</span></div>
+        <h3>नितीन सुरेश चक्रुपे</h3>
+        <div class="ach-role">कनिष्ठ लिपिक, शिक्षण विभाग, जि. प. लातूर</div>
+        <p>जिल्हा परिषद लातूर येथील प्रशासकीय सेवेत कार्यरत राहून परिवाराची मान उंचावणारे कर्तव्यदक्ष सदस्य.</p>
+      </div>
+
+      <!-- कार्ड ४ -->
+      <div class="ach-card">
+        <div class="ach-trophy">🏗️ अभियांत्रिकी यश</div>
+        <div class="ach-pic"><img src="sushil.jpg" alt="सुशील सुभाष चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">सु</span></div>
+        <h3>सुशील सुभाष चक्रुपे</h3>
+        <div class="ach-role">सिव्हिल इंजिनिअर • पुणे</div>
+        <p>सिव्हिल अभियांत्रिकी क्षेत्रातील कौशल्याने आणि कार्यकर्तृत्वाने परिवाराचा नावलौकिक उंचावणारे युवा सदस्य.</p>
+      </div>
+
+      <!-- कार्ड ५ -->
+      <div class="ach-card">
+        <div class="ach-trophy">💻 आयटी क्षेत्रातील गौरव</div>
+        <div class="ach-pic"><img src="datta.jpg" alt="दत्ता राजकुमार चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">द</span></div>
+        <h3>दत्ता राजकुमार चक्रुपे</h3>
+        <div class="ach-role">आयटी इंजिनिअर • बंगळुरू</div>
+        <p>माहिती तंत्रज्ञान (IT) क्षेत्रात यशस्वी वाटचाल करून चक्रुपे घराण्याची मान उंचावणारे सदस्य.</p>
+      </div>
     </div>
 
-    <!-- कार्ड २ -->
-    <div class="ach-card">
-      <div class="ach-trophy">🩺 वैद्यकीय क्षेत्रातील गौरव</div>
-      <div class="ach-pic"><img src="rushi.jpg" alt="डॉ. ऋषी राजकुमार चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">ऋ</span></div>
-      <h3>डॉ. ऋषी राजकुमार चक्रुपे</h3>
-      <div class="ach-role">डॉक्टर (MBBS) • लातूर</div>
-      <p>वैद्यकीय क्षेत्रात उच्च शिक्षण पूर्ण करून रुग्णसेवेच्या माध्यमातून चक्रुपे परिवाराचा नावलौकिक उंचावणारे युवा सदस्य.</p>
-    </div>
-
-    <!-- कार्ड ३ -->
-    <div class="ach-card">
-      <div class="ach-trophy">📋 प्रशासकीय सेवा</div>
-      <div class="ach-pic"><img src="nitin.jpg" alt="नितीन सुरेश चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">नि</span></div>
-      <h3>नितीन सुरेश चक्रुपे</h3>
-      <div class="ach-role">कनिष्ठ लिपिक, शिक्षण विभाग, जि. प. लातूर</div>
-      <p>जिल्हा परिषद लातूर येथील प्रशासकीय सेवेत कार्यरत राहून परिवाराची मान उंचावणारे कर्तव्यदक्ष सदस्य.</p>
-    </div>
-
-    <!-- कार्ड ४ -->
-    <div class="ach-card">
-      <div class="ach-trophy">🏗️ अभियांत्रिकी यश</div>
-      <div class="ach-pic"><img src="sushil.jpg" alt="सुशील सुभाष चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">सु</span></div>
-      <h3>सुशील सुभाष चक्रुपे</h3>
-      <div class="ach-role">सिव्हिल इंजिनिअर • पुणे</div>
-      <p>सिव्हिल अभियांत्रिकी क्षेत्रातील कौशल्याने आणि कार्यकर्तृत्वाने परिवाराचा नावलौकिक उंचावणारे युवा सदस्य.</p>
-    </div>
-
-    <!-- कार्ड ५ -->
-    <div class="ach-card">
-      <div class="ach-trophy">💻 आयटी क्षेत्रातील गौरव</div>
-      <div class="ach-pic"><img src="datta.jpg" alt="दत्ता राजकुमार चक्रुपे" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">द</span></div>
-      <h3>दत्ता राजकुमार चक्रुपे</h3>
-      <div class="ach-role">आयटी इंजिनिअर • बंगळुरू</div>
-      <p>माहिती तंत्रज्ञान (IT) क्षेत्रात यशस्वी वाटचाल करून चक्रुपे घराण्याची मान उंचावणारे सदस्य.</p>
-    </div>
+    <button class="ach-nav-btn ach-next" onclick="scrollAchTrack(1)" title="पुढे पहा">›</button>
   </div>
 </section>
 
- 
+<script>
+  function scrollAchTrack(dir) {
+    var track = document.getElementById('cw-ach-track');
+    if (!track) return;
+    var step = 290;
+    if (dir === 1 && (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10)) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (dir === -1 && track.scrollLeft <= 10) {
+      track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+    } else {
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+  }
+
+  // दर ३.५ सेकंदांनी कार्ड्स आपोआप पुढे सरकण्यासाठी (माउस नेल्यावर थांबेल)
+  (function autoSlideAchievements() {
+    var track = document.getElementById('cw-ach-track');
+    if (!track) return;
+    var paused = false;
+    track.addEventListener('mouseenter', function() { paused = true; });
+    track.addEventListener('mouseleave', function() { paused = false; });
+    track.addEventListener('touchstart', function() { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function() { setTimeout(function() { paused = false; }, 3000); });
+
+    setInterval(function() {
+      if (!paused) scrollAchTrack(1);
+    }, 3500);
+  })();
+</script>
+
 <section id="blessings">
   <h2 class="title">वाडा आठवणी व आशीर्वाद भिंत</h2>
   <div class="bless-grid">
