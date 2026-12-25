@@ -2524,6 +2524,16 @@ if (window.location.hash) {
     display: none !important;
   }
 </style>
+<style>
+  /* सर्व गोलाकार व गॅलरी फोटोंमध्ये चेहरे वरून कट होऊ नयेत म्हणून */
+  .av img,
+  #m-av img,
+  #root a.card.click .av img,
+  .pride-av img {
+    object-fit: cover !important;
+    object-position: center 12% !important;
+  }
+</style>
 
 </head>
 <body>
