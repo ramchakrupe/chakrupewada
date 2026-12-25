@@ -3029,7 +3029,7 @@ if (window.location.hash) {
     }
   </style>
 
-  <div class="reel-row">
+   <div class="reel-row">
     <!-- व्हिडिओ १ (MP4) -->
     <div class="reel-card" onclick="openReel(0)">
       <span class="reel-play-badge">▶ Video</span>
@@ -3047,25 +3047,9 @@ if (window.location.hash) {
     </div>
   </div>
 
-
-    <!-- व्हिडिओ २ (YouTube थंबनेल + पॉप-अप प्लेअर) -->
-    <div class="reel-card" onclick="openReel(1)">
-      <span class="reel-play-badge">▶ YouTube</span>
-      <img src="ram.jpg" alt="सिंहगड ट्रेक" style="width:100%;height:100%;object-fit:cover;object-position:center 75%;">
-      <div class="reel-cap"><b>🎥 सिंहगड ट्रेक</b><span>एक विलक्षण अनुभव</span></div>
-    </div>
-  </div>
-
   <!-- व्हिडिओ पॉप-अप प्लेअर (Modal) -->
   <div id="reel-modal" onclick="if(event.target===this)closeReel()">
-    <button class="rm-close" onclick="closeReel()">✕ CLOSE</button>
-    <button class="rm-nav rm-prev" onclick="stepReel(-1)">‹</button>
-    <div class="rm-stage">
-      <div id="rm-player" style="width:100%;height:100%;"></div>
-      <div id="rm-caption" class="rm-title"></div>
-    </div>
-    <button class="rm-nav rm-next" onclick="stepReel(1)">›</button>
-  </div>
+
 
   <script>
     var CW_REELS = [
@@ -4522,6 +4506,150 @@ document.addEventListener('click', function(event) {
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zyg0oemapy");
+</script>
+<!-- ====== 4D INTERACTIVE TILT, GOLDEN PARTICLES & ROYAL SHIMMER UPGRADE ====== -->
+<style>
+  /* १. पेजच्या सर्वात वरती सोनेरी स्क्रोल प्रोग्रेस बार */
+  #cw-scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #b8860b, #ffd54f, #fff3b0, #f5b82e);
+    z-index: 999999;
+    box-shadow: 0 0 10px rgba(245, 184, 46, 0.85);
+    pointer-events: none;
+  }
+
+  /* २. मुख्य 'चक्रुपे वाडा' नावावर Liquid Gold Shimmer चमक */
+  .hero h1 {
+    background: linear-gradient(110deg, #ffd54f 20%, #fff8dc 48%, #f5b82e 55%, #ffd54f 80%) !important;
+    background-size: 220% auto !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: cwGoldShimmer 4.5s linear infinite !important;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  }
+  @keyframes cwGoldShimmer {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* ३. तरंगणारे सोनेरी प्रकाशकण (Floating Golden Particles) */
+  #cw-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .cw-spark {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 0%, #f5b82e 60%, transparent 100%);
+    box-shadow: 0 0 8px #ffd54f;
+    opacity: 0;
+    animation: cwFloatUp linear infinite;
+  }
+  @keyframes cwFloatUp {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 0.85; }
+    80% { opacity: 0.65; }
+    100% { transform: translateY(-420px) scale(1.2); opacity: 0; }
+  }
+
+  /* ४. 4D 3D-Tilt कार्ड्ससाठी आधुनिक पॅरॅलॅक्स व ग्लो इफेक्ट */
+  .stat-box, .pride-card, .event-card, .wall-card, .reel-card {
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, box-shadow 0.25s ease !important;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-box:hover, .pride-card:hover, .event-card:hover, .wall-card:hover {
+    box-shadow: 0 14px 28px rgba(94, 11, 21, 0.22), 0 0 0 1.5px rgba(245, 184, 46, 0.7) !important;
+  }
+
+  /* ५. स्क्रोल करताना सेक्शन्स मऊपणे उघडणे (Smooth Reveal) */
+  .cw-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  .cw-reveal.cw-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<div id="cw-scroll-bar"></div>
+
+<script>
+  (function initRoyal4DEffects() {
+    // १. टॉप सोनेरी प्रोग्रेस बार अपडेट करणे
+    var bar = document.getElementById('cw-scroll-bar');
+    window.addEventListener('scroll', function() {
+      var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (bar && height > 0) {
+        bar.style.width = ((winScroll / height) * 100) + '%';
+      }
+    }, { passive: true });
+
+    // २. हिरो सेक्शनमध्ये तरंगणारे १८ हलके सोनेरी प्रकाशकण तयार करणे
+    var hero = document.querySelector('.hero');
+    if (hero && !document.getElementById('cw-particles')) {
+      var pWrap = document.createElement('div');
+      pWrap.id = 'cw-particles';
+      for (var i = 0; i < 18; i++) {
+        var sp = document.createElement('span');
+        sp.className = 'cw-spark';
+        var size = (Math.random() * 4 + 2.5).toFixed(1) + 'px';
+        sp.style.width = size;
+        sp.style.height = size;
+        sp.style.left = (Math.random() * 96 + 2).toFixed(1) + '%';
+        sp.style.animationDuration = (Math.random() * 6 + 6).toFixed(1) + 's';
+        sp.style.animationDelay = (Math.random() * 6).toFixed(1) + 's';
+        pWrap.appendChild(sp);
+      }
+      hero.appendChild(pWrap);
+    }
+
+    // ३. 4D 3D-Tilt इफेक्ट (कार्डवर माउस किंवा बोट फिरवल्यावर ३D कोनात हालचाल)
+    var tiltCards = document.querySelectorAll('.stat-box, .pride-card, .event-card, .wall-card');
+    tiltCards.forEach(function(card) {
+      card.addEventListener('mousemove', function(e) {
+        var rect = card.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = 'perspective(700px) rotateX(' + (-y * 10).toFixed(1) + 'deg) rotateY(' + (x * 10).toFixed(1) + 'deg) scale(1.03)';
+      });
+      card.addEventListener('mouseleave', function() {
+        card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // ४. खालील सेक्शन्ससाठी Smooth Scroll Reveal अ‍ॅनिमेशन
+    var sections = document.querySelectorAll('section');
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('cw-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(sec) {
+        if (sec.id !== 'tree' && sec.id !== 'gallery') {
+          sec.classList.add('cw-reveal');
+          obs.observe(sec);
+        }
+      });
+    }
+  })();
 </script>
 <!-- ====== 4D INTERACTIVE TILT, GOLDEN PARTICLES & ROYAL SHIMMER UPGRADE ====== -->
 <style>
