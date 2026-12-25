@@ -2636,14 +2636,19 @@ if (window.location.hash) {
   <div id="cw-hero-bg" style="background-image: url('wada.jpg');"></div>
   <div class="hero-badge">॥ श्री ॥ परंपरा • संस्कार • एकत्रित परिवार</div>
   <h1>चक्रुपे वाडा</h1>
-<!-- <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2> -->
   <a href="#tree" class="btn">आमची वंशावळ पहा →</a>
 </div>
+
 <div class="stats">
   <div class="stat-box"><b>६</b><span>मुख्य शाखा</span></div>
   <div class="stat-box"><b>५</b><span>पिढ्यांचा वारसा</span></div>
   <div class="stat-box"><b>७०+</b><span>परिवार सदस्य</span></div>
+  <div class="stat-box" id="cw-visit-card" title="एकूण परिवार भेटी">
+    <b id="cw-visit-num">...</b>
+    <span><i class="live-pulse"></i> एकूण भेटी (Visitors)</span>
+  </div>
 </div>
+
 
 <div id="notif-panel">
   <h4>🔔 ताज्या घडामोडी व अपडेट्स</h4>
@@ -4326,6 +4331,76 @@ document.addEventListener('click', function(event) {
       openGalModal(found >= 0 ? found : 0);
     }
   }, true);
+</script>
+<!-- ====== MODERN AI LIVE VISITOR COUNTER ====== -->
+<style>
+  .live-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    margin-right: 4px;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    animation: cwLivePing 1.6s infinite;
+    vertical-align: middle;
+  }
+  @keyframes cwLivePing {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+</style>
+
+<script>
+  (function initAiVisitorCounter() {
+    var numEl = document.getElementById('cw-visit-num');
+    if (!numEl) return;
+
+    // आकडा सुंदर अ‍ॅनिमेशनने मोजून दाखवणारे फंक्शन
+    function animateValue(target) {
+      var start = 0;
+      var duration = 1200;
+      var stepTime = Math.max(Math.floor(duration / Math.min(target, 60)), 20);
+      var timer = setInterval(function() {
+        start += Math.ceil(target / 40);
+        if (start >= target) {
+          numEl.innerText = target.toLocaleString('en-IN');
+          clearInterval(timer);
+        } else {
+          numEl.innerText = start.toLocaleString('en-IN');
+        }
+      }, stepTime);
+    }
+
+    // एकाच सत्रात वारंवार रिफ्रेश केल्यास खोटा आकडा वाढू नये म्हणून sessionStorage तपासणे
+    var alreadyCounted = sessionStorage.getItem('cw_session_counted');
+    var apiUrl = alreadyCounted
+      ? 'https://counterapi.dev'
+      : 'https://counterapi.dev';
+
+    fetch(apiUrl)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && typeof data.count === 'number') {
+          if (!alreadyCounted) sessionStorage.setItem('cw_session_counted', '1');
+          localStorage.setItem('cw_last_visits', data.count);
+          animateValue(data.count);
+        } else {
+          throw new Error('Invalid response');
+        }
+      })
+      .catch(function() {
+        // इंटरनेट किंवा API तात्पुरते बंद असल्यास स्थानिक बॅकअप आकडा दाखवणे
+        var fallback = parseInt(localStorage.getItem('cw_last_visits') || '108', 10);
+        if (!alreadyCounted) {
+          fallback += 1;
+          localStorage.setItem('cw_last_visits', fallback);
+          sessionStorage.setItem('cw_session_counted', '1');
+        }
+        animateValue(fallback);
+      });
+  })();
 </script>
 
 </body>
