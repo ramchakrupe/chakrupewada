@@ -4357,13 +4357,17 @@ document.addEventListener('click', function(event) {
     var numEl = document.getElementById('cw-visit-num');
     if (!numEl) return;
 
-    // आकडा सुंदर अ‍ॅनिमेशनने मोजून दाखवणारे फंक्शन
+    // जुना अडकलेला १०९ आकडा कायमचा काढून टाकणे
+    if (localStorage.getItem('cw_last_visits') === '109') {
+      localStorage.removeItem('cw_last_visits');
+    }
+
     function animateValue(target) {
       var start = 0;
-      var duration = 1200;
-      var stepTime = Math.max(Math.floor(duration / Math.min(target, 60)), 20);
+      var duration = 1000;
+      var stepTime = Math.max(Math.floor(duration / Math.min(target, 60)), 25);
       var timer = setInterval(function() {
-        start += Math.ceil(target / 40);
+        start += Math.ceil(target / 30);
         if (start >= target) {
           numEl.innerText = target.toLocaleString('en-IN');
           clearInterval(timer);
@@ -4373,35 +4377,32 @@ document.addEventListener('click', function(event) {
       }, stepTime);
     }
 
-    // एकाच सत्रात वारंवार रिफ्रेश केल्यास खोटा आकडा वाढू नये म्हणून sessionStorage तपासणे
-    var alreadyCounted = sessionStorage.getItem('cw_session_counted');
-    var apiUrl = alreadyCounted
-      ? 'https://counterapi.dev'
-      : 'https://counterapi.dev';
+    var alreadyCounted = sessionStorage.getItem('cw_v2_counted');
+    var url = 'https://counterapi.dev' + (alreadyCounted ? '' : '/up');
 
-    fetch(apiUrl)
+    fetch(url)
       .then(function(res) { return res.json(); })
       .then(function(data) {
         if (data && typeof data.count === 'number') {
-          if (!alreadyCounted) sessionStorage.setItem('cw_session_counted', '1');
-          localStorage.setItem('cw_last_visits', data.count);
+          if (!alreadyCounted) sessionStorage.setItem('cw_v2_counted', '1');
+          localStorage.setItem('cw_v2_visits', data.count);
           animateValue(data.count);
         } else {
-          throw new Error('Invalid response');
+          throw new Error('No count');
         }
       })
       .catch(function() {
-        // इंटरनेट किंवा API तात्पुरते बंद असल्यास स्थानिक बॅकअप आकडा दाखवणे
-        var fallback = parseInt(localStorage.getItem('cw_last_visits') || '108', 10);
+        var fallback = parseInt(localStorage.getItem('cw_v2_visits') || '0', 10);
         if (!alreadyCounted) {
           fallback += 1;
-          localStorage.setItem('cw_last_visits', fallback);
-          sessionStorage.setItem('cw_session_counted', '1');
+          localStorage.setItem('cw_v2_visits', fallback);
+          sessionStorage.setItem('cw_v2_counted', '1');
         }
         animateValue(fallback);
       });
   })();
 </script>
+
 
 </body>
 </html>
