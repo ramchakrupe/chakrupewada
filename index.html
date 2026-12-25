@@ -2878,7 +2878,7 @@ if (window.location.hash) {
 
   <style>
     .cw-marquee-wrap { overflow: hidden; width: 100%; max-width: 1200px; margin: 20px auto 0; padding: 10px 0; position: relative; }
-    .cw-marquee-track { display: flex; gap: 16px; width: max-content; animation: cwScrollRight 28s linear infinite; }
+    .cw-marquee-track { display: flex; gap: 16px; width: max-content; will-change: transform; transform: translate3d(0,0,0); animation: cwScrollRight 55s linear infinite; }
     .cw-marquee-wrap:hover .cw-marquee-track { animation-play-state: paused; }
     @keyframes cwScrollRight {
       0% { transform: translateX(-50%); }
