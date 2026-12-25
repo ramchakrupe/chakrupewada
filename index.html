@@ -3961,7 +3961,11 @@ document.addEventListener('click', function(event) {
         <label>५. फोटो फाइलचे नाव (ऐच्छिक)</label>
         <input type="text" id="df-img" placeholder="उदा. rushi.jpg">
       </div>
-      <div class="dir-actions">
+      <div class="dir-field">
+        <label>६. जन्मतारीख (DD-MM-YYYY)</label>
+        <input type="text" id="df-bday" maxlength="10" placeholder="उदा. 15-06-1995" oninput="var v=this.value.replace(/\D/g,'').slice(0,8);this.value=v.length>=5?v.slice(0,2)+'-'+v.slice(2,4)+'-'+v.slice(4):v.length>=3?v.slice(0,2)+'-'+v.slice(2):v;">
+      </div>
+        <div class="dir-actions">
         <button class="dir-save" onclick="saveMemberDirectory()">💾 माहिती सेव्ह करा (Live Update)</button>
         <button class="dir-copy" onclick="copyProfilesCode()">📋 GitHub साठी पूर्ण PROFILES कोड कॉपी करा</button>
       </div>
