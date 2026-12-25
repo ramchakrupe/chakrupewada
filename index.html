@@ -2582,22 +2582,48 @@ if (window.location.hash) {
 
 </style>
 <style>
-  /* शाखेचे मुख्य नाव स्क्रोल करताना वरच्या बाजूला स्थिर (Sticky) राहण्यासाठी */
-  #dagduji > h3,
-  #nagorao > h3,
-  #baburao > h3,
-  #vyankatrao > h3,
-  #shivram > h3,
-  #madhukar > h3,
-  .b-head,
-  .branch-head {
+  /* १. शाखेचे मुख्य नाव स्क्रोल करताना वर स्थिर राहण्यासाठी */
+  #dagduji > h3, #nagorao > h3, #baburao > h3,
+  #vyankatrao > h3, #shivram > h3, #madhukar > h3 {
     position: sticky !important;
     top: 0 !important;
     z-index: 50 !important;
     background: linear-gradient(135deg, #4a0810, #6b1d1d) !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
   }
+
+  /* २. '✕ बंद करा' बटण नेहमी हेडिंगच्या वर दिसावे म्हणून (z-index: 9999) */
+  #dagduji a[href="#tree"], #nagorao a[href="#tree"], #baburao a[href="#tree"],
+  #vyankatrao a[href="#tree"], #shivram a[href="#tree"], #madhukar a[href="#tree"],
+  .b-close, .close-btn {
+    z-index: 9999 !important;
+  }
 </style>
+
+<script>
+  /* ३. शाखेच्या बॉक्सबाहेर काळ्या पडद्यावर कुठेही क्लिक केल्यास किंवा Esc दाबल्यास शाखा बंद करणे */
+  document.addEventListener('click', function(e) {
+    var branchIds = ['dagduji', 'nagorao', 'baburao', 'vyankatrao', 'shivram', 'madhukar'];
+    var currentHash = window.location.hash.replace('#', '');
+    if (branchIds.indexOf(currentHash) !== -1) {
+      var activeBranch = document.getElementById(currentHash);
+      if (activeBranch && e.target === activeBranch) {
+        window.location.hash = 'tree';
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var branchIds = ['dagduji', 'nagorao', 'baburao', 'vyankatrao', 'shivram', 'madhukar'];
+      var currentHash = window.location.hash.replace('#', '');
+      if (branchIds.indexOf(currentHash) !== -1) {
+        window.location.hash = 'tree';
+      }
+    }
+  });
+</script>
+
 
 </head>
 <body>
