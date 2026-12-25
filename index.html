@@ -2633,6 +2633,7 @@ if (window.location.hash) {
 </header>
 
 <div id="home" class="hero">
+  <div id="cw-hero-bg" style="background-image: url('wada.jpg');"></div>
   <div class="hero-badge">॥ श्री ॥ परंपरा • संस्कार • एकत्रित परिवार</div>
   <h1>चक्रुपे वाडा</h1>
 <!-- <h2>चक्रुपे परिवारात आपले सहर्ष स्वागत आहे!</h2> -->
@@ -3988,8 +3989,7 @@ document.addEventListener('click', function(event) {
     background: #180507 !important;
   }
 
-  /* बॅकग्राउंड लेयर ज्यावर Zoom-In आणि Left-to-Right मोशन चालेल */
-           #cw-hero-bg {
+  #cw-hero-bg {
     position: absolute;
     inset: 0;
     background-size: cover !important;
@@ -4000,7 +4000,6 @@ document.addEventListener('click', function(event) {
     animation: cwKenBurns 12s ease-in-out infinite alternate;
   }
 
-  /* गडद शाही छटा जेणेकरून सोनेरी अक्षरे स्पष्ट दिसतील */
   .hero::before {
     content: "";
     position: absolute;
@@ -4010,27 +4009,16 @@ document.addEventListener('click', function(event) {
     pointer-events: none;
   }
 
-  /* हिरोमधील मजकूर व बटण नेहमी वर राहण्यासाठी */
   .hero > *:not(#cw-hero-bg) {
     position: relative;
     z-index: 2;
   }
 
-  /* संतुलित Zoom-In आणि पॅन ॲनिमेशन */
   @keyframes cwKenBurns {
-    0% {
-      transform: scale(1.0) translateX(-1%);
-    }
-    100% {
-      transform: scale(1.06) translateX(1%);
-    }
+    0% { transform: scale(1.0) translateX(-1%); }
+    100% { transform: scale(1.06) translateX(1%); }
   }
-</style>
 
-
-<script>
-  <style>
-  <style>
   .hero-arrow {
     position: absolute;
     top: 50%;
@@ -4086,7 +4074,6 @@ document.addEventListener('click', function(event) {
       }, 250);
     }
 
-    // डावे आणि उजवे अ‍ॅरो बटणे जोडणे
     var prevBtn = document.createElement('button');
     prevBtn.className = 'hero-arrow hero-prev';
     prevBtn.innerHTML = '‹';
@@ -4100,11 +4087,9 @@ document.addEventListener('click', function(event) {
     hero.appendChild(prevBtn);
     hero.appendChild(nextBtn);
 
-    // दर ५ सेकंदांनी आपोआप बदलणे
     setInterval(function() { showHeroSlide(curIdx + 1); }, 5000);
   })();
 </script>
-
 
 <!-- ====== SMART 10-DAY EVENT POPUP CONTROLLER ====== -->
 <script>
