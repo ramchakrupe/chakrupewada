@@ -3144,44 +3144,44 @@ if (window.location.hash) {
     </div>
   </div>
 </section>
- 
-  
-<!-- ====== 100% INBUILT INTERACTIVE INDIA MAP WITH FAMILY PINS ====== -->
+ <!-- ====== PART 1: FULL INDIA MAP (CSS + HTML) ====== -->
 <style>
-  .cw-svg-map-wrap {
+  .cw-india-frame {
     position: relative;
     width: 100%;
-    max-width: 680px;
+    max-width: 500px;
     margin: 0 auto;
-    background: radial-gradient(circle at center, #e6f4f8 0%, #cbe5ee 100%);
-    border: 2px solid #d4a373;
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 2.5px solid #d4a373;
     border-radius: 16px;
-    padding: 12px;
-    box-shadow: inset 0 0 25px rgba(14, 116, 144, 0.12), 0 6px 18px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+    padding: 10px;
+    box-shadow: 0 8px 22px rgba(94, 11, 21, 0.14);
+    text-align: center;
   }
   .cw-india-svg {
     width: 100%;
     height: auto;
+    max-height: 440px;
     display: block;
-    filter: drop-shadow(0 6px 10px rgba(94, 11, 21, 0.18));
+    margin: 0 auto;
+    filter: drop-shadow(0 5px 10px rgba(61, 12, 2, 0.22));
   }
   .cw-pin-group {
     cursor: pointer;
     transition: transform 0.2s ease;
   }
   .cw-pin-group:hover {
-    transform: scale(1.15);
+    transform: scale(1.14);
   }
   .cw-pin-ring {
-    fill: rgba(185, 28, 28, 0.35);
-    animation: cwSvgPing 1.8s infinite;
+    fill: rgba(185, 28, 28, 0.42);
+    animation: cwSvgPing 1.7s infinite;
     transform-origin: center;
     transform-box: fill-box;
   }
   @keyframes cwSvgPing {
-    0% { transform: scale(0.8); opacity: 0.9; }
-    100% { transform: scale(2.1); opacity: 0; }
+    0% { transform: scale(0.75); opacity: 0.95; }
+    100% { transform: scale(2.2); opacity: 0; }
   }
   .cw-city-pill {
     background: #fff;
@@ -3202,87 +3202,64 @@ if (window.location.hash) {
 </style>
 
 <section id="city-hubs" style="margin: 24px auto; max-width: 1100px; background: linear-gradient(135deg, #fffdf7, #fdf6e9); border: 2px solid #f5b82e; border-radius: 18px; padding: 22px 16px; box-shadow: 0 10px 28px rgba(94, 11, 21, 0.12);">
-  <h2 class="title" style="margin-bottom: 6px;">📍 चक्रुपे परिवार : भारतभर वास्तव्य नकाशा</h2>
-  <p style="text-align: center; color: #5c3a21; font-size: 0.92rem; margin-bottom: 14px;">नकाशावरील लाल-सोनेरी लोकेशन पिन (📍) किंवा शहराच्या नावावर क्लिक करून तेथील परिवार सदस्य पहा</p>
+  <h2 class="title" style="margin-bottom: 6px;">🇮🇳 चक्रुपे परिवार : भारतभर वास्तव्य नकाशा</h2>
+  <p style="text-align: center; color: #5c3a21; font-size: 0.92rem; margin-bottom: 14px;">नकाशावरील चमकणाऱ्या लोकेशन पिन (📍) किंवा शहराच्या नावावर क्लिक करून तेथील परिवार सदस्य पहा</p>
 
-  <!-- झटपट शहर निवड बटणे -->
-  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px;">
-    <button class="cw-city-pill" onclick="showIndiaCity('भोइसमुद्रगा')">🏛️ भोइसमुद्रगा (मूळ वाडा)</button>
-    <button class="cw-city-pill" onclick="showIndiaCity('लातूर')">🏙️ लातूर</button>
-    <button class="cw-city-pill" onclick="showIndiaCity('पुणे')">💻 पुणे</button>
-    <button class="cw-city-pill" onclick="showIndiaCity('बंगळुरू')">🚀 बंगळुरू</button>
-    <button class="cw-city-pill" onclick="showIndiaCity('मुंबई')">🌊 मुंबई</button>
-  </div>
+  <div id="cw-active-city-pills" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px;"></div>
 
-  <!-- इनबिल्ट भारताचा नकाशा (SVG) -->
-  <div class="cw-svg-map-wrap">
-    <svg class="cw-india-svg" viewBox="0 0 500 560" xmlns="http://w3.org">
-      <!-- भारताची अचूक भौगोलिक रूपरेषा -->
-      <path d="M185,20 L215,15 L235,35 L225,60 L245,85 L265,115 L315,140 L375,155 L425,135 L465,145 L475,170 L445,205 L435,235 L415,220 L395,195 L365,195 L350,235 L325,275 L285,315 L255,365 L235,425 L215,485 L195,530 L180,525 L165,475 L145,415 L125,355 L115,295 L85,275 L55,255 L65,225 L95,215 L85,185 L115,155 L145,125 L155,85 L170,50 Z"
-            fill="#fff8e7" stroke="#5e0b15" stroke-width="3.5" stroke-linejoin="round"/>
-      <!-- महाराष्ट्र राज्य हायलाईट प्रदेश -->
-      <path d="M115,295 L155,280 L215,285 L235,315 L195,345 L135,350 Z"
-            fill="#fde68a" stroke="#b45309" stroke-width="1.5" opacity="0.7"/>
+  <div class="cw-india-frame">
+    <svg class="cw-india-svg" viewBox="0 0 500 570" xmlns="http://w3.org">
+      <path d="M180,18 L208,14 L232,32 L222,58 L244,82 L262,112 L312,138 L372,152 L422,132 L462,142 L474,168 L444,202 L434,234 L414,218 L394,192 L364,194 L348,234 L322,274 L282,316 L252,366 L232,428 L212,488 L194,542 L178,536 L162,480 L142,418 L122,356 L112,296 L82,276 L50,254 L62,222 L94,212 L84,182 L114,152 L144,122 L154,82 L168,48 Z" fill="#fffbeb" stroke="#5e0b15" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M112,296 L154,280 L216,285 L236,316 L196,348 L134,352 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.5" opacity="0.85"/>
+      <path d="M134,352 L196,348 L212,415 L182,458 L150,425 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="1.2" opacity="0.65"/>
+      <circle cx="385" cy="445" r="3" fill="#5e0b15" opacity="0.6"/>
+      <circle cx="388" cy="462" r="3" fill="#5e0b15" opacity="0.6"/>
+      <circle cx="392" cy="480" r="3" fill="#5e0b15" opacity="0.6"/>
+      <circle cx="115" cy="475" r="2.5" fill="#5e0b15" opacity="0.6"/>
+      <text x="235" y="175" fill="#7c2d12" font-size="16" font-weight="bold" text-anchor="middle" opacity="0.55">भारत • INDIA</text>
 
-      <!-- नकाशावरील नाव -->
-      <text x="235" y="185" fill="#7c2d12" font-size="15" font-weight="bold" text-anchor="middle" opacity="0.65">भारत (INDIA)</text>
-
-      <!-- १. मुंबई पिन -->
-      <g class="cw-pin-group" onclick="showIndiaCity('मुंबई')">
-        <circle cx="118" cy="318" r="12" class="cw-pin-ring"/>
-        <circle cx="118" cy="318" r="8" fill="#1d4ed8" stroke="#ffd54f" stroke-width="2"/>
-        <text x="82" y="322" fill="#1e3a8a" font-size="12" font-weight="bold">🌊 मुंबई</text>
+      <g id="pin-मुंबई" class="cw-pin-group" style="display:none;" onclick="showIndiaCity('मुंबई')">
+        <circle cx="115" cy="316" r="12" class="cw-pin-ring"/>
+        <circle cx="115" cy="316" r="8" fill="#1d4ed8" stroke="#ffd54f" stroke-width="2"/>
+        <text x="68" y="314" fill="#1e3a8a" font-size="12" font-weight="bold">🌊 मुंबई</text>
       </g>
-
-      <!-- २. पुणे पिन -->
-      <g class="cw-pin-group" onclick="showIndiaCity('पुणे')">
-        <circle cx="136" cy="330" r="13" class="cw-pin-ring"/>
-        <circle cx="136" cy="330" r="9" fill="#15803d" stroke="#ffd54f" stroke-width="2"/>
-        <text x="102" y="346" fill="#14532d" font-size="12" font-weight="bold">💻 पुणे</text>
+      <g id="pin-पुणे" class="cw-pin-group" style="display:none;" onclick="showIndiaCity('पुणे')">
+        <circle cx="134" cy="328" r="13" class="cw-pin-ring"/>
+        <circle cx="134" cy="328" r="9" fill="#15803d" stroke="#ffd54f" stroke-width="2"/>
+        <text x="90" y="346" fill="#14532d" font-size="12" font-weight="bold">💻 पुणे</text>
       </g>
-
-      <!-- ३. लातूर पिन -->
-      <g class="cw-pin-group" onclick="showIndiaCity('लातूर')">
-        <circle cx="176" cy="328" r="13" class="cw-pin-ring"/>
-        <circle cx="176" cy="328" r="9" fill="#b45309" stroke="#ffd54f" stroke-width="2"/>
-        <text x="188" y="323" fill="#78350f" font-size="12" font-weight="bold">🏙️ लातूर</text>
+      <g id="pin-लातूर" class="cw-pin-group" style="display:none;" onclick="showIndiaCity('लातूर')">
+        <circle cx="176" cy="324" r="13" class="cw-pin-ring"/>
+        <circle cx="176" cy="324" r="9" fill="#b45309" stroke="#ffd54f" stroke-width="2"/>
+        <text x="190" y="320" fill="#78350f" font-size="12" font-weight="bold">🏙️ लातूर</text>
       </g>
-
-      <!-- ४. भोइसमुद्रगा (मूळ वाडा) मुख्य पिन -->
-      <g class="cw-pin-group" onclick="showIndiaCity('भोइसमुद्रगा')">
+      <g id="pin-भोइसमुद्रगा" class="cw-pin-group" style="display:none;" onclick="showIndiaCity('भोइसमुद्रगा')">
         <circle cx="182" cy="338" r="15" class="cw-pin-ring"/>
         <circle cx="182" cy="338" r="10" fill="#5e0b15" stroke="#ffd54f" stroke-width="2.5"/>
-        <text x="195" y="343" fill="#5e0b15" font-size="13" font-weight="bold">🏛️ भोइसमुद्रगा (वाडा)</text>
+        <text x="196" y="343" fill="#5e0b15" font-size="13" font-weight="bold">🏛️ भोइसमुद्रगा</text>
       </g>
-
-      <!-- ५. बंगळुरू पिन -->
-      <g class="cw-pin-group" onclick="showIndiaCity('बंगळुरू')">
-        <circle cx="182" cy="435" r="13" class="cw-pin-ring"/>
-        <circle cx="182" cy="435" r="9" fill="#6d28d9" stroke="#ffd54f" stroke-width="2"/>
-        <text x="195" y="439" fill="#4c1d95" font-size="12" font-weight="bold">🚀 बंगळुरू</text>
+      <g id="pin-बंगळुरू" class="cw-pin-group" style="display:none;" onclick="showIndiaCity('बंगळुरू')">
+        <circle cx="182" cy="432" r="13" class="cw-pin-ring"/>
+        <circle cx="182" cy="432" r="9" fill="#6d28d9" stroke="#ffd54f" stroke-width="2"/>
+        <text x="196" y="437" fill="#4c1d95" font-size="12" font-weight="bold">🚀 बंगळुरू</text>
       </g>
     </svg>
   </div>
 
-  <!-- निवडलेल्या शहरातील सदस्यांची यादी -->
   <div id="cw-city-result" style="display:none; margin-top: 16px; background: #fff; border: 2px solid #f5b82e; border-radius: 14px; padding: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.08);"></div>
 </section>
-
+<!-- ====== PART 2: INDIA MAP LOGIC (SCRIPT) ====== -->
 <script>
   var CW_SVG_CITIES = {
-    'भोइसमुद्रगा': { title: '🏛️ भोइसमुद्रगा (ता. लातूर)', tag: 'मूळ ऐतिहासिक चक्रुपे वाडा', keywords: ['भोइसमुद्रगा'] },
-    'लातूर': { title: '🏙️ लातूर शहर', tag: 'वैद्यकीय, प्रशासकीय व व्यवसाय केंद्र', keywords: ['लातूर', 'लातुर'] },
-    'पुणे': { title: '💻 पुणे शहर', tag: 'IT, अभियांत्रिकी व कॉर्पोरेट हब', keywords: ['पुणे', 'हडपसर'] },
-    'बंगळुरू': { title: '🚀 बंगळुरू (कर्नाटक)', tag: 'आयटी व सॉफ्टवेअर क्षेत्र', keywords: ['बंगळुरू', 'बंगलोर'] },
-    'मुंबई': { title: '🌊 मुंबई शहर', tag: 'आर्थिक व व्यावसायिक केंद्र', keywords: ['मुंबई', 'ठाणे'] }
+    'भोइसमुद्रगा': { btn: '🏛️ भोइसमुद्रगा (मूळ वाडा)', title: '🏛️ भोइसमुद्रगा (ता. लातूर)', tag: 'मूळ ऐतिहासिक चक्रुपे वाडा', keywords: ['भोइसमुद्रगा'] },
+    'लातूर': { btn: '🏙️ लातूर', title: '🏙️ लातूर शहर', tag: 'वैद्यकीय, प्रशासकीय व व्यवसाय केंद्र', keywords: ['लातूर', 'लातुर'] },
+    'पुणे': { btn: '💻 पुणे', title: '💻 पुणे शहर', tag: 'IT, अभियांत्रिकी व कॉर्पोरेट हब', keywords: ['पुणे', 'हडपसर'] },
+    'बंगळुरू': { btn: '🚀 बंगळुरू', title: '🚀 बंगळुरू (कर्नाटक)', tag: 'आयटी व सॉफ्टवेअर क्षेत्र', keywords: ['बंगळुरू', 'बंगलोर'] },
+    'मुंबई': { btn: '🌊 मुंबई', title: '🌊 मुंबई शहर', tag: 'आर्थिक व व्यावसायिक केंद्र', keywords: ['मुंबई', 'ठाणे'] }
   };
 
-  function showIndiaCity(cityName) {
-    var loc = CW_SVG_CITIES[cityName];
-    var resBox = document.getElementById('cw-city-result');
-    if (!loc || !resBox) return;
-
-    var members = [];
+  function getCityMemberList(loc) {
+    var members = new Array();
     if (typeof PROFILES !== 'undefined') {
       Object.keys(PROFILES).forEach(function(name) {
         var p = PROFILES[name];
@@ -3292,45 +3269,110 @@ if (window.location.hash) {
         }
       });
     }
+    return members;
+  }
 
-    var html =
-      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1.5px solid #f3e5c8; padding-bottom:10px; margin-bottom:12px;">' +
-        '<div>' +
-          '<h3 style="color:#5e0b15; margin:0; font-size:1.15rem;">' + loc.title + ' — <span style="color:#b45309;">' + members.length + ' सदस्य</span></h3>' +
-          '<span style="font-size:0.82rem; color:#6b4423;">' + loc.tag + '</span>' +
-        '</div>' +
-        '<button onclick="document.getElementById(\'cw-city-result\').style.display=\'none\'" style="background:#5e0b15; color:#ffd54f; border:none; border-radius:20px; padding:5px 12px; cursor:pointer; font-size:0.82rem; font-weight:bold;">✕ बंद करा</button>' +
-      '</div>';
+  (function highlightOnlyActiveCities() {
+    var pillsBox = document.getElementById('cw-active-city-pills');
+    if (!pillsBox) return;
 
-    if (members.length === 0) {
-      html += '<p style="color:#666; font-size:0.9rem; margin:0;">या शहरातील सदस्यांची माहिती Admin फॉर्ममधून अद्ययावत केली जात आहे.</p>';
-    } else {
-      html += '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px;">' +
-        members.map(function(m) {
-          var initChar = m.name.replace('स्व.', '').trim().charAt(0);
-          var av = m.img
-            ? '<img src="' + m.img + '" alt="' + m.name + '" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #f5b82e;" onerror="this.style.display=\'none\'">'
-            : '<div style="width:48px;height:48px;border-radius:50%;background:#5e0b15;color:#ffd54f;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.1rem;border:2px solid #f5b82e;">' + initChar + '</div>';
-          var callBtn = (m.phone && m.phone.length >= 10)
-            ? '<a href="tel:' + m.phone + '" style="background:#16a34a;color:#fff;padding:4px 10px;border-radius:15px;font-size:0.78rem;text-decoration:none;font-weight:bold;">📞 कॉल</a>'
-            : '';
+    Object.keys(CW_SVG_CITIES).forEach(function(cityName) {
+      var loc = CW_SVG_CITIES[cityName];
+      var count = getCityMemberList(loc).length;
+      if (count > 0) {
+        var pinEl = document.getElementById('pin-' + cityName);
+        if (pinEl) pinEl.style.display = 'inline';
 
-          return '<div style="background:#fffaf0; border:1.5px solid #e5d5b5; border-left:4px solid #5e0b15; border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px;">' +
-            av +
-            '<div style="flex:1; min-width:0;">' +
-              '<div style="font-weight:bold; color:#3d0c02; font-size:0.95rem;">' + m.name + '</div>' +
-              '<div style="color:#7c2d12; font-size:0.8rem; margin-top:2px;">' + m.job + '</div>' +
-            '</div>' +
-            callBtn +
-          '</div>';
-        }).join('') +
-      '</div>';
-    }
+        var btn = document.createElement('button');
+        btn.className = 'cw-city-pill';
+        btn.innerText = loc.btn + ' (' + count + ')';
+        btn.onclick = function() { showIndiaCity(cityName); };
+        pillsBox.appendChild(btn);
+      }
+    });
+  })();
 
-    resBox.innerHTML = html;
+  function showIndiaCity(cityName) {
+    var loc = CW_SVG_CITIES[cityName];
+    var resBox = document.getElementById('cw-city-result');
+    if (!loc || !resBox) return;
+
+    var members = getCityMemberList(loc);
+    resBox.innerHTML = '';
+
+    var header = document.createElement('div');
+    header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1.5px solid #f3e5c8;padding-bottom:10px;margin-bottom:12px;';
+
+    var titleWrap = document.createElement('div');
+    var h3 = document.createElement('h3');
+    h3.style.cssText = 'color:#5e0b15;margin:0;font-size:1.15rem;';
+    h3.innerText = loc.title + ' — ' + members.length + ' सदस्य';
+    var sub = document.createElement('span');
+    sub.style.cssText = 'font-size:0.82rem;color:#6b4423;';
+    sub.innerText = loc.tag;
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(sub);
+
+    var closeBtn = document.createElement('button');
+    closeBtn.innerText = '✕ बंद करा';
+    closeBtn.style.cssText = 'background:#5e0b15;color:#ffd54f;border:none;border-radius:20px;padding:5px 12px;cursor:pointer;font-size:0.82rem;font-weight:bold;';
+    closeBtn.onclick = function() { resBox.style.display = 'none'; };
+
+    header.appendChild(titleWrap);
+    header.appendChild(closeBtn);
+    resBox.appendChild(header);
+
+    var grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;';
+
+    members.forEach(function(m) {
+      var card = document.createElement('div');
+      card.style.cssText = 'background:#fffaf0;border:1.5px solid #e5d5b5;border-left:4px solid #5e0b15;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;';
+
+      var initChar = m.name.replace('स्व.', '').trim().charAt(0);
+      if (m.img) {
+        var img = document.createElement('img');
+        img.src = m.img;
+        img.alt = m.name;
+        img.style.cssText = 'width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #f5b82e;';
+        img.onerror = function() { this.style.display = 'none'; };
+        card.appendChild(img);
+      } else {
+        var av = document.createElement('div');
+        av.innerText = initChar;
+        av.style.cssText = 'width:48px;height:48px;border-radius:50%;background:#5e0b15;color:#ffd54f;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.1rem;border:2px solid #f5b82e;';
+        card.appendChild(av);
+      }
+
+      var info = document.createElement('div');
+      info.style.cssText = 'flex:1;min-width:0;';
+      var nameEl = document.createElement('div');
+      nameEl.innerText = m.name;
+      nameEl.style.cssText = 'font-weight:bold;color:#3d0c02;font-size:0.95rem;';
+      var jobEl = document.createElement('div');
+      jobEl.innerText = m.job;
+      jobEl.style.cssText = 'color:#7c2d12;font-size:0.8rem;margin-top:2px;';
+      info.appendChild(nameEl);
+      info.appendChild(jobEl);
+      card.appendChild(info);
+
+      if (m.phone && m.phone.length >= 10) {
+        var callLink = document.createElement('a');
+        callLink.href = 'tel:' + m.phone;
+        callLink.innerText = '📞 कॉल';
+        callLink.style.cssText = 'background:#16a34a;color:#fff;padding:4px 10px;border-radius:15px;font-size:0.78rem;text-decoration:none;font-weight:bold;';
+        card.appendChild(callLink);
+      }
+      grid.appendChild(card);
+    });
+
+    resBox.appendChild(grid);
     resBox.style.display = 'block';
   }
 </script>
+
+  
+
         
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
   <section id="events">
