@@ -3144,15 +3144,6 @@ if (window.location.hash) {
     </div>
   </div>
 </section>
-  <!-- ====== AUTO BIRTHDAY & CELEBRATION SPOTLIGHT ====== -->
-<section id="cw-bday-sec" style="margin: 22px auto; max-width: 1050px; background: linear-gradient(135deg, #4a0810, #7a1521); border: 2.5px solid #f5b82e; border-radius: 18px; padding: 20px 18px; color: #fff; box-shadow: 0 12px 30px rgba(74, 8, 16, 0.28); text-align: center;">
-  <div style="display: inline-block; background: rgba(245, 184, 46, 0.18); border: 1px solid #f5b82e; color: #ffd54f; padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: bold; margin-bottom: 8px;">
-    🎂 चक्रुपे परिवार वाढदिवस व आनंद सोहळा
-  </div>
-  <div id="cw-bday-display"></div>
-</section>
-
-<script>
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
   <section id="events">
   <h2 class="title">कौटुंबिक कार्यक्रम व डिजिटल निमंत्रणे</h2>
@@ -4847,62 +4838,6 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
-  <!-- ====== AUTO BIRTHDATE FIELD IN ADMIN FORM & SYNC WITH BIRTHDAY CARD ====== -->
-<script>
-  window.addEventListener('DOMContentLoaded', function() {
-    // १. Admin फॉर्म आपोआप शोधून त्यात 'जन्मतारीख (Birthdate)' रकाना जोडणे
-    var adminInputs = document.querySelectorAll('#admin-modal input, #cw-admin-modal input, [id*="adm"] input');
-    var targetFormBox = null;
-
-    if (adminInputs.length > 0) {
-      targetFormBox = adminInputs[0].parentNode;
-    } else {
-      // फॉर्म मधील कोणत्याही पहिल्या इनपुटचा पॅरेंट शोधणे
-      var jobInput = document.getElementById('adm-job') || document.getElementById('adm-bio') || document.getElementById('adm-phone');
-      if (jobInput) targetFormBox = jobInput.parentNode;
-    }
-
-    if (targetFormBox && !document.getElementById('cw-adm-bday')) {
-      var bdayWrap = document.createElement('div');
-      bdayWrap.style.marginTop = '8px';
-      bdayWrap.innerHTML =
-        '<label style="font-size:0.82rem; font-weight:bold; color:#5e0b15; display:block;">🎂 जन्मतारीख (Birthdate):</label>' +
-        '<input type="date" id="cw-adm-bday" style="width:100%; padding:8px; border:1.5px solid #d4a373; border-radius:8px; margin-top:3px; box-sizing:border-box;">';
-
-      // पहिल्या किंवा दुसऱ्या इनपुटच्या खाली जोडणे
-      var refNode = document.getElementById('adm-job') || document.getElementById('adm-bio') || targetFormBox.lastElementChild;
-      if (refNode && refNode.nextSibling) {
-        targetFormBox.insertBefore(bdayWrap, refNode.nextSibling);
-      } else {
-        targetFormBox.appendChild(bdayWrap);
-      }
-    }
-
-    // २. Admin फॉर्ममधून कॉपी होणाऱ्या कोडमध्ये आपोआप bday: 'YYYY-MM-DD' जोडणे
-    document.addEventListener('click', function(e) {
-      var btn = e.target.closest('button');
-      if (btn && (btn.innerText.indexOf('कॉपी') !== -1 || btn.innerText.indexOf('Copy') !== -1 || btn.innerText.indexOf('तयार') !== -1)) {
-        setTimeout(function() {
-          var bdayEl = document.getElementById('cw-adm-bday');
-          var bVal = bdayEl ? bdayEl.value : '';
-          if (!bVal) return;
-
-          // आउटपुट textarea किंवा pre बॉक्स शोधा आणि त्यात bday जोडा
-          var outBoxes = document.querySelectorAll('textarea, pre, code');
-          outBoxes.forEach(function(box) {
-            var txt = box.value !== undefined ? box.value : box.innerText;
-            if (txt && txt.indexOf('img:') !== -1 && txt.indexOf('bday:') === -1) {
-              var updated = txt.replace(/(img:\s*'[^']*',)/, "$1\n    bday: '" + bVal + "',");
-              if (box.value !== undefined) box.value = updated;
-              else box.innerText = updated;
-              if (navigator.clipboard) navigator.clipboard.writeText(updated);
-            }
-          });
-        }, 120);
-      }
-    });
-  });
-</script>
-
+  
 </body>
 </html>
