@@ -4895,6 +4895,62 @@ document.addEventListener('click', function(event) {
     }
   })();
 </script>
-  
+  <!-- ====== AUTO BIRTHDATE FIELD IN ADMIN FORM & SYNC WITH BIRTHDAY CARD ====== -->
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    // १. Admin फॉर्म आपोआप शोधून त्यात 'जन्मतारीख (Birthdate)' रकाना जोडणे
+    var adminInputs = document.querySelectorAll('#admin-modal input, #cw-admin-modal input, [id*="adm"] input');
+    var targetFormBox = null;
+
+    if (adminInputs.length > 0) {
+      targetFormBox = adminInputs[0].parentNode;
+    } else {
+      // फॉर्म मधील कोणत्याही पहिल्या इनपुटचा पॅरेंट शोधणे
+      var jobInput = document.getElementById('adm-job') || document.getElementById('adm-bio') || document.getElementById('adm-phone');
+      if (jobInput) targetFormBox = jobInput.parentNode;
+    }
+
+    if (targetFormBox && !document.getElementById('cw-adm-bday')) {
+      var bdayWrap = document.createElement('div');
+      bdayWrap.style.marginTop = '8px';
+      bdayWrap.innerHTML =
+        '<label style="font-size:0.82rem; font-weight:bold; color:#5e0b15; display:block;">🎂 जन्मतारीख (Birthdate):</label>' +
+        '<input type="date" id="cw-adm-bday" style="width:100%; padding:8px; border:1.5px solid #d4a373; border-radius:8px; margin-top:3px; box-sizing:border-box;">';
+
+      // पहिल्या किंवा दुसऱ्या इनपुटच्या खाली जोडणे
+      var refNode = document.getElementById('adm-job') || document.getElementById('adm-bio') || targetFormBox.lastElementChild;
+      if (refNode && refNode.nextSibling) {
+        targetFormBox.insertBefore(bdayWrap, refNode.nextSibling);
+      } else {
+        targetFormBox.appendChild(bdayWrap);
+      }
+    }
+
+    // २. Admin फॉर्ममधून कॉपी होणाऱ्या कोडमध्ये आपोआप bday: 'YYYY-MM-DD' जोडणे
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('button');
+      if (btn && (btn.innerText.indexOf('कॉपी') !== -1 || btn.innerText.indexOf('Copy') !== -1 || btn.innerText.indexOf('तयार') !== -1)) {
+        setTimeout(function() {
+          var bdayEl = document.getElementById('cw-adm-bday');
+          var bVal = bdayEl ? bdayEl.value : '';
+          if (!bVal) return;
+
+          // आउटपुट textarea किंवा pre बॉक्स शोधा आणि त्यात bday जोडा
+          var outBoxes = document.querySelectorAll('textarea, pre, code');
+          outBoxes.forEach(function(box) {
+            var txt = box.value !== undefined ? box.value : box.innerText;
+            if (txt && txt.indexOf('img:') !== -1 && txt.indexOf('bday:') === -1) {
+              var updated = txt.replace(/(img:\s*'[^']*',)/, "$1\n    bday: '" + bVal + "',");
+              if (box.value !== undefined) box.value = updated;
+              else box.innerText = updated;
+              if (navigator.clipboard) navigator.clipboard.writeText(updated);
+            }
+          });
+        }, 120);
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
