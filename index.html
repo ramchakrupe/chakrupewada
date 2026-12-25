@@ -3290,10 +3290,14 @@ function getBranchTotal(id) {
   return Object.keys(uniqueNames).length;
 }
 
-function L(n, id) {
+function L(n, id, img) {
   var initial = n.replace(/^[०-९0-9]+\.\s*/, '').replace('स्व.', '').trim().charAt(0);
-  return '<a href="#' + id + '" class="card m click"><div class="av">' + initial + '</div><div class="name">' + n + '</div></a>';
+  var avHtml = img 
+    ? '<img src="' + img + '" alt="' + n + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + initial + '\'">' 
+    : initial;
+  return '<a href="#' + id + '" class="card m click"><div class="av">' + avHtml + '</div><div class="name">' + n + '</div></a>';
 }
+
 
 function fill(id, a) {
   var e = document.getElementById(id);
@@ -3328,13 +3332,14 @@ document.getElementById('root').innerHTML =
 
   '<p style="color:var(--m);font-weight:bold;margin:12px 0">👇 सविस्तर परिवार पाहण्यासाठी खालील नावावर क्लिक करा 👇</p>' +
   [
-    ['१. स्व.दगडूजी गोविंदराव चक्रुपे', 'dagduji'],
-    ['२. स्व.नागोराव गोविंदराव चक्रुपे', 'nagorao'],
-    ['३. स्व.बाबुराव गोविंदराव चक्रुपे', 'baburao'],
-    ['४. व्यंकटराव गोविंदराव चक्रुपे', 'vyankatrao'],
-    ['५. शिवराम गोविंदराव चक्रुपे', 'shivram'],
-    ['६. स्व.मधुकर गोविंदराव चक्रुपे', 'madhukar']
-  ].map(function(b) { return L(b[0], b[1]); }).join('');
+    ['१. स्व.दगडूजी गोविंदराव चक्रुपे', 'dagduji', ''],
+    ['२. स्व.नागोराव गोविंदराव चक्रुपे', 'nagorao', ''],
+    ['३. स्व.बाबुराव गोविंदराव चक्रुपे', 'baburao', ''],
+    ['४. व्यंकटराव गोविंदराव चक्रुपे', 'vyankatrao', ''],
+    ['५. शिवराम गोविंदराव चक्रुपे', 'shivram', ''],
+    ['६. स्व.मधुकर गोविंदराव चक्रुपे', 'madhukar', 'madhukar.jpg']
+  ].map(function(b) { return L(b[0], b[1], b[2]); }).join('');
+
 
 var D = {
   'd-head': [['स्व.दगडूजी गोविंदराव चक्रुपे', 'm'], ['स्व.इंदिराबाई दगडूजी चक्रुपे', 'f']],
