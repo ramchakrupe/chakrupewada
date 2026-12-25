@@ -4309,12 +4309,11 @@ document.addEventListener('click', function(event) {
 </div>
 
 <script>
-  function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
+    function toggleAiBox() { var w = document.getElementById('cw-ai-window'); w.style.display = (w.style.display === 'block') ? 'none' : 'block'; }
   function askQuick(t) { document.getElementById('cw-ai-inp').value = t; runFamilyAi(); }
   var lastAiMember = null;
 
-      var AI_ENG_MAP = {
-      // मराठी देवनागरी अक्षरांचे आपोआप इंग्लिश ध्वनी-रूपांतर करणारे इंजिन (सर्व नावे, गावे व आडनावांसाठी)
+  // मराठी देवनागरी अक्षरांचे आपोआप इंग्लिश ध्वनी-रूपांतर करणारे इंजिन (सर्व नावे, गावे व आडनावांसाठी)
   function marathiToEnglishAuto(marStr) {
     if (!marStr) return '';
     var map = {
@@ -4333,7 +4332,6 @@ document.addEventListener('click', function(event) {
       var next = marStr[i + 1] || '';
       if (map[ch] !== undefined) {
         res += map[ch];
-        // व्यंजनानंतर स्वर किंवा हलंत नसल्यास आपोआप 'a' जोडणे
         if ('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ'.indexOf(ch) !== -1 &&
             'ािीुूृेैोौंः्'.indexOf(next) === -1 && next !== ' ' && next !== '') {
           res += 'a';
@@ -4351,7 +4349,8 @@ document.addEventListener('click', function(event) {
       'ram': 'राम', 'rushi': 'ऋषी', 'rushikesh': 'ऋषी', 'shweta': 'श्वेता',
       'datta': 'दत्ता', 'nitin': 'नितीन', 'pravin': 'प्रविण', 'praveen': 'प्रविण',
       'sham': 'शाम', 'shyam': 'शाम', 'sushil': 'सुशील', 'suraj': 'सूरज',
-      'mayank': 'मयंक', 'ira': 'इरा', 'eera': 'ईरा', 'krishiv': 'क्रीशिव ', 'krish': 'कृषिव',
+      'mayank': 'मयंक', 'ira': 'इरा', 'eera': 'ईरा', 'krishiv': 'क्रीशिव', 'krish': 'क्रीशिव',
+      'namdevrao': 'नामदेवराव', 'govindrao': 'गोविंदराव',
       'chakrupe': 'चक्रुपे', 'bhoisamudraga': 'भोइसमुद्रगा', 'latur': 'लातूर', 'pune': 'पुणे'
     };
     if (typeof allMembers !== 'undefined') {
@@ -4376,14 +4375,6 @@ document.addEventListener('click', function(event) {
     return str.split(/\s+/).map(function(w) {
       var clean = w.toLowerCase().replace(/[?.,!'"]/g, '');
       return autoDict[clean] || w;
-    }).join(' ');
-  }
-
-
-  function translateQueryToMarathi(str) {
-    return str.split(/\s+/).map(function(w) {
-      var clean = w.toLowerCase().replace(/[?.,!'"]/g, '');
-      return AI_ENG_MAP[clean] || w;
     }).join(' ');
   }
 
