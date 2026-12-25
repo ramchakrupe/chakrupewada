@@ -4339,7 +4339,7 @@ document.addEventListener('click', function(event) {
 </div>
 
 <script>
-  var CW_GALLERY_LIST = [
+    var CW_GALLERY_LIST = [
     { src: 'wadanew.jpg', title: '🏛 ऐतिहासिक चक्रुपे वाडा • मु. पो. भोइसमुद्रगा' },
     { src: 'wada.jpg', title: '✨ परंपरा आणि संस्कार • ५ पिढ्यांचा वारसा' },
     { src: 'chakulagn.jpg', title: '💍 चक्रुपे परिवार विवाह सोहळा' },
@@ -4348,11 +4348,10 @@ document.addEventListener('click', function(event) {
     { src: 'chakulagn4.jpg', title: '🙏 परिवाराचे आशीर्वाद' },
     { src: 'ram.jpg', title: '💻 राम मधुकर चक्रुपे • डिजिटल वंशावळ' },
     { src: 'rushi.jpg', title: '🩺 डॉ. ऋषी राजकुमार चक्रुपे (MBBS)' },
-    { src: 'nitin.jpg', title: '📋 नितीन सुरेश चक्रुपे • जि. प. लातूर' }
+    { src: 'nitin.jpg', title: '📋 नितीन सुरेश चक्रुपे • जि. प. लातूर' },
     { src: 'rutulagn.jpg', title: '💍 ऋतुजा विवाह सोहळा • मंगलमय क्षण' },
     { src: 'rutulagn1.jpg', title: '🌸 ऋतुजा विवाह सोहळा • कौटुंबिक आनंद' },
-    { src: 'rutulagn2.jpg', title: '🎉 ऋतुजा विवाह सोहळा • चक्रुपे परिवार' },
-
+    { src: 'rutulagn2.jpg', title: '🎉 ऋतुजा विवाह सोहळा • चक्रुपे परिवार' }
   ];
   var curGalIdx = 0;
 
@@ -4366,17 +4365,29 @@ document.addEventListener('click', function(event) {
   function stepGalPhoto(dir) { openGalModal(curGalIdx + dir); }
   function closeGalModal() { document.getElementById('cw-gal-modal').style.display = 'none'; }
 
-  // गॅलरीतील कोणत्याही फोटोवर क्लिक केल्यास हा नवीन स्लायडर उघडणे
+  // गॅलरीतील कोणत्याही कार्डवर क्लिक केल्यास फोटो उघडणे
   document.addEventListener('click', function(e) {
-    var img = e.target.closest('.mm-slide-card img, .gal-card img');
-    if (img) {
+    var card = e.target.closest('.mm-slide-card, .gal-card');
+    if (card) {
       e.stopImmediatePropagation();
-      var srcName = img.getAttribute('src');
+      var img = card.querySelector('img');
+      var srcName = img ? img.getAttribute('src') : '';
       var found = CW_GALLERY_LIST.findIndex(function(item) { return item.src === srcName; });
       openGalModal(found >= 0 ? found : 0);
     }
   }, true);
+
+  // कीबोर्डवर Esc, डावा व उजवा बाण दाबल्यास नियंत्रण ठेवणे
+  document.addEventListener('keydown', function(e) {
+    var modal = document.getElementById('cw-gal-modal');
+    if (modal && modal.style.display === 'flex') {
+      if (e.key === 'Escape') closeGalModal();
+      if (e.key === 'ArrowRight') stepGalPhoto(1);
+      if (e.key === 'ArrowLeft') stepGalPhoto(-1);
+    }
+  });
 </script>
+
 <!-- ====== MODERN AI LIVE VISITOR COUNTER ====== -->
 <style>
   .live-pulse {
