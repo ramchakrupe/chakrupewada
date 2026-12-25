@@ -3411,29 +3411,7 @@ if (window.location.hash) {
 </script>
 
 
-    var html = '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3e5c8; padding-bottom:8px; margin-bottom:10px;">' +
-      '<b style="color:#5e0b15; font-size:1.05rem;">📍 ' + city + ' येथील परिवार सदस्य (' + matches.length + ')</b>' +
-      '<button onclick="document.getElementById(\'cw-city-result\').style.display=\'none\'" style="background:#5e0b15; color:#ffd54f; border:none; border-radius:15px; padding:3px 10px; cursor:pointer; font-size:0.8rem;">✕ बंद करा</button>' +
-    '</div>';
-
-    if (matches.length === 0) {
-      html += '<p style="color:#666; font-size:0.9rem; margin:0;">या शहरातील सदस्यांची माहिती Admin फॉर्ममधून अद्ययावत केली जात आहे.</p>';
-    } else {
-      html += '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px;">' +
-        matches.map(function(m) {
-          return '<div style="background:#fffaf0; border:1px solid #ead8b1; border-radius:8px; padding:8px 12px;">' +
-            '<div style="font-weight:bold; color:#3d0c02; font-size:0.92rem;">' + m.name + '</div>' +
-            '<div style="color:#7c2d12; font-size:0.8rem;">' + m.job + '</div>' +
-          '</div>';
-        }).join('') +
-      '</div>';
-    }
-
-    resBox.innerHTML = html;
-    resBox.style.display = 'block';
-  }
-</script>
-
+            
   <!-- येथे 'कौटुंबिक कार्यक्रम' हा नवीन विभाग पेस्ट करा -->
   <section id="events">
   <h2 class="title">कौटुंबिक कार्यक्रम व डिजिटल निमंत्रणे</h2>
