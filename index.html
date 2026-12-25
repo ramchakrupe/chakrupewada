@@ -5397,43 +5397,71 @@ document.addEventListener('click', function(event) {
     return out;
   };
 </script>
-<!-- ====== SUPER-SMART AI CHATBOT (PART 3 of 3) ====== -->
+<!-- ====== UNIVERSAL AI CHATBOT HOOK (PART 3 of 3) ====== -->
 <script>
-  (function attachSuperSmartChatUI() {
-    function bind() {
-      var chatBox = document.getElementById('cw-ai-box') || document.getElementById('ai-modal') || document.querySelector('[id*="ai"]');
-      if (!chatBox) return;
+  (function hookExistingAiChat() {
+    function interceptAllChats() {
+      // जुन्या चॅटबॉटचे input आणि button शोधा (placeholder वरून अचूक ओळखणे)
+      var allInputs = document.querySelectorAll('input[type="text"]');
+      var chatInp = null;
+      allInputs.forEach(function(el) {
+        if (el.placeholder && (el.placeholder.indexOf('सदस्याचे') !== -1 || el.placeholder.indexOf('प्रश्न') !== -1)) {
+          chatInp = el;
+        }
+      });
 
-      var inp = chatBox.querySelector('input[type="text"]');
-      var sendBtn = chatBox.querySelector('button[type="submit"], button:last-of-type');
-      var msgArea = chatBox.querySelector('[id*="msg"], [id*="chat"], [id*="body"]');
+      if (!chatInp || chatInp.dataset.cwHooked) return;
+      chatInp.dataset.cwHooked = '1';
 
-      if (!inp || !sendBtn || inp.dataset.cwPart3Bound) return;
-      inp.dataset.cwPart3Bound = '1';
+      // इनपुटच्या शेजारचे Send बटण आणि वरचा मेसेज बॉक्स शोधणे
+      var footerRow = chatInp.parentElement;
+      var sendBtn = footerRow ? footerRow.querySelector('button') : null;
+      var chatContainer = footerRow ? footerRow.parentElement : null;
+      var msgBox = null;
 
-      function handleAsk(e) {
-        var q = inp.value.trim();
-        if (!q || !msgArea || !window.CW_AI_ANSWER) return;
-        var reply = window.CW_AI_ANSWER(q);
-        if (reply) {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          inp.value = '';
-          msgArea.innerHTML +=
-            '<div style="text-align:right;margin:6px 0;"><span style="background:#5e0b15;color:#fff;padding:7px 12px;border-radius:14px 14px 2px 14px;display:inline-block;font-size:0.88rem;">' + q + '</span></div>' +
-            '<div style="text-align:left;margin:6px 0;"><div style="background:#fff8e7;border:1.5px solid #f5b82e;color:#3d0c02;padding:9px 12px;border-radius:14px 14px 14px 2px;display:inline-block;font-size:0.88rem;line-height:1.45;">' + reply + '</div></div>';
-          msgArea.scrollTop = msgArea.scrollHeight;
+      if (chatContainer) {
+        var divs = chatContainer.querySelectorAll('div');
+        for (var i = 0; i < divs.length; i++) {
+          if (divs[i].innerText && divs[i].innerText.indexOf('चक्रुपे वाडा AI आहे') !== -1 && divs[i] !== chatContainer) {
+            msgBox = divs[i];
+          }
         }
       }
 
-      sendBtn.addEventListener('click', handleAsk, true);
-      inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleAsk(e); }, true);
+      function runSmartReply(e) {
+        var q = chatInp.value.trim();
+        if (!q || !window.CW_AI_ANSWER) return;
+
+        var reply = window.CW_AI_ANSWER(q);
+        if (reply && msgBox) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+          chatInp.value = '';
+
+          var uDiv = document.createElement('div');
+          uDiv.style.cssText = 'text-align:right;margin:8px 0;';
+          uDiv.innerHTML = '<span style="background:#5e0b15;color:#fff;padding:8px 13px;border-radius:15px 15px 2px 15px;display:inline-block;font-size:0.88rem;max-width:82%;text-align:left;">' + q + '</span>';
+
+          var bDiv = document.createElement('div');
+          bDiv.style.cssText = 'text-align:left;margin:8px 0;';
+          bDiv.innerHTML = '<div style="background:#fff8e7;border:1.5px solid #f5b82e;color:#3d0c02;padding:9px 13px;border-radius:15px 15px 15px 2px;display:inline-block;font-size:0.88rem;max-width:85%;line-height:1.45;">' + reply + '</div>';
+
+          msgBox.appendChild(uDiv);
+          msgBox.appendChild(bDiv);
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
+      }
+
+      if (sendBtn) sendBtn.addEventListener('click', runSmartReply, true);
+      chatInp.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') runSmartReply(e);
+      }, true);
     }
 
-    window.addEventListener('DOMContentLoaded', bind);
-    document.addEventListener('click', function() { setTimeout(bind, 120); });
+    setInterval(interceptAllChats, 600);
   })();
 </script>
+
 
 
 </body>
