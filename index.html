@@ -3132,6 +3132,83 @@ if (window.location.hash) {
 
 <section id="history">
   <h2 class="title">आमचा इतिहास व वारसा</h2>
+    <!-- ====== MARATHI VOICE NARRATOR BUTTON (वाड्याचा इतिहास ऐका) ====== -->
+  <div style="text-align: center; margin: -6px 0 18px;">
+    <button id="cw-voice-btn" onclick="toggleHistoryAudio()" style="background: linear-gradient(135deg, #5e0b15, #8a1524); color: #ffd54f; border: 2px solid #f5b82e; padding: 10px 22px; border-radius: 30px; font-size: 0.95rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(94, 11, 21, 0.28); transition: transform 0.2s;">
+      <span id="cw-voice-icon">🔊</span>
+      <span id="cw-voice-text">वाड्याचा इतिहास ऐका (Audio)</span>
+    </button>
+    <div id="cw-voice-status" style="font-size: 0.78rem; color: #7c2d12; margin-top: 5px; display: none;">🎙️ वाचन सुरू आहे... थांबवण्यासाठी पुन्हा बटणावर क्लिक करा.</div>
+  </div>
+
+  <script>
+    var cwIsSpeaking = false;
+
+    function toggleHistoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert('तुमच्या ब्राउझरमध्ये आवाज वाचन (Voice) सुविधा उपलब्ध नाही.');
+        return;
+      }
+
+      var btnText = document.getElementById('cw-voice-text');
+      var btnIcon = document.getElementById('cw-voice-icon');
+      var statusEl = document.getElementById('cw-voice-status');
+
+      // जर आधीच वाचत असेल तर थांबवणे
+      if (cwIsSpeaking || window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        cwIsSpeaking = false;
+        btnIcon.innerText = '🔊';
+        btnText.innerText = 'वाड्याचा इतिहास ऐका (Audio)';
+        if (statusEl) statusEl.style.display = 'none';
+        return;
+      }
+
+      // इतिहास सेक्शनमधील सर्व मजकूर आपोआप गोळा करणे
+      var histSec = document.getElementById('history');
+      var items = histSec ? histSec.querySelectorAll('.tl-item') : [];
+      var fullSpeech = 'चक्रुपे वाडा परिवार, आमचा इतिहास व वारसा. ';
+
+      items.forEach(function(item) {
+        var h3 = item.querySelector('h3');
+        var p = item.querySelector('p');
+        if (h3) fullSpeech += h3.innerText + '. ';
+        if (p) fullSpeech += p.innerText + '. ';
+      });
+
+      var utter = new SpeechSynthesisUtterance(fullSpeech);
+      utter.lang = 'mr-IN';
+      utter.rate = 0.92; // स्पष्ट व संथ मराठी उच्चारासाठी
+      utter.pitch = 1.0;
+
+      // उपलब्ध असल्यास मराठी आवाज निवडणे
+      var voices = window.speechSynthesis.getVoices();
+      var mrVoice = voices.find(function(v) { return v.lang.indexOf('mr') !== -1 || v.lang.indexOf('hi') !== -1; });
+      if (mrVoice) utter.voice = mrVoice;
+
+      utter.onstart = function() {
+        cwIsSpeaking = true;
+        btnIcon.innerText = '⏹️';
+        btnText.innerText = 'वाचन थांबवा (Stop)';
+        if (statusEl) statusEl.style.display = 'block';
+      };
+
+      utter.onend = utter.onerror = function() {
+        cwIsSpeaking = false;
+        btnIcon.innerText = '🔊';
+        btnText.innerText = 'वाड्याचा इतिहास ऐका (Audio)';
+        if (statusEl) statusEl.style.display = 'none';
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // पेज बंद करताना आवाज आपोआप थांबवणे
+    window.addEventListener('beforeunload', function() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+  </script>
+
   <div class="timeline">
     <div class="tl-item">
       <span class="tl-badge">पहिली व दुसरी पिढी • मूळ स्थापना</span>
