@@ -6024,13 +6024,16 @@ document.addEventListener('click', function(event) {
     var nyModal = document.getElementById('cw-ny-modal');
     var engModal = document.getElementById('cw-eng-modal');
 
-    // पहिला बंद केल्यावर लगेच दुसरा उघडणे
-    window.closeNYAndOpenEng = function() {
-      nyModal.style.display = 'none';
-      setTimeout(function() {
-        engModal.style.display = 'flex';
-      }, 200);
-    };
+        <!-- ====== पहिले कार्ड बंद होताच क्षणाचाही विलंब न लावता दुसरे कार्ड उघडण्यासाठी ====== -->
+<script>
+  window.closeNYAndOpenEng = function() {
+    var nyModal = document.getElementById('cw-ny-modal');
+    var engModal = document.getElementById('cw-eng-modal');
+    if (nyModal) nyModal.style.display = 'none';
+    if (engModal) engModal.style.display = 'flex';
+  };
+</script>
+
 
     // दुसरा बंद करणे
     window.closeEngModal = function() {
