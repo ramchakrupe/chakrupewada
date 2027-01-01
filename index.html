@@ -5989,6 +5989,335 @@ document.addEventListener('click', function(event) {
   })();
 </script>
 
+<!-- ====== भाग १: शाही शुभेच्छा व साखरपुडा स्लाइडर पॉप-अप (CSS + HTML) ====== -->
+<style>
+  #cw-greeting-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10025;
+    background: rgba(12, 4, 6, 0.88);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .cw-greet-card {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    background: radial-gradient(circle at top, #7a121e 0%, #3b070e 55%, #1a0306 100%);
+    border: 2.5px solid #f5b82e;
+    border-radius: 26px;
+    padding: 28px 22px 22px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 184, 46, 0.45);
+    overflow: hidden;
+    animation: cwPopIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes cwPopIn {
+    from { opacity: 0; transform: scale(0.85) translateY(25px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  #cw-fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cw-g-content { position: relative; z-index: 2; }
+  .cw-g-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid #f5b82e;
+    color: #ffd54f;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cw-g-close:hover { background: #f5b82e; color: #2b060a; }
+  .cw-slide-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(245, 184, 46, 0.22);
+    border: 1.5px solid #f5b82e;
+    color: #ffd54f;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cw-slide-nav:hover { background: #f5b82e; color: #2b060a; }
+  .cw-prev-slide { left: 10px; }
+  .cw-next-slide { right: 10px; }
+  .cw-g-slide { display: none; animation: fadeSlide 0.35s ease; }
+  .cw-g-slide.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .cw-g-badge {
+    display: inline-block;
+    background: rgba(245, 184, 46, 0.18);
+    border: 1px solid #f5b82e;
+    color: #ffd54f;
+    padding: 4px 16px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .cw-g-logo {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #fff3b0, #f5b82e, #996515);
+    box-shadow: 0 0 20px rgba(245, 184, 46, 0.6);
+  }
+  .cw-g-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .cw-ny-year {
+    font-family: 'Rozha One', serif;
+    font-size: 3.3rem;
+    line-height: 1;
+    margin: 2px 0 4px;
+    background: linear-gradient(110deg, #ffd54f 20%, #ffffff 48%, #f5b82e 55%, #ffd54f 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nyShine 3s linear infinite;
+  }
+  @keyframes nyShine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+  .cw-g-title {
+    font-family: 'Rozha One', serif;
+    font-size: 1.75rem;
+    color: #ffd54f;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+  .eng-rings {
+    font-size: 3.2rem;
+    margin: 4px 0 6px;
+    display: inline-block;
+    filter: drop-shadow(0 0 14px rgba(255, 213, 79, 0.8));
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.12) rotate(3deg); }
+  }
+  .eng-coming-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #fff3b0, #f5b82e);
+    color: #2b060a;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    padding: 4px 18px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .cw-g-msg {
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: #fff6e5;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(245, 184, 46, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .cw-g-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cw-wa-btn {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.86rem;
+    border: 1.5px solid #fff;
+  }
+  .cw-next-card-btn {
+    background: linear-gradient(135deg, #fff3b0, #f5b82e);
+    color: #2b060a;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .cw-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .cw-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: 0.25s; }
+  .cw-dot.active { width: 24px; border-radius: 10px; background: #f5b82e; }
+</style>
+
+<div id="cw-greeting-modal" onclick="if(event.target===this)closeGreetingModal()">
+  <div class="cw-greet-card">
+    <canvas id="cw-fireworks"></canvas>
+    <button class="cw-g-close" onclick="closeGreetingModal()">✕</button>
+    <button class="cw-slide-nav cw-prev-slide" onclick="switchGreetingSlide(-1)">‹</button>
+    <button class="cw-slide-nav cw-next-slide" onclick="switchGreetingSlide(1)">›</button>
+
+    <div class="cw-g-content">
+      <!-- कार्ड १: नवीन वर्ष -->
+      <div class="cw-g-slide active" id="g-slide-0">
+        <div class="cw-g-badge">॥ श्री ॥ चक्रुपे वाडा परिवार</div>
+        <div class="cw-g-logo"><img src="logo.jpg" onerror="this.src='wada.jpg'" alt="चक्रुपे वाडा"></div>
+        <div id="ny-year-txt" class="cw-ny-year">२०२७</div>
+        <div class="cw-g-title">✨ नवीन वर्षाच्या हार्दिक शुभेच्छा! ✨</div>
+        <div class="cw-g-msg">
+          हे नववर्ष आपल्या आणि आपल्या संपूर्ण परिवाराला <b>उत्तम आरोग्य, सुख, समृद्धी आणि उदंड यश</b> घेऊन येवो, हीच ईश्वरचरणी प्रार्थना! 🎉🌸
+        </div>
+        <div class="cw-g-btns">
+          <a id="ny-wa-share" class="cw-wa-btn" href="#">📲 शुभेच्छा शेअर करा</a>
+          <button class="cw-next-card-btn" onclick="switchGreetingSlide(1)">पुढील निमंत्रण पहा →</button>
+        </div>
+      </div>
+
+      <!-- कार्ड २: साखरपुडा सोहळा -->
+      <div class="cw-g-slide" id="g-slide-1">
+        <div class="cw-g-badge">॥ श्री गणेशाय नमः ॥ शुभ सोहळा</div>
+        <div class="eng-rings">💍✨</div>
+        <div class="eng-coming-tag">COMING SOON</div>
+        <div class="cw-g-title">साखरपुडा सोहळा<br><span style="font-size:1.15rem;color:#fff3b0;">(Engagement Ceremony)</span></div>
+        <div class="cw-g-msg">
+          चक्रुपे परिवारात लवकरच एक मंगलमय सोहळा पार पडणार आहे! 🌸<br>
+          <b>तारीख, मुहूर्त आणि स्थळाची सविस्तर माहिती</b> लवकरच येथे प्रसिद्ध केली जाईल. आपल्या आशीर्वादाची सदैव अपेक्षा! 🙏
+        </div>
+        <div class="cw-g-btns">
+          <a id="eng-wa-share" class="cw-wa-btn" href="#">📲 बातमी शेअर करा</a>
+          <button class="cw-next-card-btn" onclick="closeGreetingModal()">वंशावळ पहा →</button>
+        </div>
+      </div>
+
+      <div class="cw-dots">
+        <span class="cw-dot active" id="g-dot-0" onclick="goToGreetingSlide(0)"></span>
+        <span class="cw-dot" id="g-dot-1" onclick="goToGreetingSlide(1)"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ====== भाग २: स्लाइडर आणि आतिषबाजी कंट्रोलर (JavaScript) ====== -->
+<script>
+  (function initDualGreetingModal() {
+    var today = new Date();
+    var month = today.getMonth() + 1;
+    var targetYear = (month === 12) ? today.getFullYear() + 1 : today.getFullYear();
+    var marDigits = ['०','१','२','३','४','५','६','७','८','९'];
+    var marYear = String(targetYear).replace(/[0-9]/g, function(d) { return marDigits[d]; });
+
+    var yearEl = document.getElementById('ny-year-txt');
+    if (yearEl) yearEl.innerText = marYear;
+
+    var nyMsg = encodeURIComponent('✨ *नवीन वर्षाच्या (' + marYear + ') मनःपूर्वक हार्दिक शुभेच्छा!* 🎉\n\nचक्रुपे वाडा परिवारातर्फे आपणास सुख, समृद्धी व उत्तम आरोग्य लाभो हीच सदिच्छा!\n\nपरिवाराची डिजिटल वंशावळ पहा: https://chakrupewada.in');
+    document.getElementById('ny-wa-share').href = 'whatsapp://send?text=' + nyMsg;
+
+    var engMsg = encodeURIComponent('💍✨ *COMING SOON: साखरपुडा सोहळा (Engagement Ceremony)* ✨💍\n\nचक्रुपे वाडा परिवारात लवकरच एक मंगलमय सोहळा पार पडणार आहे! सविस्तर माहितीसाठी वेबसाइटला भेट द्या:\nhttps://chakrupewada.in');
+    document.getElementById('eng-wa-share').href = 'whatsapp://send?text=' + engMsg;
+
+    var modal = document.getElementById('cw-greeting-modal');
+    var curSlide = 0;
+    var totalSlides = 2;
+
+    window.goToGreetingSlide = function(idx) {
+      curSlide = (idx + totalSlides) % totalSlides;
+      for (var i = 0; i < totalSlides; i++) {
+        var s = document.getElementById('g-slide-' + i);
+        var d = document.getElementById('g-dot-' + i);
+        if (s) s.classList.toggle('active', i === curSlide);
+        if (d) d.classList.toggle('active', i === curSlide);
+      }
+    };
+
+    window.switchGreetingSlide = function(dir) {
+      goToGreetingSlide(curSlide + dir);
+    };
+
+    window.closeGreetingModal = function() {
+      modal.style.display = 'none';
+    };
+
+    setTimeout(function() {
+      modal.style.display = 'flex';
+      startGreetingFireworks();
+    }, 350);
+
+    function startGreetingFireworks() {
+      var canvas = document.getElementById('cw-fireworks');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      var sparks = [];
+      var colors = ['#ffd54f', '#ff5252', '#fff3b0', '#ff9800', '#69f0ae'];
+
+      function createBurst() {
+        var x = Math.random() * canvas.width;
+        var y = Math.random() * (canvas.height * 0.55);
+        var color = colors[Math.floor(Math.random() * colors.length)];
+        for (var i = 0; i < 24; i++) {
+          var angle = (Math.PI * 2 * i) / 24;
+          var speed = Math.random() * 2.4 + 1;
+          sparks.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color: color });
+        }
+      }
+
+      createBurst();
+      var burstTimer = setInterval(function() {
+        if (modal.style.display === 'none') { clearInterval(burstTimer); return; }
+        createBurst();
+      }, 1200);
+
+      function animate() {
+        if (modal.style.display === 'none') return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.03;
+          s.alpha -= 0.018;
+          if (s.alpha <= 0) sparks.splice(i, 1);
+          else {
+            ctx.globalAlpha = s.alpha;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  })();
+</script>
 
 </body>
 </html>
