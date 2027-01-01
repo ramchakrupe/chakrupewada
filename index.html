@@ -5883,15 +5883,80 @@ document.addEventListener('click', function(event) {
   </div>
 </div>
 
-<!-- पॉप-अप २: Coming Soon - साखरपुडा सोहळा -->
+<!-- ====== पॉप-अप २: 5D गुलाबी साखरपुडा सोहळा (Floating Flowers + 3D Tilt) ====== -->
+<style>
+  #cw-eng-modal .cw-seq-card {
+    background: radial-gradient(circle at top left, #ff4d88 0%, #c2185b 42%, #7a0938 82%, #4a0420 100%) !important;
+    border: 2.5px solid #ffd54f !important;
+    box-shadow: 0 25px 65px rgba(194, 24, 91, 0.75), 0 0 35px rgba(255, 182, 193, 0.55), inset 0 2px 15px rgba(255, 255, 255, 0.35) !important;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+  }
+
+  /* उडणाऱ्या फुलांचा पडदा */
+  .eng-flower-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .eng-petal {
+    position: absolute;
+    top: -15%;
+    user-select: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    animation: engFlowerFloat linear infinite;
+  }
+
+  @keyframes engFlowerFloat {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+      opacity: 0;
+    }
+    15% { opacity: 0.95; }
+    50% { transform: translateY(210px) translateX(18px) rotate(180deg) scale(1.05); }
+    85% { opacity: 0.9; }
+    100% {
+      transform: translateY(440px) translateX(-18px) rotate(360deg) scale(0.85);
+      opacity: 0;
+    }
+  }
+
+  /* 5D खोली (Depth) देण्यासाठी घटक थोडे पुढे उचललेले दिसणे */
+  #cw-eng-modal .cw-seq-body {
+    transform: translateZ(28px);
+  }
+  #cw-eng-modal .eng-seq-tag {
+    background: linear-gradient(135deg, #fff5f8, #ffd54f) !important;
+    color: #7a0938 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+  #cw-eng-modal .cw-seq-badge {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-color: #ffd54f !important;
+    color: #fff5f8 !important;
+  }
+  #cw-eng-modal .cw-seq-msg {
+    background: rgba(65, 5, 28, 0.45) !important;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 213, 79, 0.5) !important;
+    box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.15);
+  }
+</style>
+
 <div id="cw-eng-modal" class="cw-seq-modal" onclick="if(event.target===this)closeEngModal()">
-  <div class="cw-seq-card">
+  <div class="cw-seq-card" id="eng-5d-card">
+    <!-- पार्श्वभूमीवर उडणारी फुले -->
+    <div class="eng-flower-layer" id="eng-flowers"></div>
+
     <button class="cw-seq-close" onclick="closeEngModal()">✕</button>
     <div class="cw-seq-body">
       <div class="eng-seq-tag" style="display:block;width:fit-content;margin:0 auto 10px;">COMING SOON</div>
       <div class="cw-seq-badge" style="display:block;width:fit-content;margin:0 auto 8px;">॥ श्री गणेशाय नमः ॥ शुभ सोहळा</div>
       <div class="eng-seq-rings" style="display:block;margin:4px auto 8px;">💍✨</div>
-      <div class="cw-seq-title">साखरपुडा सोहळा<br><span style="font-size:1.15rem;color:#fff3b0;">(Engagement Ceremony)</span></div>
+      <div class="cw-seq-title">साखरपुडा सोहळा<br><span style="font-size:1.15rem;color:#ffe4ec;">(Engagement Ceremony)</span></div>
       <div class="cw-seq-msg">
         चक्रुपे परिवारात लवकरच एक मंगलमय सोहळा पार पडणार आहे! 🌸<br>
         <b>तारीख, मुहूर्त आणि स्थळाची सविस्तर माहिती</b> लवकरच येथे प्रसिद्ध केली जाईल. आपल्या आशीर्वादाची सदैव अपेक्षा! 🙏
@@ -5903,6 +5968,38 @@ document.addEventListener('click', function(event) {
     </div>
   </div>
 </div>
+
+<script>
+  (function initEng5DAndFlowers() {
+    var box = document.getElementById('eng-flowers');
+    var card = document.getElementById('eng-5d-card');
+    if (!box || !card) return;
+
+    // गुलाबाची फुले, पाकळ्या आणि मोगऱ्याची फुले
+    var flowers = ['🌸', '🌹', '🌺', '🌷', '💮', '✨'];
+    for (var i = 0; i < 22; i++) {
+      var fl = document.createElement('span');
+      fl.className = 'eng-petal';
+      fl.innerText = flowers[i % flowers.length];
+      fl.style.left = (Math.random() * 94 + 2) + '%';
+      fl.style.fontSize = (Math.random() * 12 + 14) + 'px';
+      fl.style.animationDuration = (Math.random() * 4 + 4.5) + 's';
+      fl.style.animationDelay = (Math.random() * 5) + 's';
+      box.appendChild(fl);
+    }
+
+    // 5D Interactive Tilt (माउस किंवा बोट फिरवल्यास कार्ड 3D कोनात हलणे)
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'perspective(800px) rotateX(' + (-y * 12).toFixed(1) + 'deg) rotateY(' + (x * 12).toFixed(1) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+    });
+  })();
+</script>
 
 
 <!-- ====== भाग २: क्रमवार पॉप-अप कंट्रोलर (JavaScript) ====== -->
