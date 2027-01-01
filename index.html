@@ -6284,6 +6284,72 @@ document.addEventListener('click', function(event) {
     }
   }
 </style>
+<!-- ====== मोबाईलवर 'नाते शोधा' ३ ओळींमध्ये (Full Width) व स्पष्ट ड्रॉपडाऊन यादी ====== -->
+<style>
+  @media (max-width: 768px) {
+    .tree-toolbar {
+      padding: 12px !important;
+      gap: 10px !important;
+      border-radius: 18px !important;
+    }
+
+    .tb-rel {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      gap: 8px !important;
+    }
+
+    .tb-label {
+      text-align: center !important;
+      font-size: 0.92rem !important;
+      margin-bottom: 2px !important;
+    }
+
+    /* १. पहिला कॉलम: व्यक्ती १ (पूर्ण रुंदी) */
+    .tb-rel .rel-wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      flex: none !important;
+      position: relative !important;
+    }
+
+    .tb-rel input[type="text"] {
+      width: 100% !important;
+      padding: 10px 14px !important;
+      font-size: 0.92rem !important;
+      box-sizing: border-box !important;
+    }
+
+    /* नावांची यादी (Dropdown) बरोबर बॉक्सच्या खाली पूर्ण स्क्रीन रुंदीत उघडण्यासाठी */
+    .rel-drop {
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      z-index: 9999 !important;
+      box-sizing: border-box !important;
+    }
+
+    .rel-opt {
+      font-size: 0.9rem !important;
+      padding: 10px 12px !important;
+      white-space: normal !important;
+    }
+
+    /* ३. तिसरा कॉलम: 'पहा' बटण (पूर्ण रुंदी) */
+    .tb-rel .rel-btn {
+      width: 100% !important;
+      padding: 10px !important;
+      font-size: 0.95rem !important;
+      margin-top: 2px !important;
+    }
+  }
+</style>
 
 </body>
 </html>
