@@ -6153,6 +6153,137 @@ document.addEventListener('click', function(event) {
     }
   }
 </style>
+<!-- ====== संपूर्ण वेबसाइट आणि पॉप-अप मोबाईल परफेक्शन CSS ====== -->
+<style>
+  @media (max-width: 650px) {
+    /* १. टूलबार (नाव शोधा आणि नाते शोधा) मोबाईलवर एकदम आटोपशीर */
+    .tree-toolbar {
+      padding: 10px !important;
+      gap: 8px !important;
+      border-radius: 18px !important;
+    }
+    .tb-search {
+      flex: 1 1 100% !important;
+      max-width: 100% !important;
+    }
+    #s-box {
+      padding: 8px 14px !important;
+      font-size: 0.85rem !important;
+    }
+    .tb-rel {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 5px !important;
+      width: 100% !important;
+    }
+    .tb-label {
+      font-size: 0.8rem !important;
+      flex-shrink: 0 !important;
+    }
+    .tb-rel .rel-wrap {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+    .tb-rel input[type="text"] {
+      width: 100% !important;
+      padding: 8px 8px !important;
+      font-size: 0.78rem !important;
+    }
+    .tb-rel .rel-btn {
+      padding: 8px 12px !important;
+      font-size: 0.8rem !important;
+      flex-shrink: 0 !important;
+    }
+    .rel-drop {
+      width: 210px !important;
+      left: auto !important;
+      right: 0 !important;
+    }
+
+    /* २. मूळ पुरुष कॅप्सूल कार्ड्स मोबाईलवर सुटसुटीत */
+    #root > .card {
+      padding: 8px 14px !important;
+      max-width: 96% !important;
+      gap: 8px !important;
+    }
+    #root > .card .name {
+      font-size: 0.85rem !important;
+      line-height: 1.25 !important;
+    }
+    #root > .card .role {
+      font-size: 0.68rem !important;
+    }
+
+    /* ३. दोन्ही पॉप-अप कार्ड्स (नवीन वर्ष व साखरपुडा) मोबाईल स्क्रीनमध्ये पूर्ण फिट */
+    .cw-seq-card {
+      padding: 22px 14px 18px !important;
+      border-radius: 22px !important;
+      max-height: 90vh !important;
+      overflow-y: auto !important;
+    }
+    .cw-seq-logo {
+      width: 68px !important;
+      height: 68px !important;
+      margin-bottom: 6px !important;
+    }
+    .cw-seq-year {
+      font-size: 2.5rem !important;
+    }
+    .eng-seq-rings {
+      font-size: 2.4rem !important;
+      margin: 2px 0 !important;
+    }
+    .cw-seq-title {
+      font-size: 1.4rem !important;
+      margin-bottom: 8px !important;
+    }
+    .cw-seq-msg {
+      font-size: 0.84rem !important;
+      line-height: 1.55 !important;
+      padding: 10px 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .cw-seq-wa, .cw-seq-next {
+      padding: 8px 14px !important;
+      font-size: 0.8rem !important;
+    }
+
+    /* ४. तळाची फ्लोटिंग बटणे (AI मित्र, WhatsApp, वर जा) एकमेकांवर न येण्यासाठी */
+    .wa-share {
+      bottom: 12px !important;
+      right: 12px !important;
+      padding: 9px 12px !important;
+    }
+    #cw-ai-trigger {
+      bottom: 12px !important;
+      right: 82px !important;
+      padding: 8px 12px !important;
+      font-size: 0.78rem !important;
+    }
+    #top-btn {
+      bottom: 62px !important;
+      right: 14px !important;
+      width: 38px !important;
+      height: 38px !important;
+    }
+
+    /* ५. हेडर आणि नेव्हिगेशन मेन्यू मोबाईलवर आटोपशीर */
+    header {
+      padding: 8px 2% !important;
+      gap: 6px !important;
+    }
+    header .logo {
+      font-size: 1.4rem !important;
+    }
+    header nav a {
+      padding: 4px 9px !important;
+      font-size: 0.76rem !important;
+    }
+  }
+</style>
 
 </body>
 </html>
